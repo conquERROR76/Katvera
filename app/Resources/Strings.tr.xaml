@@ -1,0 +1,257 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Common / App -->
+  <sys:String x:Key="App_Name">Katvera</sys:String>
+  <sys:String x:Key="App_Subtitle">Bağımsız profil ve ortam yöneticisi</sys:String>
+  <sys:String x:Key="Common_Cancel">Vazgeç</sys:String>
+  <sys:String x:Key="Common_Save">Kaydet</sys:String>
+  <sys:String x:Key="Common_Create">Oluştur</sys:String>
+  <sys:String x:Key="Common_Close">Kapat</sys:String>
+  <sys:String x:Key="Common_Back">Geri</sys:String>
+  <sys:String x:Key="Common_Continue">Devam</sys:String>
+  <sys:String x:Key="Common_Retry">Yeniden dene</sys:String>
+  <sys:String x:Key="Common_Browse">Gözat…</sys:String>
+  <sys:String x:Key="Common_Add">Ekle</sys:String>
+  <sys:String x:Key="Common_Remove">Kaldır</sys:String>
+  <sys:String x:Key="Common_Delete">Sil</sys:String>
+  <sys:String x:Key="Common_Dismiss">Kapat</sys:String>
+  <sys:String x:Key="Common_Loading">Yükleniyor…</sys:String>
+  <sys:String x:Key="Common_None">(Yok)</sys:String>
+  <sys:String x:Key="Template_UseDefault">Varsayılan şablonu kullan</sys:String>
+
+  <!-- Window Chrome Automation -->
+  <sys:String x:Key="Chrome_Minimize">Simge durumuna küçült</sys:String>
+  <sys:String x:Key="Chrome_Maximize">Ekranı kapla</sys:String>
+  <sys:String x:Key="Chrome_Restore">Önceki boyut</sys:String>
+  <sys:String x:Key="Chrome_Close">Kapat</sys:String>
+
+  <!-- Navigation -->
+  <sys:String x:Key="Nav_Clones">Klonlar</sys:String>
+  <sys:String x:Key="Nav_Designer">Ortam Tasarımcısı</sys:String>
+  <sys:String x:Key="Nav_Settings">Ayarlar</sys:String>
+  <sys:String x:Key="Nav_About">Hakkında</sys:String>
+
+  <!-- Methods / Compatibility / Severity / Theme -->
+  <sys:String x:Key="Method_LightProfile">Hafif klon</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">İzole klon</sys:String>
+  <sys:String x:Key="Method_WindowsSandbox">Tam sandbox</sys:String>
+
+  <sys:String x:Key="Compat_Verified">Doğrulandı</sys:String>
+  <sys:String x:Key="Compat_Partial">Kısmi destek</sys:String>
+  <sys:String x:Key="Compat_Unverified">Doğrulanmadı</sys:String>
+  <sys:String x:Key="Compat_Unsupported">Desteklenmiyor</sys:String>
+  <sys:String x:Key="Compat_Unknown">Bilinmiyor</sys:String>
+
+  <sys:String x:Key="Severity_Info">Bilgi</sys:String>
+  <sys:String x:Key="Severity_Warning">Uyarı</sys:String>
+  <sys:String x:Key="Severity_Error">Hata</sys:String>
+
+  <sys:String x:Key="Theme_System">Sistem</sys:String>
+  <sys:String x:Key="Theme_Dark">Koyu</sys:String>
+  <sys:String x:Key="Theme_Light">Açık</sys:String>
+
+  <!-- Clones Screen -->
+  <sys:String x:Key="Clones_Title">Klonlar</sys:String>
+  <sys:String x:Key="Clones_Subtitle">Uygulamaları ayrı profillerle yan yana açın</sys:String>
+  <sys:String x:Key="Clones_NewButton">Yeni klon</sys:String>
+  <sys:String x:Key="Clones_EmptyTitle">Henüz klon profili yok</sys:String>
+  <sys:String x:Key="Clones_EmptyBody">Bir uygulama seçip ayrı profil diziniyle veya Windows Sandbox içinde çalıştırmak için yeni bir klon oluşturun.</sys:String>
+  <sys:String x:Key="Clones_LoadError">Profiller yüklenemedi.</sys:String>
+  <sys:String x:Key="Clones_StateRunning">Çalışıyor</sys:String>
+  <sys:String x:Key="Clones_StateStopped">Kapalı</sys:String>
+  <sys:String x:Key="Clones_NeverOpened">Henüz açılmadı</sys:String>
+  <sys:String x:Key="Clones_LastOpenedPrefix">Son açılış: {0}</sys:String>
+  <sys:String x:Key="Clones_SessionKept">Kapatınca oturum korunur</sys:String>
+  <sys:String x:Key="Clones_SessionReset">Kapatınca sıfırlanır</sys:String>
+  <sys:String x:Key="Clones_SessionUnavailable">Henüz kullanılamıyor</sys:String>
+  <sys:String x:Key="Clones_ActionOpen">Aç</sys:String>
+  <sys:String x:Key="Clones_ActionOpening">Açılıyor…</sys:String>
+  <sys:String x:Key="Clones_ActionEdit">Düzenle</sys:String>
+  <sys:String x:Key="Clones_ActionShortcut">Masaüstü kısayolu oluştur</sys:String>
+  <sys:String x:Key="Clones_ShortcutDisabledDataRoot">Özel veri klasörü (--data-root) kullanıldığında masaüstü kısayolu oluşturulamaz.</sys:String>
+  <sys:String x:Key="Clones_ActionRemove">Kaldır</sys:String>
+  <sys:String x:Key="Clones_ShortcutCreated">Masaüstü kısayolu oluşturuldu: {0}</sys:String>
+  <sys:String x:Key="Clones_LaunchFailedTitle">Profil başlatılamadı</sys:String>
+  <sys:String x:Key="Clones_ProfileNotFound">Belirtilen profil bulunamadı ({0}).</sys:String>
+  <sys:String x:Key="Clones_InvalidGuid">Geçersiz profil kimliği: {0}</sys:String>
+
+  <!-- Remove Profile Dialog -->
+  <sys:String x:Key="RemoveDialog_Title">Profili kaldır</sys:String>
+  <sys:String x:Key="RemoveDialog_Message">"{0}" profili Katvera listesinden kaldırılacak. Kutuyu işaretlemezseniz profil klasörü diskte kalır.</sys:String>
+  <sys:String x:Key="RemoveDialog_DeleteDataCheck">Profilin veri klasörünü de Geri Dönüşüm Kutusu'na taşı</sys:String>
+  <sys:String x:Key="RemoveDialog_DataPathLabel">Veri klasörü: {0}</sys:String>
+  <sys:String x:Key="RemoveDialog_Confirm">Kaldır</sys:String>
+
+  <!-- Edit Profile Dialog -->
+  <sys:String x:Key="EditDialog_Title">Profili düzenle</sys:String>
+  <sys:String x:Key="EditDialog_NameLabel">Profil adı</sys:String>
+  <sys:String x:Key="EditDialog_BadgeLabel">Rozet metni (en fazla 2 karakter)</sys:String>
+  <sys:String x:Key="EditDialog_ColorLabel">Renk</sys:String>
+  <sys:String x:Key="EditDialog_HexLabel">Renk kodu (#RRGGBB)</sys:String>
+  <sys:String x:Key="EditDialog_MethodLabel">Çalışma yöntemi</sys:String>
+  <sys:String x:Key="EditDialog_TemplateLabel">Sandbox şablonu</sys:String>
+  <sys:String x:Key="EditDialog_NameRequired">Profil adı boş bırakılamaz.</sys:String>
+  <sys:String x:Key="EditDialog_InvalidColor">Geçerli bir renk kodu girin (ör. #FFDD00).</sys:String>
+  <sys:String x:Key="EditDialog_CurrentTag">Mevcut</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeWarning">Bu profil şu an Tam sandbox olarak ayarlı. Daha zayıf bir izolasyon yöntemine geçmek güvenlik sınırını kaldırır.</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeConfirm">Tam sandbox izolasyonundan çıkmayı onaylıyorum</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeRequired">Tam sandbox yönteminden ayrılmak için onay kutusunu işaretleyin.</sys:String>
+
+  <!-- Unsaved Changes Dialog -->
+  <sys:String x:Key="UnsavedDialog_Title">Kaydedilmemiş değişiklikler</sys:String>
+  <sys:String x:Key="UnsavedDialog_Message">"{0}" şablonunda kaydedilmemiş değişiklikler var. Devam etmeden önce kaydetmek ister misiniz?</sys:String>
+  <sys:String x:Key="UnsavedDialog_Save">Kaydet</sys:String>
+  <sys:String x:Key="UnsavedDialog_DontSave">Kaydetme</sys:String>
+
+  <!-- New Clone Flow -->
+  <sys:String x:Key="NewClone_Title">Yeni klon</sys:String>
+  <sys:String x:Key="NewClone_Step1">1. Uygulama seç</sys:String>
+  <sys:String x:Key="NewClone_Step2">2. Öneriyi incele</sys:String>
+  <sys:String x:Key="NewClone_Step3">3. Oluştur</sys:String>
+  <sys:String x:Key="NewClone_Step1Heading">Hangi uygulamayı açmak istiyorsunuz?</sys:String>
+  <sys:String x:Key="NewClone_Step1Hint">Bilgisayarınızda bulunan uygulamalar aşağıda listelenir. Listede yoksa .exe dosyasını elle seçebilirsiniz.</sys:String>
+  <sys:String x:Key="NewClone_BrowseExe">.exe dosyası seç…</sys:String>
+  <sys:String x:Key="NewClone_DetectingApps">Yüklü uygulamalar taranıyor…</sys:String>
+  <sys:String x:Key="NewClone_NoDetectedApps">Katalogdaki uygulamalardan kurulu olan bulunamadı. Bilgisayardan bir .exe dosyası seçebilirsiniz.</sys:String>
+  <sys:String x:Key="NewClone_ChangeApp">Uygulamayı değiştir</sys:String>
+  <sys:String x:Key="NewClone_Evaluating">Öneri hazırlanıyor…</sys:String>
+  <sys:String x:Key="NewClone_CompatLabel">Uyumluluk durumu:</sys:String>
+  <sys:String x:Key="NewClone_TestedVersionsLabel">Test edilen sürümler:</sys:String>
+  <sys:String x:Key="NewClone_ReasonLabel">Öneri gerekçesi</sys:String>
+  <sys:String x:Key="NewClone_UncertaintyLabel">Belirsizlik notu</sys:String>
+  <sys:String x:Key="NewClone_MethodOptionsTitle">Çalışma yöntemi</sys:String>
+  <sys:String x:Key="NewClone_RecommendedTag">Önerilen</sys:String>
+  <sys:String x:Key="NewClone_UnavailableTag">Kullanılamıyor</sys:String>
+  <sys:String x:Key="NewClone_TemplatePickerLabel">Windows Sandbox şablonu</sys:String>
+  <sys:String x:Key="NewClone_Step3Heading">Profili adlandırın ve görünümünü seçin</sys:String>
+  <sys:String x:Key="NewClone_BeforeCreateTitle">Oluşturmadan önce bilinmesi gerekenler</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionKept">Kapatınca oturum korunur. Uygulamanın profil verileri ayrı klasörde saklanır.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionReset">Kapatınca oturum korunmaz. Windows Sandbox kapandığında açık oturumlar ve değişiklikler sıfırlanır.</sys:String>
+  <sys:String x:Key="NewClone_NoticeLightBoundary">Hafif klon bir güvenlik sınırı değildir. Yalnızca uygulamanın ayrı profil klasörü kullanmasını sağlar.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSharesSignIn">Uyarı: Bu uygulama kimlik bilgilerini profil klasörünün dışında saklayabilir. Hesaplar tam olarak ayrılmayabilir.</sys:String>
+  <sys:String x:Key="NewClone_PickExeTitle">Uygulama (.exe) seç</sys:String>
+
+  <!-- Environment Designer Screen -->
+  <sys:String x:Key="Designer_Title">Ortam Tasarımcısı</sys:String>
+  <sys:String x:Key="Designer_Subtitle">Tekrar kullanılabilir sandbox şablonlarını düzenleyin ve doğrulayın</sys:String>
+  <sys:String x:Key="Designer_TemplatesHeading">Şablonlar</sys:String>
+  <sys:String x:Key="Designer_NewTemplate">Yeni</sys:String>
+  <sys:String x:Key="Designer_Import">İçe aktar</sys:String>
+  <sys:String x:Key="Designer_Export">Dışa aktar</sys:String>
+  <sys:String x:Key="Designer_MoreActions">Diğer işlemler</sys:String>
+  <sys:String x:Key="Designer_BuiltInBadge">Yerleşik</sys:String>
+  <sys:String x:Key="Designer_DefaultBadge">Varsayılan</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">Kaydedilmemiş değişiklikler</sys:String>
+  <sys:String x:Key="Designer_BuiltInNotice">Yerleşik şablonlar salt okunurdur. Değişiklik yapmak için kopyalayın.</sys:String>
+  <sys:String x:Key="Designer_DuplicateToEdit">Düzenlemek için kopyala</sys:String>
+  <sys:String x:Key="Designer_SetAsDefault">Varsayılan yap</sys:String>
+  <sys:String x:Key="Designer_IsDefault">Varsayılan şablon</sys:String>
+  <sys:String x:Key="Designer_TestInSandbox">Sandbox'ta dene</sys:String>
+  <sys:String x:Key="Designer_TestingSandbox">Hazırlanıyor…</sys:String>
+  <sys:String x:Key="Designer_TestDisabledIssues">Engelleyici doğrulama hataları varken sandbox başlatılamaz.</sys:String>
+  <sys:String x:Key="Designer_InvalidPositiveNumber">Boş bırakın veya sıfırdan büyük bir tam sayı girin.</sys:String>
+  <sys:String x:Key="Designer_EmptySelection">Düzenlemek için soldan bir şablon seçin veya yeni şablon oluşturun.</sys:String>
+  <sys:String x:Key="Designer_SavedNotice">Şablon kaydedildi.</sys:String>
+  <sys:String x:Key="Designer_ExportedNotice">Şablon dışa aktarıldı: {0}</sys:String>
+  <sys:String x:Key="Designer_ImportedNotice">Şablon içe aktarıldı.</sys:String>
+  <sys:String x:Key="Designer_SandboxLaunched">Windows Sandbox başlatıldı.</sys:String>
+  <sys:String x:Key="Designer_DeleteTitle">Şablonu sil</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirm">"{0}" şablonunu silmek istiyor musunuz?</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirmWithProfiles">"{0}" şablonunu silmek istiyor musunuz? Şu anda {1} profil bu şablonu kullanıyor.</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameTr">Yeni şablon</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameEn">New template</sys:String>
+
+  <!-- Designer Editor Fields -->
+  <sys:String x:Key="Designer_SectionGeneral">Genel</sys:String>
+  <sys:String x:Key="Designer_NameTr">Ad (Türkçe)</sys:String>
+  <sys:String x:Key="Designer_NameEn">Ad (İngilizce)</sys:String>
+  <sys:String x:Key="Designer_DescTr">Açıklama (Türkçe)</sys:String>
+  <sys:String x:Key="Designer_DescEn">Açıklama (İngilizce)</sys:String>
+  <sys:String x:Key="Designer_Version">Sürüm</sys:String>
+  <sys:String x:Key="Designer_Method">Yöntem</sys:String>
+
+  <sys:String x:Key="Designer_SectionSystem">Kaynaklar ve sistem</sys:String>
+  <sys:String x:Key="Designer_MemoryMB">Bellek sınırı (MB, isteğe bağlı)</sys:String>
+  <sys:String x:Key="Designer_CpuCount">İşlemci çekirdeği (isteğe bağlı)</sys:String>
+  <sys:String x:Key="Designer_Theme">Tema</sys:String>
+  <sys:String x:Key="Designer_Language">Dil kodu (ör. tr-TR, boşsa değişmez)</sys:String>
+
+  <sys:String x:Key="Designer_SectionPermissions">İzinler ve donanım</sys:String>
+  <sys:String x:Key="Designer_Networking">Ağ erişimi</sys:String>
+  <sys:String x:Key="Designer_Clipboard">Pano paylaşımı</sys:String>
+  <sys:String x:Key="Designer_Camera">Kamera erişimi</sys:String>
+  <sys:String x:Key="Designer_Microphone">Mikrofon erişimi</sys:String>
+  <sys:String x:Key="Designer_VirtualGpu">Sanal GPU (vGPU)</sys:String>
+  <sys:String x:Key="Designer_Persistent">Kalıcı ortam tercihi</sys:String>
+
+  <sys:String x:Key="Designer_SectionDependencies">Bağımlılıklar</sys:String>
+  <sys:String x:Key="Designer_CustomDependencyHint">Özel bağımlılık kimliği</sys:String>
+
+  <sys:String x:Key="Designer_SectionFeatures">Windows özellikleri</sys:String>
+  <sys:String x:Key="Designer_FeaturePlaceholder">Özellik adı (ör. Containers)</sys:String>
+
+  <sys:String x:Key="Designer_SectionApps">Kurulacak uygulamalar</sys:String>
+  <sys:String x:Key="Designer_AppName">Uygulama adı</sys:String>
+  <sys:String x:Key="Designer_InstallerPath">Kurulum dosyası yolu</sys:String>
+  <sys:String x:Key="Designer_InstallerArgs">Sessiz kurulum parametreleri</sys:String>
+  <sys:String x:Key="Designer_InstallerArgsHint">Her satıra bir parametre yazın (boşluk içeren yollar korunur).</sys:String>
+  <sys:String x:Key="Designer_AddApp">Uygulama ekle</sys:String>
+  <sys:String x:Key="Designer_NoApps">Kurulacak uygulama eklenmedi.</sys:String>
+
+  <sys:String x:Key="Designer_SectionFolders">Ortak klasörler</sys:String>
+  <sys:String x:Key="Designer_HostFolder">Ana sistem klasörü</sys:String>
+  <sys:String x:Key="Designer_ReadOnly">Salt okunur</sys:String>
+  <sys:String x:Key="Designer_AddFolder">Klasör ekle</sys:String>
+  <sys:String x:Key="Designer_NoFolders">Ortak klasör eklenmedi.</sys:String>
+  <sys:String x:Key="Designer_GeneralIssuesTitle">Doğrulama notları</sys:String>
+  <sys:String x:Key="Designer_PickImportTitle">Şablon dosyası seç (.json)</sys:String>
+  <sys:String x:Key="Designer_PickExportTitle">Şablonu dışa aktar</sys:String>
+  <sys:String x:Key="Designer_PickFolderTitle">Ortak klasör seç</sys:String>
+  <sys:String x:Key="Designer_PickInstallerTitle">Kurulum dosyası seç</sys:String>
+
+  <!-- Import Preview Dialog -->
+  <sys:String x:Key="ImportDialog_Title">Şablon içe aktarma önizlemesi</sys:String>
+  <sys:String x:Key="ImportDialog_ReplacesWarning">Bu kimlikte mevcut bir şablon var. İçe aktarıldığında üzerine yazılacak.</sys:String>
+  <sys:String x:Key="ImportDialog_NewTemplateInfo">Yeni kullanıcı şablonu olarak eklenecek.</sys:String>
+  <sys:String x:Key="ImportDialog_ChangesHeading">Değişiklikler</sys:String>
+  <sys:String x:Key="ImportDialog_NoChanges">Değişiklik kaydı yok.</sys:String>
+  <sys:String x:Key="ImportDialog_IssuesHeading">Doğrulama bulguları</sys:String>
+  <sys:String x:Key="ImportDialog_NoIssues">Doğrulama sorunu bulunmadı.</sys:String>
+  <sys:String x:Key="ImportDialog_BlockedNotice">Hata düzeyinde doğrulama sorunları olduğu için bu şablon içe aktarılamaz.</sys:String>
+  <sys:String x:Key="ImportDialog_Confirm">İçe aktar</sys:String>
+  <sys:String x:Key="ImportDialog_ColSetting">Ayar</sys:String>
+  <sys:String x:Key="ImportDialog_ColBefore">Önce</sys:String>
+  <sys:String x:Key="ImportDialog_ColAfter">Sonra</sys:String>
+
+  <!-- Settings Screen -->
+  <sys:String x:Key="Settings_Title">Ayarlar</sys:String>
+  <sys:String x:Key="Settings_Subtitle">Dil, varsayılan şablon ve veri klasörü</sys:String>
+  <sys:String x:Key="Settings_LanguageLabel">Uygulama dili</sys:String>
+  <sys:String x:Key="Settings_LanguageHint">Değişiklik yeniden başlatma gerekmeden hemen uygulanır.</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateLabel">Varsayılan sandbox şablonu</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateHint">Yeni tam sandbox klonlarında bu şablon önceden seçilir.</sys:String>
+  <sys:String x:Key="Settings_DataFolderLabel">Veri klasörü konumu</sys:String>
+  <sys:String x:Key="Settings_DataFolderHint">Profiller, ayarlar ve kullanıcı şablonları bu klasörde saklanır.</sys:String>
+  <sys:String x:Key="Settings_OpenFolder">Klasörü aç</sys:String>
+  <sys:String x:Key="Settings_Saved">Ayarlar kaydedildi.</sys:String>
+
+  <!-- About Screen -->
+  <sys:String x:Key="About_Title">Hakkında</sys:String>
+  <sys:String x:Key="About_Description">Katvera, Windows uygulamalarını ayrı profillerle yan yana açmayı ve tekrar kullanılabilir sandbox ortamları kurmayı kolaylaştırır.</sys:String>
+  <sys:String x:Key="About_VersionLabel">Sürüm</sys:String>
+  <sys:String x:Key="About_LinksTitle">Destek ve geri bildirim</sys:String>
+  <sys:String x:Key="About_CoffeeTitle">Buy Me a Coffee</sys:String>
+  <sys:String x:Key="About_CoffeeDesc">Projeyi desteklemek için kahve ısmarlayabilirsiniz.</sys:String>
+  <sys:String x:Key="About_OpenLink">Tarayıcıda aç</sys:String>
+  <sys:String x:Key="About_IssuesTitle">Hata ve öneri bildirimi</sys:String>
+  <sys:String x:Key="About_IssuesDesc">Hata bildirimi ve özellik önerileri için proje deposu.</sys:String>
+  <sys:String x:Key="About_NotPublishedYet">Henüz yayımlanmadı</sys:String>
+
+  <!-- Error Dialog -->
+  <sys:String x:Key="ErrorDialog_DefaultTitle">Bir hata oluştu</sys:String>
+  <sys:String x:Key="ErrorDialog_ShowDetails">Teknik ayrıntılar</sys:String>
+  <sys:String x:Key="ErrorDialog_Unexpected">Beklenmeyen bir hata oluştu.</sys:String>
+
+</ResourceDictionary>

@@ -1,0 +1,22 @@
+{
+  "id": "edge",
+  "name": "Microsoft Edge",
+  "executables": [
+    "msedge.exe"
+  ],
+  "knownPaths": [
+    "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "--user-data-dir={profileDir}",
+    "--no-first-run"
+  ],
+  "testedVersions": [],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "Ayrı kullanıcı veri diziniyle başlatılır, ancak Edge Windows hesabıyla otomatik oturum açabilir. Davranış henüz ölçülmedi.",
+    "en": "Launches with a separate user data directory, but Edge may sign in automatically with the Windows account. Behaviour has not been measured yet."
+  },
+  "sourceUrl": null
+}

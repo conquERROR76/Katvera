@@ -1,0 +1,257 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Common / App -->
+  <sys:String x:Key="App_Name">Katvera</sys:String>
+  <sys:String x:Key="App_Subtitle">Independent profile and environment manager</sys:String>
+  <sys:String x:Key="Common_Cancel">Cancel</sys:String>
+  <sys:String x:Key="Common_Save">Save</sys:String>
+  <sys:String x:Key="Common_Create">Create</sys:String>
+  <sys:String x:Key="Common_Close">Close</sys:String>
+  <sys:String x:Key="Common_Back">Back</sys:String>
+  <sys:String x:Key="Common_Continue">Continue</sys:String>
+  <sys:String x:Key="Common_Retry">Retry</sys:String>
+  <sys:String x:Key="Common_Browse">Browse…</sys:String>
+  <sys:String x:Key="Common_Add">Add</sys:String>
+  <sys:String x:Key="Common_Remove">Remove</sys:String>
+  <sys:String x:Key="Common_Delete">Delete</sys:String>
+  <sys:String x:Key="Common_Dismiss">Dismiss</sys:String>
+  <sys:String x:Key="Common_Loading">Loading…</sys:String>
+  <sys:String x:Key="Common_None">(None)</sys:String>
+  <sys:String x:Key="Template_UseDefault">Use default template</sys:String>
+
+  <!-- Window Chrome Automation -->
+  <sys:String x:Key="Chrome_Minimize">Minimize</sys:String>
+  <sys:String x:Key="Chrome_Maximize">Maximize</sys:String>
+  <sys:String x:Key="Chrome_Restore">Restore</sys:String>
+  <sys:String x:Key="Chrome_Close">Close</sys:String>
+
+  <!-- Navigation -->
+  <sys:String x:Key="Nav_Clones">Clones</sys:String>
+  <sys:String x:Key="Nav_Designer">Environment Designer</sys:String>
+  <sys:String x:Key="Nav_Settings">Settings</sys:String>
+  <sys:String x:Key="Nav_About">About</sys:String>
+
+  <!-- Methods / Compatibility / Severity / Theme -->
+  <sys:String x:Key="Method_LightProfile">Light clone</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">Isolated clone</sys:String>
+  <sys:String x:Key="Method_WindowsSandbox">Full sandbox</sys:String>
+
+  <sys:String x:Key="Compat_Verified">Verified</sys:String>
+  <sys:String x:Key="Compat_Partial">Partial support</sys:String>
+  <sys:String x:Key="Compat_Unverified">Unverified</sys:String>
+  <sys:String x:Key="Compat_Unsupported">Unsupported</sys:String>
+  <sys:String x:Key="Compat_Unknown">Unknown</sys:String>
+
+  <sys:String x:Key="Severity_Info">Info</sys:String>
+  <sys:String x:Key="Severity_Warning">Warning</sys:String>
+  <sys:String x:Key="Severity_Error">Error</sys:String>
+
+  <sys:String x:Key="Theme_System">System</sys:String>
+  <sys:String x:Key="Theme_Dark">Dark</sys:String>
+  <sys:String x:Key="Theme_Light">Light</sys:String>
+
+  <!-- Clones Screen -->
+  <sys:String x:Key="Clones_Title">Clones</sys:String>
+  <sys:String x:Key="Clones_Subtitle">Open apps side by side with separate profiles</sys:String>
+  <sys:String x:Key="Clones_NewButton">New clone</sys:String>
+  <sys:String x:Key="Clones_EmptyTitle">No clone profiles yet</sys:String>
+  <sys:String x:Key="Clones_EmptyBody">Create a new clone to launch an app with its own profile folder or inside Windows Sandbox.</sys:String>
+  <sys:String x:Key="Clones_LoadError">Could not load profiles.</sys:String>
+  <sys:String x:Key="Clones_StateRunning">Running</sys:String>
+  <sys:String x:Key="Clones_StateStopped">Stopped</sys:String>
+  <sys:String x:Key="Clones_NeverOpened">Never opened</sys:String>
+  <sys:String x:Key="Clones_LastOpenedPrefix">Last opened: {0}</sys:String>
+  <sys:String x:Key="Clones_SessionKept">Sign-in kept on close</sys:String>
+  <sys:String x:Key="Clones_SessionReset">Reset on close</sys:String>
+  <sys:String x:Key="Clones_SessionUnavailable">Not available yet</sys:String>
+  <sys:String x:Key="Clones_ActionOpen">Open</sys:String>
+  <sys:String x:Key="Clones_ActionOpening">Opening…</sys:String>
+  <sys:String x:Key="Clones_ActionEdit">Edit</sys:String>
+  <sys:String x:Key="Clones_ActionShortcut">Create desktop shortcut</sys:String>
+  <sys:String x:Key="Clones_ShortcutDisabledDataRoot">Desktop shortcuts are unavailable when using a custom data folder (--data-root).</sys:String>
+  <sys:String x:Key="Clones_ActionRemove">Remove</sys:String>
+  <sys:String x:Key="Clones_ShortcutCreated">Desktop shortcut created: {0}</sys:String>
+  <sys:String x:Key="Clones_LaunchFailedTitle">Could not launch profile</sys:String>
+  <sys:String x:Key="Clones_ProfileNotFound">The requested profile was not found ({0}).</sys:String>
+  <sys:String x:Key="Clones_InvalidGuid">Invalid profile identifier: {0}</sys:String>
+
+  <!-- Remove Profile Dialog -->
+  <sys:String x:Key="RemoveDialog_Title">Remove profile</sys:String>
+  <sys:String x:Key="RemoveDialog_Message">"{0}" will be removed from Katvera's list. If you leave the box unticked, the profile folder stays on disk.</sys:String>
+  <sys:String x:Key="RemoveDialog_DeleteDataCheck">Also move the profile's data folder to the Recycle Bin</sys:String>
+  <sys:String x:Key="RemoveDialog_DataPathLabel">Data folder: {0}</sys:String>
+  <sys:String x:Key="RemoveDialog_Confirm">Remove</sys:String>
+
+  <!-- Edit Profile Dialog -->
+  <sys:String x:Key="EditDialog_Title">Edit profile</sys:String>
+  <sys:String x:Key="EditDialog_NameLabel">Profile name</sys:String>
+  <sys:String x:Key="EditDialog_BadgeLabel">Badge text (up to 2 characters)</sys:String>
+  <sys:String x:Key="EditDialog_ColorLabel">Color</sys:String>
+  <sys:String x:Key="EditDialog_HexLabel">Hex color (#RRGGBB)</sys:String>
+  <sys:String x:Key="EditDialog_MethodLabel">Isolation method</sys:String>
+  <sys:String x:Key="EditDialog_TemplateLabel">Sandbox template</sys:String>
+  <sys:String x:Key="EditDialog_NameRequired">Profile name cannot be empty.</sys:String>
+  <sys:String x:Key="EditDialog_InvalidColor">Enter a valid hex color (e.g. #FFDD00).</sys:String>
+  <sys:String x:Key="EditDialog_CurrentTag">Current</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeWarning">This profile is currently set to Full sandbox. Switching to a weaker method removes the security boundary.</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeConfirm">I confirm leaving Full sandbox isolation</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeRequired">Tick the confirmation box before leaving Full sandbox.</sys:String>
+
+  <!-- Unsaved Changes Dialog -->
+  <sys:String x:Key="UnsavedDialog_Title">Unsaved changes</sys:String>
+  <sys:String x:Key="UnsavedDialog_Message">Template "{0}" has unsaved changes. Save before continuing?</sys:String>
+  <sys:String x:Key="UnsavedDialog_Save">Save</sys:String>
+  <sys:String x:Key="UnsavedDialog_DontSave">Don't save</sys:String>
+
+  <!-- New Clone Flow -->
+  <sys:String x:Key="NewClone_Title">New clone</sys:String>
+  <sys:String x:Key="NewClone_Step1">1. Choose app</sys:String>
+  <sys:String x:Key="NewClone_Step2">2. Review recommendation</sys:String>
+  <sys:String x:Key="NewClone_Step3">3. Create</sys:String>
+  <sys:String x:Key="NewClone_Step1Heading">Which app do you want to open?</sys:String>
+  <sys:String x:Key="NewClone_Step1Hint">Apps detected on this PC are listed below, or you can browse for any .exe file.</sys:String>
+  <sys:String x:Key="NewClone_BrowseExe">Browse for .exe…</sys:String>
+  <sys:String x:Key="NewClone_DetectingApps">Scanning installed apps…</sys:String>
+  <sys:String x:Key="NewClone_NoDetectedApps">No catalog apps were found on this PC. You can browse for an .exe file instead.</sys:String>
+  <sys:String x:Key="NewClone_ChangeApp">Change app</sys:String>
+  <sys:String x:Key="NewClone_Evaluating">Preparing recommendation…</sys:String>
+  <sys:String x:Key="NewClone_CompatLabel">Compatibility status:</sys:String>
+  <sys:String x:Key="NewClone_TestedVersionsLabel">Tested versions:</sys:String>
+  <sys:String x:Key="NewClone_ReasonLabel">Recommendation reason</sys:String>
+  <sys:String x:Key="NewClone_UncertaintyLabel">Uncertainty note</sys:String>
+  <sys:String x:Key="NewClone_MethodOptionsTitle">Isolation method</sys:String>
+  <sys:String x:Key="NewClone_RecommendedTag">Recommended</sys:String>
+  <sys:String x:Key="NewClone_UnavailableTag">Unavailable</sys:String>
+  <sys:String x:Key="NewClone_TemplatePickerLabel">Windows Sandbox template</sys:String>
+  <sys:String x:Key="NewClone_Step3Heading">Name the profile and pick its badge</sys:String>
+  <sys:String x:Key="NewClone_BeforeCreateTitle">Before you create</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionKept">Sign-in is kept on close. App profile data is stored in a separate folder.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionReset">Sign-in is not kept on close. Windows Sandbox resets all sessions and changes when closed.</sys:String>
+  <sys:String x:Key="NewClone_NoticeLightBoundary">A light clone is not a security boundary. It only launches the app with a separate profile directory.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSharesSignIn">Warning: this app may store sign-in data outside the profile directory. Accounts may not be separated.</sys:String>
+  <sys:String x:Key="NewClone_PickExeTitle">Select application (.exe)</sys:String>
+
+  <!-- Environment Designer Screen -->
+  <sys:String x:Key="Designer_Title">Environment Designer</sys:String>
+  <sys:String x:Key="Designer_Subtitle">Configure and validate reusable sandbox templates</sys:String>
+  <sys:String x:Key="Designer_TemplatesHeading">Templates</sys:String>
+  <sys:String x:Key="Designer_NewTemplate">New</sys:String>
+  <sys:String x:Key="Designer_Import">Import</sys:String>
+  <sys:String x:Key="Designer_Export">Export</sys:String>
+  <sys:String x:Key="Designer_MoreActions">More actions</sys:String>
+  <sys:String x:Key="Designer_BuiltInBadge">Built-in</sys:String>
+  <sys:String x:Key="Designer_DefaultBadge">Default</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">Unsaved changes</sys:String>
+  <sys:String x:Key="Designer_BuiltInNotice">Built-in templates are read-only. Duplicate to edit.</sys:String>
+  <sys:String x:Key="Designer_DuplicateToEdit">Duplicate to edit</sys:String>
+  <sys:String x:Key="Designer_SetAsDefault">Set as default</sys:String>
+  <sys:String x:Key="Designer_IsDefault">Default template</sys:String>
+  <sys:String x:Key="Designer_TestInSandbox">Test in sandbox</sys:String>
+  <sys:String x:Key="Designer_TestingSandbox">Preparing…</sys:String>
+  <sys:String x:Key="Designer_TestDisabledIssues">Fix blocking validation errors before testing in sandbox.</sys:String>
+  <sys:String x:Key="Designer_InvalidPositiveNumber">Leave blank or enter a whole number greater than zero.</sys:String>
+  <sys:String x:Key="Designer_EmptySelection">Select a template from the list or create a new one.</sys:String>
+  <sys:String x:Key="Designer_SavedNotice">Template saved.</sys:String>
+  <sys:String x:Key="Designer_ExportedNotice">Template exported: {0}</sys:String>
+  <sys:String x:Key="Designer_ImportedNotice">Template imported.</sys:String>
+  <sys:String x:Key="Designer_SandboxLaunched">Windows Sandbox launched.</sys:String>
+  <sys:String x:Key="Designer_DeleteTitle">Delete template</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirm">Delete template "{0}"?</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirmWithProfiles">Delete template "{0}"? Currently {1} profile(s) reference this template.</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameTr">Yeni şablon</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameEn">New template</sys:String>
+
+  <!-- Designer Editor Fields -->
+  <sys:String x:Key="Designer_SectionGeneral">General</sys:String>
+  <sys:String x:Key="Designer_NameTr">Name (Turkish)</sys:String>
+  <sys:String x:Key="Designer_NameEn">Name (English)</sys:String>
+  <sys:String x:Key="Designer_DescTr">Description (Turkish)</sys:String>
+  <sys:String x:Key="Designer_DescEn">Description (English)</sys:String>
+  <sys:String x:Key="Designer_Version">Version</sys:String>
+  <sys:String x:Key="Designer_Method">Method</sys:String>
+
+  <sys:String x:Key="Designer_SectionSystem">Resources and system</sys:String>
+  <sys:String x:Key="Designer_MemoryMB">Memory limit (MB, optional)</sys:String>
+  <sys:String x:Key="Designer_CpuCount">CPU count (optional)</sys:String>
+  <sys:String x:Key="Designer_Theme">Theme</sys:String>
+  <sys:String x:Key="Designer_Language">Language tag (e.g. en-US, blank for unchanged)</sys:String>
+
+  <sys:String x:Key="Designer_SectionPermissions">Permissions and hardware</sys:String>
+  <sys:String x:Key="Designer_Networking">Networking</sys:String>
+  <sys:String x:Key="Designer_Clipboard">Clipboard sharing</sys:String>
+  <sys:String x:Key="Designer_Camera">Camera access</sys:String>
+  <sys:String x:Key="Designer_Microphone">Microphone access</sys:String>
+  <sys:String x:Key="Designer_VirtualGpu">Virtual GPU (vGPU)</sys:String>
+  <sys:String x:Key="Designer_Persistent">Persistent environment preference</sys:String>
+
+  <sys:String x:Key="Designer_SectionDependencies">Dependencies</sys:String>
+  <sys:String x:Key="Designer_CustomDependencyHint">Custom dependency id</sys:String>
+
+  <sys:String x:Key="Designer_SectionFeatures">Windows features</sys:String>
+  <sys:String x:Key="Designer_FeaturePlaceholder">Feature name (e.g. Containers)</sys:String>
+
+  <sys:String x:Key="Designer_SectionApps">Installer apps</sys:String>
+  <sys:String x:Key="Designer_AppName">App name</sys:String>
+  <sys:String x:Key="Designer_InstallerPath">Installer path</sys:String>
+  <sys:String x:Key="Designer_InstallerArgs">Silent install arguments</sys:String>
+  <sys:String x:Key="Designer_InstallerArgsHint">Enter one argument per line (paths with spaces are preserved).</sys:String>
+  <sys:String x:Key="Designer_AddApp">Add app</sys:String>
+  <sys:String x:Key="Designer_NoApps">No installer apps added.</sys:String>
+
+  <sys:String x:Key="Designer_SectionFolders">Shared folders</sys:String>
+  <sys:String x:Key="Designer_HostFolder">Host folder path</sys:String>
+  <sys:String x:Key="Designer_ReadOnly">Read-only</sys:String>
+  <sys:String x:Key="Designer_AddFolder">Add folder</sys:String>
+  <sys:String x:Key="Designer_NoFolders">No shared folders added.</sys:String>
+  <sys:String x:Key="Designer_GeneralIssuesTitle">Validation notes</sys:String>
+  <sys:String x:Key="Designer_PickImportTitle">Select template file (.json)</sys:String>
+  <sys:String x:Key="Designer_PickExportTitle">Export template</sys:String>
+  <sys:String x:Key="Designer_PickFolderTitle">Select shared folder</sys:String>
+  <sys:String x:Key="Designer_PickInstallerTitle">Select installer</sys:String>
+
+  <!-- Import Preview Dialog -->
+  <sys:String x:Key="ImportDialog_Title">Template import preview</sys:String>
+  <sys:String x:Key="ImportDialog_ReplacesWarning">A template with this ID already exists. Importing will replace it.</sys:String>
+  <sys:String x:Key="ImportDialog_NewTemplateInfo">Will be added as a new user template.</sys:String>
+  <sys:String x:Key="ImportDialog_ChangesHeading">Changes</sys:String>
+  <sys:String x:Key="ImportDialog_NoChanges">No setting changes listed.</sys:String>
+  <sys:String x:Key="ImportDialog_IssuesHeading">Validation findings</sys:String>
+  <sys:String x:Key="ImportDialog_NoIssues">No validation issues found.</sys:String>
+  <sys:String x:Key="ImportDialog_BlockedNotice">This template cannot be imported because it has error-level validation issues.</sys:String>
+  <sys:String x:Key="ImportDialog_Confirm">Import</sys:String>
+  <sys:String x:Key="ImportDialog_ColSetting">Setting</sys:String>
+  <sys:String x:Key="ImportDialog_ColBefore">Before</sys:String>
+  <sys:String x:Key="ImportDialog_ColAfter">After</sys:String>
+
+  <!-- Settings Screen -->
+  <sys:String x:Key="Settings_Title">Settings</sys:String>
+  <sys:String x:Key="Settings_Subtitle">Language, default template, and data folder</sys:String>
+  <sys:String x:Key="Settings_LanguageLabel">Application language</sys:String>
+  <sys:String x:Key="Settings_LanguageHint">Applies immediately without restarting.</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateLabel">Default sandbox template</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateHint">Preselected when creating new full sandbox clones.</sys:String>
+  <sys:String x:Key="Settings_DataFolderLabel">Data folder location</sys:String>
+  <sys:String x:Key="Settings_DataFolderHint">Profiles, settings, and user templates are stored here.</sys:String>
+  <sys:String x:Key="Settings_OpenFolder">Open folder</sys:String>
+  <sys:String x:Key="Settings_Saved">Settings saved.</sys:String>
+
+  <!-- About Screen -->
+  <sys:String x:Key="About_Title">About</sys:String>
+  <sys:String x:Key="About_Description">Katvera makes it easy to open Windows apps side by side with separate profiles and build reusable sandbox environments.</sys:String>
+  <sys:String x:Key="About_VersionLabel">Version</sys:String>
+  <sys:String x:Key="About_LinksTitle">Support and feedback</sys:String>
+  <sys:String x:Key="About_CoffeeTitle">Buy Me a Coffee</sys:String>
+  <sys:String x:Key="About_CoffeeDesc">Support development by buying a coffee.</sys:String>
+  <sys:String x:Key="About_OpenLink">Open in browser</sys:String>
+  <sys:String x:Key="About_IssuesTitle">Bug reports and suggestions</sys:String>
+  <sys:String x:Key="About_IssuesDesc">Project repository for bug reports and feature suggestions.</sys:String>
+  <sys:String x:Key="About_NotPublishedYet">Not published yet</sys:String>
+
+  <!-- Error Dialog -->
+  <sys:String x:Key="ErrorDialog_DefaultTitle">An error occurred</sys:String>
+  <sys:String x:Key="ErrorDialog_ShowDetails">Technical details</sys:String>
+  <sys:String x:Key="ErrorDialog_Unexpected">An unexpected error occurred.</sys:String>
+
+</ResourceDictionary>

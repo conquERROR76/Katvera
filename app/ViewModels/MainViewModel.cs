@@ -1,0 +1,161 @@
+using Katvera.App.Infrastructure;
+using Katvera.Core;
+
+namespace Katvera.App.ViewModels;
+
+public enum AppPage
+{
+    Clones,
+    NewClone,
+    Designer,
+    Settings,
+    About
+}
+
+public sealed class MainViewModel : ObservableObject, IDisposable
+{
+    private AppPage _currentPage = AppPage.Clones;
+    private object? _currentViewModel;
+    private bool _isConfirmingLeave;
+
+    public MainViewModel(
+        KatveraServices services,
+        LocalizationService localization,
+        IDialogService dialogs,
+        bool isCustomDataRoot = false)
+    {
+        Localization = localization;
+
+        Clones = new ClonesViewModel(
+            services,
+            localization,
+            dialogs,
+            navigateToNewClone: () => _ = NavigateAsync(AppPage.NewClone),
+            isCustomDataRoot: isCustomDataRoot);
+
+        NewClone = new NewCloneViewModel(
+            services,
+            localization,
+            dialogs,
+            onCompleted: async () => await NavigateAsync(AppPage.Clones),
+            onCancelled: () => _ = NavigateAsync(AppPage.Clones));
+
+        Designer = new DesignerViewModel(services, localization, dialogs);
+        Settings = new SettingsViewModel(services, localization);
+        About = new AboutViewModel(localization);
+
+        NavigateCommand = new RelayCommand<string>(pageName =>
+        {
+            if (Enum.TryParse<AppPage>(pageName, true, out var page))
+            {
+                _ = NavigateAsync(page);
+            }
+        });
+
+        _currentViewModel = Clones;
+    }
+
+    public LocalizationService Localization { get; }
+    public ClonesViewModel Clones { get; }
+    public NewCloneViewModel NewClone { get; }
+    public DesignerViewModel Designer { get; }
+    public SettingsViewModel Settings { get; }
+    public AboutViewModel About { get; }
+
+    public AppPage CurrentPage
+    {
+        get => _currentPage;
+        private set
+        {
+            if (SetProperty(ref _currentPage, value))
+            {
+                NotifyNavActiveProperties();
+            }
+        }
+    }
+
+    public object? CurrentViewModel
+    {
+        get => _currentViewModel;
+        private set => SetProperty(ref _currentViewModel, value);
+    }
+
+    public bool IsClonesNavActive => CurrentPage is AppPage.Clones or AppPage.NewClone;
+    public bool IsDesignerNavActive => CurrentPage == AppPage.Designer;
+    public bool IsSettingsNavActive => CurrentPage == AppPage.Settings;
+    public bool IsAboutNavActive => CurrentPage == AppPage.About;
+
+    public RelayCommand<string> NavigateCommand { get; }
+
+    public async Task NavigateAsync(AppPage page)
+    {
+        if (CurrentPage == AppPage.Designer && page != AppPage.Designer)
+        {
+            if (_isConfirmingLeave)
+            {
+                return;
+            }
+
+            _isConfirmingLeave = true;
+            try
+            {
+                var canLeave = await Designer.ConfirmCanLeaveAsync();
+                if (!canLeave)
+                {
+                    NotifyNavActiveProperties();
+                    return;
+                }
+            }
+            finally
+            {
+                _isConfirmingLeave = false;
+            }
+        }
+
+        CurrentPage = page;
+        CurrentViewModel = page switch
+        {
+            AppPage.Clones => Clones,
+            AppPage.NewClone => NewClone,
+            AppPage.Designer => Designer,
+            AppPage.Settings => Settings,
+            AppPage.About => About,
+            _ => Clones
+        };
+
+        switch (page)
+        {
+            case AppPage.Clones:
+                await Clones.LoadAsync();
+                break;
+            case AppPage.NewClone:
+                await NewClone.InitializeAsync();
+                break;
+            case AppPage.Designer:
+                await Designer.LoadAsync();
+                break;
+            case AppPage.Settings:
+                await Settings.LoadAsync();
+                break;
+        }
+    }
+
+    public bool ConfirmCanClose() =>
+        CurrentPage != AppPage.Designer || Designer.ConfirmCanClose();
+
+    private void NotifyNavActiveProperties()
+    {
+        OnPropertyChanged(nameof(IsClonesNavActive));
+        OnPropertyChanged(nameof(IsDesignerNavActive));
+        OnPropertyChanged(nameof(IsSettingsNavActive));
+        OnPropertyChanged(nameof(IsAboutNavActive));
+    }
+
+    public void Dispose()
+    {
+        Clones.Dispose();
+        NewClone.Dispose();
+        Designer.Dispose();
+        Settings.Dispose();
+    }
+}

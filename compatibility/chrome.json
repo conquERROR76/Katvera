@@ -1,0 +1,23 @@
+{
+  "id": "chrome",
+  "name": "Google Chrome",
+  "executables": [
+    "chrome.exe"
+  ],
+  "knownPaths": [
+    "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+    "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "--user-data-dir={profileDir}",
+    "--no-first-run"
+  ],
+  "testedVersions": [],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "--user-data-dir Chromium belgelerinde ayrı kullanıcı veri dizini için tanımlanmıştır. Çoklu profil davranışı henüz ölçülmedi.",
+    "en": "--user-data-dir is documented in Chromium for overriding the user data directory. Multi-profile behaviour has not been measured yet."
+  },
+  "sourceUrl": "https://chromium.googlesource.com/chromium/src/+/main/docs/user_data_dir.md"
+}

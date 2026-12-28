@@ -1,0 +1,17 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "executables": [
+    "Discord.exe"
+  ],
+  "knownPaths": [],
+  "lightProfileStatus": "unknown",
+  "lightProfileArguments": [],
+  "testedVersions": [],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "Discord için desteklenen ayrı profil başlatma seçeneği tarafımızca bilinmiyor.",
+    "en": "No supported separate-profile launch option is known to us for Discord."
+  },
+  "sourceUrl": null
+}

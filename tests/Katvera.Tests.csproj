@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Katvera.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <DefaultItemExcludes>$(DefaultItemExcludes);HelperApp\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <ProjectReference Include="..\core\Katvera.Core.csproj" />
+    <ProjectReference Include="HelperApp\Cursor.csproj" ReferenceOutputAssembly="false" OutputItemType="HelperAppOutput" />
+  </ItemGroup>
+  <Target Name="CopyHelperApp" AfterTargets="Build">
+    <ItemGroup>
+      <_HelperFiles Include="%(HelperAppOutput.RootDir)%(HelperAppOutput.Directory)Cursor.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_HelperFiles)" DestinationFolder="$(OutDir)HelperApp\" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

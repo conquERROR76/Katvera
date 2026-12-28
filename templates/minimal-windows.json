@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "minimal-windows",
+  "name": {
+    "tr": "Minimal Windows",
+    "en": "Minimal Windows"
+  },
+  "description": {
+    "tr": "Ağ, pano, kamera, mikrofon ve sanal GPU kapalı temiz bir Windows Sandbox ortamı. Kapatıldığında tüm değişiklikler silinir.",
+    "en": "A clean Windows Sandbox environment with networking, clipboard, camera, microphone, and virtual GPU disabled. Everything inside is discarded when closed."
+  },
+  "version": "1.0.0",
+  "method": "windowsSandbox",
+  "apps": [],
+  "dependencies": [],
+  "windowsFeatures": [],
+  "theme": "dark",
+  "language": null,
+  "memoryInMB": 4096,
+  "cpuCount": null,
+  "networking": false,
+  "clipboard": false,
+  "camera": false,
+  "microphone": false,
+  "virtualGpu": false,
+  "sharedFolders": [],
+  "persistent": false
+}

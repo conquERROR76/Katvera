@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="app/Katvera.App.csproj" />
+  <Project Path="core/Katvera.Core.csproj" />
+  <Project Path="tests/Katvera.Tests.csproj" />
+</Solution>

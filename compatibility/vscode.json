@@ -1,0 +1,22 @@
+{
+  "id": "vscode",
+  "name": "Visual Studio Code",
+  "executables": [
+    "Code.exe"
+  ],
+  "knownPaths": [
+    "%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code.exe",
+    "%ProgramFiles%\\Microsoft VS Code\\Code.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "--user-data-dir={profileDir}"
+  ],
+  "testedVersions": [],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "--user-data-dir ayrı ayar ve arayüz durumu için belgelenmiştir; eklentiler varsayılan olarak ortak kalır. Oturum ayrımı henüz ölçülmedi.",
+    "en": "--user-data-dir is documented for separate settings and UI state; installed extensions stay shared by default. Sign-in isolation has not been measured yet."
+  },
+  "sourceUrl": "https://code.visualstudio.com/docs/configure/command-line"
+}

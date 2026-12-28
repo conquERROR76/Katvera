@@ -1,0 +1,9 @@
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+design/
+docs/images/screen-new-clone.png
+docs/images/screen-new-clone-step1.png
+docs/images/screen-settings.png

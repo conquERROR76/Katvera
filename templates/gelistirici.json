@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "gelistirici",
+  "name": {
+    "tr": "Geliştirici Ortamı",
+    "en": "Developer Environment"
+  },
+  "description": {
+    "tr": "Ağ, pano ve sanal GPU açık Windows Sandbox geliştirici ortamı. Sandbox kapandığında sıfırlandığı için bağımlılıklar her başlangıçta yeniden indirilir.",
+    "en": "Windows Sandbox developer environment with networking, clipboard, and virtual GPU enabled. Because the sandbox resets on close, dependencies are downloaded again on every start."
+  },
+  "version": "1.0.0",
+  "method": "windowsSandbox",
+  "apps": [],
+  "dependencies": [
+    "dotnet-desktop-10",
+    "webview2",
+    "vcredist-x64"
+  ],
+  "windowsFeatures": [],
+  "theme": "dark",
+  "language": null,
+  "memoryInMB": 8192,
+  "cpuCount": null,
+  "networking": true,
+  "clipboard": true,
+  "camera": false,
+  "microphone": false,
+  "virtualGpu": true,
+  "sharedFolders": [],
+  "persistent": false
+}

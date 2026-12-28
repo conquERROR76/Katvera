@@ -1,0 +1,21 @@
+{
+  "id": "antigravity",
+  "name": "Antigravity",
+  "executables": [
+    "Antigravity.exe"
+  ],
+  "knownPaths": [
+    "%LOCALAPPDATA%\\Programs\\antigravity\\Antigravity.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "--user-data-dir={profileDir}"
+  ],
+  "testedVersions": [],
+  "sharesSignIn": true,
+  "notes": {
+    "tr": "Oturum bilgileri Windows kimlik deposunda ve kullanıcının .gemini klasöründe tutulur, Antigravity uygulamaları arasında paylaşılır. Bu nedenle ayrı bir veri dizini hesapları büyük olasılıkla ayırmaz; iki hesapla çalışma davranışı henüz ölçülmedi.",
+    "en": "Sign-in is kept in the Windows credential store and under the user's .gemini folder and is shared across Antigravity apps, so a separate data directory probably does not separate accounts. Two-account behaviour has not been measured yet."
+  },
+  "sourceUrl": "https://antigravity.google/docs/install/"
+}

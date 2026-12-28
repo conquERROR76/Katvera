@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:conv="clr-namespace:Katvera.App.Converters">
+
+  <!-- Palette: bykyo core + derived neutral greys + one restrained plum-rose error tone (no red, orange, or green) -->
+  <Color x:Key="WindowBgColor">#0D0D0F</Color>
+  <Color x:Key="SidebarBgColor">#111115</Color>
+  <Color x:Key="SurfaceBgColor">#18181D</Color>
+  <Color x:Key="SurfaceHoverColor">#1F1F26</Color>
+  <Color x:Key="ElevatedBgColor">#22222A</Color>
+  <Color x:Key="InputBgColor">#131318</Color>
+  <Color x:Key="BorderSubtleColor">#272730</Color>
+  <Color x:Key="BorderStrongColor">#3A3A46</Color>
+  <Color x:Key="BorderHoverColor">#4D4D5C</Color>
+
+  <Color x:Key="TextPrimaryColor">#F5F5F7</Color>
+  <Color x:Key="TextSecondaryColor">#B0B0BC</Color>
+  <Color x:Key="TextMutedColor">#8C8C9A</Color>
+  <Color x:Key="TextDisabledColor">#6A6A76</Color>
+
+  <Color x:Key="AccentColor">#FFDD00</Color>
+  <Color x:Key="AccentHoverColor">#FFE540</Color>
+  <Color x:Key="AccentPressedColor">#DFC100</Color>
+  <Color x:Key="AccentOnDarkTextColor">#0D0D0F</Color>
+
+  <!-- Restrained warning (derived from #FFDD00 + #18181D) and restrained error (muted plum-rose, no red/orange/green) -->
+  <Color x:Key="WarningBgColor">#231F13</Color>
+  <Color x:Key="WarningBorderColor">#665922</Color>
+  <Color x:Key="WarningTextColor">#F0D86E</Color>
+
+  <Color x:Key="ErrorBgColor">#261A21</Color>
+  <Color x:Key="ErrorBorderColor">#78465C</Color>
+  <Color x:Key="ErrorAccentColor">#D97D9E</Color>
+  <Color x:Key="ErrorTextColor">#F2B8CC</Color>
+  <Color x:Key="CloseHoverColor">#5E3245</Color>
+
+  <Color x:Key="InfoBgColor">#1A1A22</Color>
+  <Color x:Key="InfoBorderColor">#3A3A48</Color>
+
+  <!-- Brushes -->
+  <SolidColorBrush x:Key="WindowBgBrush" Color="{StaticResource WindowBgColor}" />
+  <SolidColorBrush x:Key="SidebarBgBrush" Color="{StaticResource SidebarBgColor}" />
+  <SolidColorBrush x:Key="SurfaceBgBrush" Color="{StaticResource SurfaceBgColor}" />
+  <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}" />
+  <SolidColorBrush x:Key="ElevatedBgBrush" Color="{StaticResource ElevatedBgColor}" />
+  <SolidColorBrush x:Key="InputBgBrush" Color="{StaticResource InputBgColor}" />
+  <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}" />
+  <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}" />
+  <SolidColorBrush x:Key="BorderHoverBrush" Color="{StaticResource BorderHoverColor}" />
+
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+  <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}" />
+  <SolidColorBrush x:Key="TextDisabledBrush" Color="{StaticResource TextDisabledColor}" />
+
+  <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
+  <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
+  <SolidColorBrush x:Key="AccentTextBrush" Color="{StaticResource AccentOnDarkTextColor}" />
+
+  <SolidColorBrush x:Key="WarningBgBrush" Color="{StaticResource WarningBgColor}" />
+  <SolidColorBrush x:Key="WarningBorderBrush" Color="{StaticResource WarningBorderColor}" />
+  <SolidColorBrush x:Key="WarningTextBrush" Color="{StaticResource WarningTextColor}" />
+
+  <SolidColorBrush x:Key="ErrorBgBrush" Color="{StaticResource ErrorBgColor}" />
+  <SolidColorBrush x:Key="ErrorBorderBrush" Color="{StaticResource ErrorBorderColor}" />
+  <SolidColorBrush x:Key="ErrorAccentBrush" Color="{StaticResource ErrorAccentColor}" />
+  <SolidColorBrush x:Key="ErrorTextBrush" Color="{StaticResource ErrorTextColor}" />
+  <SolidColorBrush x:Key="CloseHoverBrush" Color="{StaticResource CloseHoverColor}" />
+
+  <SolidColorBrush x:Key="InfoBgBrush" Color="{StaticResource InfoBgColor}" />
+  <SolidColorBrush x:Key="InfoBorderBrush" Color="{StaticResource InfoBorderColor}" />
+
+  <!-- Typography -->
+  <FontFamily x:Key="BodyFontFamily">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="DisplayFontFamily">Segoe UI Variable Display, Segoe UI</FontFamily>
+  <FontFamily x:Key="IconFontFamily">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+  <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Segoe UI</FontFamily>
+
+  <!-- Converters -->
+  <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
+  <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+  <conv:InverseBoolConverter x:Key="InverseBool" />
+  <conv:NullToVisibilityConverter x:Key="NullToVis" />
+  <conv:InverseNullToVisibilityConverter x:Key="InverseNullToVis" />
+  <conv:StringNotEmptyToVisibilityConverter x:Key="StringNotEmptyToVis" />
+  <conv:HexToBrushConverter x:Key="HexToBrush" />
+  <conv:HexToContrastBrushConverter x:Key="HexToContrastBrush" />
+  <conv:EqualityToVisibilityConverter x:Key="EqToVis" />
+  <conv:EqualityToBoolConverter x:Key="EqToBool" />
+
+</ResourceDictionary>
