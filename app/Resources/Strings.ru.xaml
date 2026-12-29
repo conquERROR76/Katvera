@@ -367,4 +367,31 @@
   <sys:String x:Key="Clone_Create">Клонировать</sys:String>
   <sys:String x:Key="Clones_OpenSandbox">Открыть песочницу</sys:String>
 
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">Помощь</sys:String>
+  <sys:String x:Key="Help_Title">Помощь и устранение неполадок</sys:String>
+  <sys:String x:Key="Help_Subtitle">Возможные проблемы приложения и Windows, их последствия и несколько пошаговых решений — полностью офлайн.</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">Встроенное офлайн-руководство</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">Поиск по проблеме, коду ошибки (напр. 0x8007, BIOS, DPAPI, сеть, клон)…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">Сбросить поиск</sys:String>
+  <sys:String x:Key="Help_ExpandAll">Развернуть все</sys:String>
+  <sys:String x:Key="Help_CollapseAll">Свернуть все</sys:String>
+  <sys:String x:Key="Help_CategoryAll">Все</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} тем</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">Подходящие темы не найдены</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">Попробуйте другие ключевые слова (например: sandbox, BIOS, интернет, Hyper-V) или сбросьте фильтр.</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">Что происходит? (Результат)</sys:String>
+  <sys:String x:Key="Help_CausesLabel">Возможные причины</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">Способы решения</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">Решение {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">Решений: {0}</sys:String>
+  <sys:String x:Key="Help_CopyCommand">Копировать</sys:String>
+  <sys:String x:Key="Help_Copied">Скопировано</sys:String>
+  <sys:String x:Key="Help_FooterTitle">Не нашли свою проблему в руководстве?</sys:String>
+  <sys:String x:Key="Help_FooterBody">Отправьте код ошибки или описание шагов в GitHub Issues — мы поможем и добавим решение в руководство.</sys:String>
+  <sys:String x:Key="Help_ReportIssue">Сообщить о проблеме</sys:String>
+
 </ResourceDictionary>

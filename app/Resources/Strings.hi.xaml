@@ -1,0 +1,397 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Common / App -->
+  <sys:String x:Key="App_Name">Katvera</sys:String>
+  <sys:String x:Key="App_Subtitle">स्वतंत्र प्रोफ़ाइल और एनवायरनमेंट प्रबंधक</sys:String>
+  <sys:String x:Key="Common_Cancel">रद्द करें</sys:String>
+  <sys:String x:Key="Common_Save">सहेजें</sys:String>
+  <sys:String x:Key="Common_Create">बनाएँ</sys:String>
+  <sys:String x:Key="Common_Close">बंद करें</sys:String>
+  <sys:String x:Key="Common_Back">पीछे</sys:String>
+  <sys:String x:Key="Common_Continue">जारी रखें</sys:String>
+  <sys:String x:Key="Common_Retry">पुनः प्रयास करें</sys:String>
+  <sys:String x:Key="Common_Browse">ब्राउज़ करें…</sys:String>
+  <sys:String x:Key="Common_Add">जोड़ें</sys:String>
+  <sys:String x:Key="Common_Remove">हटाएँ</sys:String>
+  <sys:String x:Key="Common_Delete">मिटाएँ</sys:String>
+  <sys:String x:Key="Common_Dismiss">हटाएँ</sys:String>
+  <sys:String x:Key="Common_Loading">लोड हो रहा है…</sys:String>
+  <sys:String x:Key="Common_None">(कोई नहीं)</sys:String>
+  <sys:String x:Key="Template_UseDefault">डिफ़ॉल्ट टेम्पलेट का उपयोग करें</sys:String>
+
+  <!-- Window Chrome Automation -->
+  <sys:String x:Key="Chrome_Minimize">छोटा करें</sys:String>
+  <sys:String x:Key="Chrome_Maximize">बड़ा करें</sys:String>
+  <sys:String x:Key="Chrome_Restore">पुनर्स्थापित करें</sys:String>
+  <sys:String x:Key="Chrome_Close">बंद करें</sys:String>
+
+  <!-- Navigation -->
+  <sys:String x:Key="Nav_Clones">क्लोन</sys:String>
+  <sys:String x:Key="Nav_Designer">एनवायरनमेंट डिज़ाइनर</sys:String>
+  <sys:String x:Key="Nav_Settings">सेटिंग्स</sys:String>
+  <sys:String x:Key="Nav_About">परिचय</sys:String>
+
+  <!-- Methods / Compatibility / Severity / Theme -->
+  <sys:String x:Key="Method_LightProfile">हल्का क्लोन</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">स्थायी सैंडबॉक्स क्लोन</sys:String>
+  <sys:String x:Key="Method_WindowsSandbox">पूर्ण सैंडबॉक्स</sys:String>
+
+  <sys:String x:Key="Compat_Verified">सत्यापित</sys:String>
+  <sys:String x:Key="Compat_Partial">आंशिक समर्थन</sys:String>
+  <sys:String x:Key="Compat_Unverified">असत्यापित</sys:String>
+  <sys:String x:Key="Compat_Unsupported">असमर्थित</sys:String>
+  <sys:String x:Key="Compat_Unknown">अज्ञात</sys:String>
+
+  <sys:String x:Key="Severity_Info">जानकारी</sys:String>
+  <sys:String x:Key="Severity_Warning">चेतावनी</sys:String>
+  <sys:String x:Key="Severity_Error">त्रुटि</sys:String>
+
+  <sys:String x:Key="Theme_System">सिस्टम</sys:String>
+  <sys:String x:Key="Theme_Dark">गहरा (डार्क)</sys:String>
+  <sys:String x:Key="Theme_Light">हल्का (लाइट)</sys:String>
+
+  <!-- Clones Screen -->
+  <sys:String x:Key="Clones_Title">क्लोन</sys:String>
+  <sys:String x:Key="Clones_Subtitle">अलग-अलग प्रोफ़ाइल के साथ ऐप्स को एक साथ खोलें</sys:String>
+  <sys:String x:Key="Clones_NewButton">नया क्लोन</sys:String>
+  <sys:String x:Key="Clones_EmptyTitle">अभी कोई क्लोन प्रोफ़ाइल नहीं है</sys:String>
+  <sys:String x:Key="Clones_EmptyBody">किसी ऐप को उसके अपने प्रोफ़ाइल फ़ोल्डर या Windows Sandbox के अंदर चलाने के लिए नया क्लोन बनाएँ।</sys:String>
+  <sys:String x:Key="Clones_LoadError">प्रोफ़ाइल लोड नहीं हो सकीं।</sys:String>
+  <sys:String x:Key="Clones_StateRunning">चल रहा है</sys:String>
+  <sys:String x:Key="Clones_StateStopped">बंद</sys:String>
+  <sys:String x:Key="Clones_NeverOpened">कभी नहीं खोला गया</sys:String>
+  <sys:String x:Key="Clones_LastOpenedPrefix">अंतिम बार खोला गया: {0}</sys:String>
+  <sys:String x:Key="Clones_SessionKept">बंद करने पर साइन-इन बना रहता है</sys:String>
+  <sys:String x:Key="Clones_SessionReset">बंद करने पर रीसेट हो जाता है</sys:String>
+  <sys:String x:Key="Clones_SessionUnavailable">अभी उपलब्ध नहीं है</sys:String>
+  <sys:String x:Key="Clones_ActionOpen">खोलें</sys:String>
+  <sys:String x:Key="Clones_ActionOpening">खुल रहा है…</sys:String>
+  <sys:String x:Key="Clones_ActionEdit">संपादित करें</sys:String>
+  <sys:String x:Key="Clones_ActionShortcut">डेस्कटॉप शॉर्टकट बनाएँ</sys:String>
+  <sys:String x:Key="Clones_ShortcutDisabledDataRoot">कस्टम डेटा फ़ोल्डर (--data-root) का उपयोग करते समय डेस्कटॉप शॉर्टकट उपलब्ध नहीं होते।</sys:String>
+  <sys:String x:Key="Clones_ActionRemove">हटाएँ</sys:String>
+  <sys:String x:Key="Clones_ShortcutCreated">डेस्कटॉप शॉर्टकट बनाया गया: {0}</sys:String>
+  <sys:String x:Key="Clones_LaunchFailedTitle">प्रोफ़ाइल शुरू नहीं हो सकी</sys:String>
+  <sys:String x:Key="Clones_ProfileNotFound">अनुरोधित प्रोफ़ाइल नहीं मिली ({0})।</sys:String>
+  <sys:String x:Key="Clones_InvalidGuid">अमान्य प्रोफ़ाइल पहचानकर्ता: {0}</sys:String>
+
+  <!-- Remove Profile Dialog -->
+  <sys:String x:Key="RemoveDialog_Title">प्रोफ़ाइल हटाएँ</sys:String>
+  <sys:String x:Key="RemoveDialog_Message">"{0}" को Katvera की सूची से हटा दिया जाएगा। यदि आप बॉक्स को बिना टिक किए छोड़ते हैं, तो प्रोफ़ाइल फ़ोल्डर डिस्क पर सुरक्षित रहेगा।</sys:String>
+  <sys:String x:Key="RemoveDialog_DeleteDataCheck">प्रोफ़ाइल का डेटा फ़ोल्डर भी रीसायकल बिन में भेजें</sys:String>
+  <sys:String x:Key="RemoveDialog_DataPathLabel">डेटा फ़ोल्डर: {0}</sys:String>
+  <sys:String x:Key="RemoveDialog_Confirm">हटाएँ</sys:String>
+
+  <!-- Edit Profile Dialog -->
+  <sys:String x:Key="EditDialog_Title">प्रोफ़ाइल संपादित करें</sys:String>
+  <sys:String x:Key="EditDialog_NameLabel">प्रोफ़ाइल का नाम</sys:String>
+  <sys:String x:Key="EditDialog_BadgeLabel">बैज टेक्स्ट (अधिकतम 2 अक्षर)</sys:String>
+  <sys:String x:Key="EditDialog_ColorLabel">रंग</sys:String>
+  <sys:String x:Key="EditDialog_HexLabel">हेक्स रंग (#RRGGBB)</sys:String>
+  <sys:String x:Key="EditDialog_MethodLabel">आइसोलेशन विधि</sys:String>
+  <sys:String x:Key="EditDialog_TemplateLabel">सैंडबॉक्स टेम्पलेट</sys:String>
+  <sys:String x:Key="EditDialog_NameRequired">प्रोफ़ाइल का नाम खाली नहीं हो सकता।</sys:String>
+  <sys:String x:Key="EditDialog_InvalidColor">एक मान्य हेक्स रंग दर्ज करें (उदा. #FFDD00)।</sys:String>
+  <sys:String x:Key="EditDialog_CurrentTag">वर्तमान</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeWarning">यह प्रोफ़ाइल वर्तमान में पूर्ण सैंडबॉक्स पर सेट है। कमज़ोर विधि पर स्विच करने से सुरक्षा सीमा हट जाएगी।</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeConfirm">मैं पूर्ण सैंडबॉक्स आइसोलेशन छोड़ने की पुष्टि करता हूँ</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeRequired">पूर्ण सैंडबॉक्स छोड़ने से पहले पुष्टि बॉक्स पर टिक करें।</sys:String>
+
+  <!-- Unsaved Changes Dialog -->
+  <sys:String x:Key="UnsavedDialog_Title">असहेजे गए परिवर्तन</sys:String>
+  <sys:String x:Key="UnsavedDialog_Message">टेम्पलेट "{0}" में असहेजे गए परिवर्तन हैं। जारी रखने से पहले सहेजें?</sys:String>
+  <sys:String x:Key="UnsavedDialog_Save">सहेजें</sys:String>
+  <sys:String x:Key="UnsavedDialog_DontSave">न सहेजें</sys:String>
+
+  <!-- New Clone Flow -->
+  <sys:String x:Key="NewClone_Title">नया क्लोन</sys:String>
+  <sys:String x:Key="NewClone_Step1">1. ऐप चुनें</sys:String>
+  <sys:String x:Key="NewClone_Step2">2. अनुशंसा देखें</sys:String>
+  <sys:String x:Key="NewClone_Step3">3. बनाएँ</sys:String>
+  <sys:String x:Key="NewClone_Step1Heading">आप कौन-सा ऐप खोलना चाहते हैं?</sys:String>
+  <sys:String x:Key="NewClone_Step1Hint">इस पीसी पर पहचाने गए ऐप्स नीचे सूचीबद्ध हैं, या आप किसी भी .exe फ़ाइल को ब्राउज़ कर सकते हैं।</sys:String>
+  <sys:String x:Key="NewClone_BrowseExe">.exe फ़ाइल ब्राउज़ करें…</sys:String>
+  <sys:String x:Key="NewClone_DetectingApps">इंस्टॉल किए गए ऐप्स स्कैन हो रहे हैं…</sys:String>
+  <sys:String x:Key="NewClone_NoDetectedApps">इस पीसी पर कैटलॉग का कोई ऐप नहीं मिला। इसके बजाय आप .exe फ़ाइल ब्राउज़ कर सकते हैं।</sys:String>
+  <sys:String x:Key="NewClone_ChangeApp">ऐप बदलें</sys:String>
+  <sys:String x:Key="NewClone_Evaluating">अनुशंसा तैयार की जा रही है…</sys:String>
+  <sys:String x:Key="NewClone_CompatLabel">संगतता स्थिति:</sys:String>
+  <sys:String x:Key="NewClone_TestedVersionsLabel">परीक्षित संस्करण:</sys:String>
+  <sys:String x:Key="NewClone_ReasonLabel">अनुशंसा का कारण</sys:String>
+  <sys:String x:Key="NewClone_UncertaintyLabel">अनिश्चितता नोट</sys:String>
+  <sys:String x:Key="NewClone_MethodOptionsTitle">आइसोलेशन विधि</sys:String>
+  <sys:String x:Key="NewClone_RecommendedTag">अनुशंसित</sys:String>
+  <sys:String x:Key="NewClone_UnavailableTag">उपलब्ध नहीं</sys:String>
+  <sys:String x:Key="NewClone_TemplatePickerLabel">Windows Sandbox टेम्पलेट</sys:String>
+  <sys:String x:Key="NewClone_Step3Heading">प्रोफ़ाइल को नाम दें और उसका बैज चुनें</sys:String>
+  <sys:String x:Key="NewClone_BeforeCreateTitle">बनाने से पहले</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionKept">बंद करने पर साइन-इन बना रहता है। ऐप का प्रोफ़ाइल डेटा एक अलग फ़ोल्डर में सहेजा जाता है।</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionReset">बंद करने पर साइन-इन बना नहीं रहता। Windows Sandbox बंद होने पर सभी सत्र और परिवर्तन रीसेट कर देता है।</sys:String>
+  <sys:String x:Key="NewClone_NoticeLightBoundary">हल्का क्लोन सुरक्षा सीमा नहीं है। यह केवल ऐप को एक अलग प्रोफ़ाइल निर्देशिका के साथ चलाता है।</sys:String>
+  <sys:String x:Key="NewClone_NoticeSharesSignIn">चेतावनी: यह ऐप साइन-इन डेटा को प्रोफ़ाइल निर्देशिका के बाहर सहेज सकता है। हो सकता है कि खाते अलग न हों।</sys:String>
+  <sys:String x:Key="NewClone_PickExeTitle">एप्लिकेशन चुनें (.exe)</sys:String>
+
+  <!-- Environment Designer Screen -->
+  <sys:String x:Key="Designer_Title">एनवायरनमेंट डिज़ाइनर</sys:String>
+  <sys:String x:Key="Designer_Subtitle">पुनः उपयोगी सैंडबॉक्स टेम्पलेट कॉन्फ़िगर और सत्यापित करें</sys:String>
+  <sys:String x:Key="Designer_TemplatesHeading">टेम्पलेट</sys:String>
+  <sys:String x:Key="Designer_NewTemplate">नया</sys:String>
+  <sys:String x:Key="Designer_Import">आयात करें</sys:String>
+  <sys:String x:Key="Designer_Export">निर्यात करें</sys:String>
+  <sys:String x:Key="Designer_MoreActions">अधिक क्रियाएँ</sys:String>
+  <sys:String x:Key="Designer_BuiltInBadge">अंतर्निहित</sys:String>
+  <sys:String x:Key="Designer_DefaultBadge">डिफ़ॉल्ट</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">असहेजा गया</sys:String>
+  <sys:String x:Key="Designer_BuiltInNotice">अंतर्निहित टेम्पलेट केवल पढ़ने के लिए हैं। संपादित करने के लिए प्रतिलिपि बनाएँ।</sys:String>
+  <sys:String x:Key="Designer_DuplicateToEdit">संपादन हेतु प्रतिलिपि बनाएँ</sys:String>
+  <sys:String x:Key="Designer_SetAsDefault">डिफ़ॉल्ट के रूप में सेट करें</sys:String>
+  <sys:String x:Key="Designer_IsDefault">डिफ़ॉल्ट टेम्पलेट</sys:String>
+  <sys:String x:Key="Designer_TestInSandbox">सैंडबॉक्स में परीक्षण करें</sys:String>
+  <sys:String x:Key="Designer_TestingSandbox">तैयारी हो रही है…</sys:String>
+  <sys:String x:Key="Designer_TestDisabledIssues">सैंडबॉक्स में परीक्षण करने से पहले अवरोधक सत्यापन त्रुटियों को ठीक करें।</sys:String>
+  <sys:String x:Key="Designer_InvalidPositiveNumber">खाली छोड़ें या शून्य से बड़ी पूर्ण संख्या दर्ज करें।</sys:String>
+  <sys:String x:Key="Designer_EmptySelection">सूची से कोई टेम्पलेट चुनें या एक नया बनाएँ।</sys:String>
+  <sys:String x:Key="Designer_SavedNotice">टेम्पलेट सहेजा गया।</sys:String>
+  <sys:String x:Key="Designer_ExportedNotice">टेम्पलेट निर्यात किया गया: {0}</sys:String>
+  <sys:String x:Key="Designer_ImportedNotice">टेम्पलेट आयात किया गया।</sys:String>
+  <sys:String x:Key="Designer_SandboxLaunched">Windows Sandbox शुरू हो गया।</sys:String>
+  <sys:String x:Key="Designer_DeleteTitle">टेम्पलेट मिटाएँ</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirm">क्या टेम्पलेट "{0}" को मिटाएँ?</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirmWithProfiles">क्या टेम्पलेट "{0}" को मिटाएँ? वर्तमान में {1} प्रोफ़ाइल इस टेम्पलेट का उपयोग कर रही हैं।</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameTr">Yeni şablon</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameEn">New template</sys:String>
+
+  <!-- Designer Editor Fields -->
+  <sys:String x:Key="Designer_SectionGeneral">सामान्य</sys:String>
+  <sys:String x:Key="Designer_NameTr">नाम (तुर्की)</sys:String>
+  <sys:String x:Key="Designer_NameEn">नाम (अंग्रेज़ी)</sys:String>
+  <sys:String x:Key="Designer_DescTr">विवरण (तुर्की)</sys:String>
+  <sys:String x:Key="Designer_DescEn">विवरण (अंग्रेज़ी)</sys:String>
+  <sys:String x:Key="Designer_Version">संस्करण</sys:String>
+  <sys:String x:Key="Designer_Method">विधि</sys:String>
+
+  <sys:String x:Key="Designer_SectionSystem">संसाधन और सिस्टम</sys:String>
+  <sys:String x:Key="Designer_MemoryMB">मेमोरी सीमा (MB, वैकल्पिक)</sys:String>
+  <sys:String x:Key="Designer_CpuCount">CPU कोर संख्या (वैकल्पिक)</sys:String>
+  <sys:String x:Key="Designer_Theme">थीम</sys:String>
+  <sys:String x:Key="Designer_Language">भाषा टैग (उदा. hi-IN, अपरिवर्तित रखने के लिए खाली छोड़ें)</sys:String>
+
+  <sys:String x:Key="Designer_SectionPermissions">अनुमतियाँ और हार्डवेयर</sys:String>
+  <sys:String x:Key="Designer_Networking">नेटवर्किंग</sys:String>
+  <sys:String x:Key="Designer_Clipboard">क्लिपबोर्ड साझाकरण</sys:String>
+  <sys:String x:Key="Designer_Camera">कैमरा एक्सेस</sys:String>
+  <sys:String x:Key="Designer_Microphone">माइक्रोफ़ोन एक्सेस</sys:String>
+  <sys:String x:Key="Designer_VirtualGpu">वर्चुअल GPU (vGPU)</sys:String>
+  <sys:String x:Key="Designer_Persistent">स्थायी एनवायरनमेंट प्राथमिकता</sys:String>
+
+  <sys:String x:Key="Designer_SectionDependencies">निर्भरताएँ (डिपेंडेंसी)</sys:String>
+  <sys:String x:Key="Designer_CustomDependencyHint">कस्टम निर्भरता ID</sys:String>
+
+  <sys:String x:Key="Designer_SectionFeatures">Windows सुविधाएँ</sys:String>
+  <sys:String x:Key="Designer_FeaturePlaceholder">सुविधा का नाम (उदा. Containers)</sys:String>
+
+  <sys:String x:Key="Designer_SectionApps">इंस्टॉलर ऐप्स</sys:String>
+  <sys:String x:Key="Designer_AppName">ऐप का नाम</sys:String>
+  <sys:String x:Key="Designer_InstallerPath">इंस्टॉलर पथ</sys:String>
+  <sys:String x:Key="Designer_InstallerArgs">साइलेंट इंस्टॉल आर्गुमेंट्स</sys:String>
+  <sys:String x:Key="Designer_InstallerArgsHint">प्रति पंक्ति एक आर्गुमेंट दर्ज करें (स्पेस वाले पथ सुरक्षित रखे जाते हैं)।</sys:String>
+  <sys:String x:Key="Designer_AddApp">ऐप जोड़ें</sys:String>
+  <sys:String x:Key="Designer_NoApps">कोई इंस्टॉलर ऐप नहीं जोड़ा गया।</sys:String>
+
+  <sys:String x:Key="Designer_SectionFolders">साझा फ़ोल्डर</sys:String>
+  <sys:String x:Key="Designer_HostFolder">होस्ट फ़ोल्डर पथ</sys:String>
+  <sys:String x:Key="Designer_ReadOnly">केवल पढ़ने के लिए</sys:String>
+  <sys:String x:Key="Designer_AddFolder">फ़ोल्डर जोड़ें</sys:String>
+  <sys:String x:Key="Designer_NoFolders">कोई साझा फ़ोल्डर नहीं जोड़ा गया।</sys:String>
+  <sys:String x:Key="Designer_GeneralIssuesTitle">सत्यापन टिप्पणियाँ</sys:String>
+  <sys:String x:Key="Designer_PickImportTitle">टेम्पलेट फ़ाइल चुनें (.json)</sys:String>
+  <sys:String x:Key="Designer_PickExportTitle">टेम्पलेट निर्यात करें</sys:String>
+  <sys:String x:Key="Designer_PickFolderTitle">साझा फ़ोल्डर चुनें</sys:String>
+  <sys:String x:Key="Designer_PickInstallerTitle">इंस्टॉलर चुनें</sys:String>
+
+  <!-- Import Preview Dialog -->
+  <sys:String x:Key="ImportDialog_Title">टेम्पलेट आयात पूर्वावलोकन</sys:String>
+  <sys:String x:Key="ImportDialog_ReplacesWarning">इस ID वाला एक टेम्पलेट पहले से मौजूद है। आयात करने पर यह उसे बदल देगा।</sys:String>
+  <sys:String x:Key="ImportDialog_NewTemplateInfo">इसे नए उपयोगकर्ता टेम्पलेट के रूप में जोड़ा जाएगा।</sys:String>
+  <sys:String x:Key="ImportDialog_ChangesHeading">परिवर्तन</sys:String>
+  <sys:String x:Key="ImportDialog_NoChanges">कोई सेटिंग परिवर्तन सूचीबद्ध नहीं है।</sys:String>
+  <sys:String x:Key="ImportDialog_IssuesHeading">सत्यापन परिणाम</sys:String>
+  <sys:String x:Key="ImportDialog_NoIssues">कोई सत्यापन समस्या नहीं मिली।</sys:String>
+  <sys:String x:Key="ImportDialog_BlockedNotice">त्रुटि-स्तर की सत्यापन समस्याओं के कारण इस टेम्पलेट को आयात नहीं किया जा सकता।</sys:String>
+  <sys:String x:Key="ImportDialog_Confirm">आयात करें</sys:String>
+  <sys:String x:Key="ImportDialog_ColSetting">सेटिंग</sys:String>
+  <sys:String x:Key="ImportDialog_ColBefore">पहले</sys:String>
+  <sys:String x:Key="ImportDialog_ColAfter">बाद में</sys:String>
+
+  <!-- Settings Screen -->
+  <sys:String x:Key="Settings_Title">सेटिंग्स</sys:String>
+  <sys:String x:Key="Settings_Subtitle">भाषा, डिफ़ॉल्ट टेम्पलेट और डेटा फ़ोल्डर</sys:String>
+  <sys:String x:Key="Settings_LanguageLabel">एप्लिकेशन की भाषा</sys:String>
+  <sys:String x:Key="Settings_LanguageHint">बिना पुनरारंभ किए तुरंत लागू होती है।</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateLabel">डिफ़ॉल्ट सैंडबॉक्स टेम्पलेट</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateHint">नए पूर्ण सैंडबॉक्स क्लोन बनाते समय पहले से चुना रहता है।</sys:String>
+  <sys:String x:Key="Settings_DataFolderLabel">डेटा फ़ोल्डर स्थान</sys:String>
+  <sys:String x:Key="Settings_DataFolderHint">प्रोफ़ाइल, सेटिंग्स और उपयोगकर्ता टेम्पलेट यहाँ सहेजे जाते हैं।</sys:String>
+  <sys:String x:Key="Settings_OpenFolder">फ़ोल्डर खोलें</sys:String>
+  <sys:String x:Key="Settings_Saved">सेटिंग्स सहेजी गईं।</sys:String>
+
+  <!-- About Screen -->
+  <sys:String x:Key="About_Title">परिचय</sys:String>
+  <sys:String x:Key="About_Description">Katvera अलग-अलग प्रोफ़ाइल के साथ Windows ऐप्स को एक साथ खोलना और पुनः उपयोगी सैंडबॉक्स एनवायरनमेंट बनाना आसान बनाता है।</sys:String>
+  <sys:String x:Key="About_VersionLabel">संस्करण</sys:String>
+  <sys:String x:Key="About_LinksTitle">सहायता और फ़ीडबैक</sys:String>
+  <sys:String x:Key="About_CoffeeTitle">Buy Me a Coffee</sys:String>
+  <sys:String x:Key="About_CoffeeDesc">एक कॉफ़ी देकर विकास कार्य में सहयोग करें।</sys:String>
+  <sys:String x:Key="About_OpenLink">ब्राउज़र में खोलें</sys:String>
+  <sys:String x:Key="About_IssuesTitle">बग रिपोर्ट और सुझाव</sys:String>
+  <sys:String x:Key="About_IssuesDesc">बग रिपोर्ट और नई सुविधाओं के सुझाव के लिए प्रोजेक्ट रिपॉज़िटरी।</sys:String>
+  <sys:String x:Key="About_NotPublishedYet">अभी प्रकाशित नहीं हुआ</sys:String>
+
+  <!-- Error Dialog -->
+  <sys:String x:Key="ErrorDialog_DefaultTitle">एक त्रुटि हुई</sys:String>
+  <sys:String x:Key="ErrorDialog_ShowDetails">तकनीकी विवरण</sys:String>
+  <sys:String x:Key="ErrorDialog_Unexpected">एक अप्रत्याशित त्रुटि हुई।</sys:String>
+  <sys:String x:Key="Designer_Duplicate">प्रतिलिपि बनाएँ</sys:String>
+  <sys:String x:Key="Filter_Programs">प्रोग्राम</sys:String>
+  <sys:String x:Key="Filter_AllFiles">सभी फ़ाइलें</sys:String>
+
+  <sys:String x:Key="Method_PersistentVm">स्थायी वर्चुअल मशीन</sys:String>
+  <sys:String x:Key="Common_More">अधिक क्रियाएँ</sys:String>
+  <sys:String x:Key="Clones_Restore">बैकअप पुनर्स्थापित करें</sys:String>
+  <sys:String x:Key="Clones_Copy">सेटिंग्स कॉपी करें</sys:String>
+  <sys:String x:Key="Clones_CopyName">{0} (प्रतिलिपि)</sys:String>
+  <sys:String x:Key="Clones_Backup">बैकअप लें…</sys:String>
+  <sys:String x:Key="Clones_BackupDone">बैकअप सहेजा गया: {0}</sys:String>
+  <sys:String x:Key="Clones_RestoreDone">"{0}" पुनर्स्थापित हो गया।</sys:String>
+  <sys:String x:Key="Clones_OpenOutputs">आउटपुट फ़ोल्डर खोलें</sys:String>
+  <sys:String x:Key="Clones_OutputsKept">आउटपुट फ़ोल्डर सुरक्षित रखा जाता है</sys:String>
+  <sys:String x:Key="Clones_OpenGroup">समूह खोलें</sys:String>
+  <sys:String x:Key="Clones_NoGroup">कोई समूह नहीं</sys:String>
+  <sys:String x:Key="Clones_GroupSandboxSkipped">{0}: छोड़ दिया गया, क्योंकि Windows एक समय में केवल एक ही सैंडबॉक्स खोल सकता है।</sys:String>
+  <sys:String x:Key="Clones_VmCheckpoint">चेकपॉइंट बनाएँ</sys:String>
+  <sys:String x:Key="Clones_VmCheckpointDone">चेकपॉइंट बन गया।</sys:String>
+  <sys:String x:Key="Clones_VmRevert">अंतिम चेकपॉइंट पर वापस जाएँ…</sys:String>
+  <sys:String x:Key="Clones_VmRevertDone">वर्चुअल मशीन अंतिम चेकपॉइंट पर वापस आ गई है।</sys:String>
+  <sys:String x:Key="Clones_VmRevertMessage">"{0}" अपने अंतिम चेकपॉइंट पर वापस चला जाएगा। उसके बाद किए गए सभी परिवर्तन हमेशा के लिए खो जाएँगे।</sys:String>
+  <sys:String x:Key="Clones_VmRevertConfirm">वापस जाएँ</sys:String>
+  <sys:String x:Key="Filter_Backup">Katvera बैकअप</sys:String>
+  <sys:String x:Key="Filter_Iso">Windows सेटअप इमेज</sys:String>
+  <sys:String x:Key="Password_Label">पासवर्ड (कम से कम 8 अक्षर)</sys:String>
+  <sys:String x:Key="Password_Repeat">पासवर्ड दोहराएँ</sys:String>
+  <sys:String x:Key="Password_Mismatch">पासवर्ड मेल नहीं खाते।</sys:String>
+  <sys:String x:Key="Password_TooShort">पासवर्ड कम से कम 8 अक्षरों का होना चाहिए।</sys:String>
+  <sys:String x:Key="Backup_Title">प्रोफ़ाइल का बैकअप लें</sys:String>
+  <sys:String x:Key="Backup_Message">बैकअप में साइन-इन किए गए सत्र हो सकते हैं, इसलिए इसे पासवर्ड से एन्क्रिप्ट किया जाता है। पासवर्ड के बिना इसे खोला नहीं जा सकता। ब्राउज़र साइन-इन को आपके Windows खाते से जोड़ते हैं, इसलिए दूसरे पीसी पर फिर से साइन-इन करना पड़ सकता है।</sys:String>
+  <sys:String x:Key="Backup_Confirm">बैकअप लें</sys:String>
+  <sys:String x:Key="Restore_Title">बैकअप पुनर्स्थापित करें</sys:String>
+  <sys:String x:Key="Restore_Message">इस बैकअप का पासवर्ड दर्ज करें।</sys:String>
+  <sys:String x:Key="Restore_Confirm">पुनर्स्थापित करें</sys:String>
+  <sys:String x:Key="Restore_Review" xml:space="preserve">"{0}" को एक नई प्रोफ़ाइल के रूप में जोड़ा जाएगा।
+
+प्रोग्राम: {1}
+अतिरिक्त आर्गुमेंट्स: {2}
+
+केवल उन्हीं बैकअप को पुनर्स्थापित करें जिन पर आपको भरोसा हो।</sys:String>
+  <sys:String x:Key="Restore_ExeMissing">यह प्रोग्राम इस पीसी पर नहीं मिला। जब तक आप इसे इंस्टॉल नहीं करते, प्रोफ़ाइल नहीं खुलेगी।</sys:String>
+  <sys:String x:Key="RemoveDialog_VmMessage">"{0}" को Katvera सूची से हटा दिया जाएगा। जब तक आप बॉक्स पर टिक नहीं करते, वर्चुअल मशीन Hyper-V प्रबंधक में बनी रहेगी।</sys:String>
+  <sys:String x:Key="RemoveDialog_VmCheck">वर्चुअल मशीन और उसकी डिस्क को हमेशा के लिए मिटाएँ</sys:String>
+  <sys:String x:Key="RemoveDialog_VmDetail">इसके भीतर सब कुछ मिटा दिया जाएगा। यह रीसायकल बिन में नहीं जाएगा और इसे पूर्ववत नहीं किया जा सकता।</sys:String>
+  <sys:String x:Key="Field_Group">समूह (वैकल्पिक)</sys:String>
+  <sys:String x:Key="Field_GroupHint">एक ही समूह की प्रोफ़ाइल एक साथ सूचीबद्ध होती हैं और एक क्लिक में खुल जाती हैं।</sys:String>
+  <sys:String x:Key="Field_KeepOutput">आउटपुट फ़ोल्डर सुरक्षित रखें</sys:String>
+  <sys:String x:Key="Field_KeepOutputHint">सैंडबॉक्स डेस्कटॉप पर मौजूद "Katvera Çıktılar" फ़ोल्डर बंद करने के बाद भी बना रहता है। सैंडबॉक्स के प्रोग्राम इसमें फ़ाइलें लिख सकते हैं। यह Documents\Katvera के अंतर्गत सहेजा जाता है।</sys:String>
+  <sys:String x:Key="Vm_Iso">Windows सेटअप इमेज (.iso)</sys:String>
+  <sys:String x:Key="Vm_Memory">मेमोरी (MB)</sys:String>
+  <sys:String x:Key="Vm_Disk">अधिकतम डिस्क (GB)</sys:String>
+  <sys:String x:Key="Vm_Network">इंटरनेट से कनेक्ट करें</sys:String>
+  <sys:String x:Key="Vm_Notice">बंद करने पर सब कुछ सुरक्षित रहता है। यह वर्चुअल मशीन आपके Windows से अलग है। आप इसके अंदर Windows और ऐप इंस्टॉल करते हैं। बनाने, खोलने और चेकपॉइंट के लिए हर बार व्यवस्थापक (एडमिनिस्ट्रेटर) की अनुमति आवश्यक होती है।</sys:String>
+  <sys:String x:Key="Vm_InvalidNumbers">मेमोरी और डिस्क के लिए संख्याएँ दर्ज करें।</sys:String>
+  <sys:String x:Key="Settings_DesktopLabel">डेस्कटॉप</sys:String>
+  <sys:String x:Key="Settings_Tray">बंद करने पर सूचना क्षेत्र (सिस्टम ट्रे) में चालू रखें</sys:String>
+  <sys:String x:Key="Settings_Hotkey">Ctrl+Alt+K त्वरित लॉन्च मेनू दिखाता है</sys:String>
+  <sys:String x:Key="Settings_HotkeyHint">केवल तब काम करता है जब Katvera चल रहा हो।</sys:String>
+  <sys:String x:Key="Settings_HotkeyTaken">कोई अन्य प्रोग्राम पहले से Ctrl+Alt+K का उपयोग कर रहा है।</sys:String>
+  <sys:String x:Key="Settings_FileMenu">राइट-क्लिक मेनू में "Katvera में खोलें" और "Katvera से क्लोन करें" जोड़ें</sys:String>
+  <sys:String x:Key="Settings_FileMenuHint">फ़ाइल या फ़ोल्डर की एक प्रति सैंडबॉक्स में खुलती है, और प्रोग्राम स्वतंत्र रूप से शुरू होता है। Windows 11 पर यह "अधिक विकल्प दिखाएँ" के अंतर्गत दिखाई देता है।</sys:String>
+  <sys:String x:Key="Shell_OpenInSandbox">Katvera में खोलें</sys:String>
+  <sys:String x:Key="Settings_Updates">दिन में एक बार नए संस्करण की जाँच करें</sys:String>
+  <sys:String x:Key="Settings_UpdatesHint">GitHub से जुड़ता है। आपकी अनुमति के बिना कुछ भी इंस्टॉल नहीं होता।</sys:String>
+  <sys:String x:Key="Update_Check">अपडेट की जाँच करें</sys:String>
+  <sys:String x:Key="Update_Desc">नए संस्करण प्रोजेक्ट रिपॉज़िटरी से आते हैं।</sys:String>
+  <sys:String x:Key="Update_None">कोई नया रिलीज़ नहीं मिला।</sys:String>
+  <sys:String x:Key="Update_Available">संस्करण {0} उपलब्ध है।</sys:String>
+  <sys:String x:Key="Update_AvailableStatus">Katvera {0} उपलब्ध है। इसे परिचय पृष्ठ से इंस्टॉल करें।</sys:String>
+  <sys:String x:Key="Update_Install">डाउनलोड और इंस्टॉल करें</sys:String>
+  <sys:String x:Key="Update_Working">कार्य जारी है…</sys:String>
+  <sys:String x:Key="Quick_Title">त्वरित लॉन्च</sys:String>
+  <sys:String x:Key="Quick_Empty">अभी कोई प्रोफ़ाइल नहीं है।</sys:String>
+  <sys:String x:Key="Quick_OpenApp">Katvera खोलें</sys:String>
+  <sys:String x:Key="Quick_Exit">बाहर निकलें</sys:String>
+  <sys:String x:Key="Settings_ReadyLabel">हर सैंडबॉक्स में तैयार ऐप्स</sys:String>
+  <sys:String x:Key="Settings_ReadyHint">आपके चुने गए ऐप्स पृष्ठभूमि में एक बार तैयार कर लिए जाते हैं। इसके बाद वे बिना इंस्टॉलेशन के हर सैंडबॉक्स के डेस्कटॉप पर उपलब्ध रहते हैं, भले ही नेटवर्क न हो। ये आपके पीसी पर इंस्टॉल नहीं होते और केवल डिस्क स्थान लेते हैं। साइन-इन सुरक्षित नहीं रहते।</sys:String>
+  <sys:String x:Key="Settings_ReadyDownloading">चुने गए ऐप्स पृष्ठभूमि में तैयार किए जा रहे हैं। इसमें कुछ मिनट लग सकते हैं…</sys:String>
+  <sys:String x:Key="Settings_ReadyDone">चुने गए ऐप्स हर सैंडबॉक्स में तैयार हैं।</sys:String>
+  <sys:String x:Key="Settings_ReadyMissing">कुछ ऐप्स तैयार नहीं हो सके। कोई भी खुला सैंडबॉक्स बंद करें और अपना कनेक्शन जाँचें। Katvera अगली बार शुरू होने पर फिर से प्रयास करेगा।</sys:String>
+  <sys:String x:Key="Sandbox_AskTitle">सैंडबॉक्स कैसे खुलना चाहिए?</sys:String>
+  <sys:String x:Key="Sandbox_AskMessage">इसमें कौन-से ऐप्स होने चाहिए?</sys:String>
+  <sys:String x:Key="Sandbox_WithApps">Katvera के ऐप्स के साथ</sys:String>
+  <sys:String x:Key="Sandbox_WithAppsHint">Chrome, LibreOffice, VLC, 7-Zip और सेटिंग्स में चुने गए अन्य ऐप्स डेस्कटॉप पर तैयार रहते हैं।</sys:String>
+  <sys:String x:Key="Sandbox_Empty">पूरी तरह खाली</sys:String>
+  <sys:String x:Key="Sandbox_EmptyHint">केवल Windows और वह जो टेम्पलेट जोड़ता है।</sys:String>
+  <sys:String x:Key="Sandbox_ModeLabel">मोड</sys:String>
+  <sys:String x:Key="Sandbox_ModeCustom">मेरा अपना टेम्पलेट</sys:String>
+  <sys:String x:Key="Sandbox_Memory">मेमोरी (RAM)</sys:String>
+  <sys:String x:Key="Sandbox_DontAsk">मुझसे फिर न पूछें</sys:String>
+  <sys:String x:Key="Sandbox_DontAskHint">आपकी पसंद याद रखी जाएगी। आप इसे सेटिंग्स में बदल सकते हैं।</sys:String>
+  <sys:String x:Key="Sandbox_Open">खोलें</sys:String>
+  <sys:String x:Key="Folders_Label">साझा फ़ोल्डर</sys:String>
+  <sys:String x:Key="Folders_Hint">साझा फ़ोल्डर वाले मोड में, सैंडबॉक्स इन फ़ोल्डरों को अपने डेस्कटॉप पर दिखाता है।</sys:String>
+  <sys:String x:Key="Folders_Pick">साझा करने के लिए फ़ोल्डर चुनें</sys:String>
+  <sys:String x:Key="Folders_Add">फ़ोल्डर जोड़ें</sys:String>
+  <sys:String x:Key="Folders_Writable">परिवर्तन की अनुमति दें</sys:String>
+  <sys:String x:Key="Folders_WritableHint">चालू होने पर, सैंडबॉक्स के प्रोग्राम इस फ़ोल्डर की फ़ाइलों को बदल और मिटा सकते हैं।</sys:String>
+  <sys:String x:Key="Settings_StartLabel">जब कोई सैंडबॉक्स खुलता है</sys:String>
+  <sys:String x:Key="Settings_StartHint">हर सैंडबॉक्स Katvera के ऐप्स के साथ या खाली खुल सकता है।</sys:String>
+  <sys:String x:Key="Settings_StartAsk">हर बार पूछें</sys:String>
+  <sys:String x:Key="Settings_SandboxMode">खाली सैंडबॉक्स का मोड</sys:String>
+  <sys:String x:Key="Settings_FileMode">राइट-क्लिक मेनू से खोली गई फ़ाइलों का मोड</sys:String>
+  <sys:String x:Key="Settings_MemoryHint">हर उस टेम्पलेट पर लागू होता है जो अपनी मेमोरी निर्धारित नहीं करता।</sys:String>
+  <sys:String x:Key="Shell_OpenArchive">आर्काइव को Katvera में खोलें</sys:String>
+  <sys:String x:Key="Shell_Clone">Katvera से क्लोन करें</sys:String>
+  <sys:String x:Key="Shell_CloneFolder">अंदर के ऐप को Katvera से क्लोन करें</sys:String>
+  <sys:String x:Key="Clone_Name">क्लोन का नाम</sys:String>
+  <sys:String x:Key="Clone_Shortcut">डेस्कटॉप पर शॉर्टकट रखें</sys:String>
+  <sys:String x:Key="Clone_OpenNow">बनते ही इसे खोलें</sys:String>
+  <sys:String x:Key="Clone_Create">क्लोन करें</sys:String>
+  <sys:String x:Key="Clones_OpenSandbox">सैंडबॉक्स खोलें</sys:String>
+
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">सहायता</sys:String>
+  <sys:String x:Key="Help_Title">सहायता और समस्या निवारण</sys:String>
+  <sys:String x:Key="Help_Subtitle">ऐप और Windows की समस्याएँ, उनके परिणाम और चरण-दर-चरण समाधान — पूरी तरह ऑफ़लाइन।</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">अंतर्निहित ऑफ़लाइन मार्गदर्शिका</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">समस्या, त्रुटि कोड (उदा. 0x8007, BIOS, DPAPI, नेटवर्क, क्लोन) या लक्षण खोजें…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">खोज साफ़ करें</sys:String>
+  <sys:String x:Key="Help_ExpandAll">सभी फैलाएँ</sys:String>
+  <sys:String x:Key="Help_CollapseAll">सभी समेटें</sys:String>
+  <sys:String x:Key="Help_CategoryAll">सभी</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} विषय</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">कोई मेल खाता विषय नहीं मिला</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">अलग कीवर्ड आज़माएँ (उदा. सैंडबॉक्स, BIOS, इंटरनेट, क्लोन, Hyper-V) या श्रेणी फ़िल्टर हटाएँ।</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">क्या होता है? (परिणाम)</sys:String>
+  <sys:String x:Key="Help_CausesLabel">संभावित कारण</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">समाधान</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">समाधान {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">{0} समाधान</sys:String>
+  <sys:String x:Key="Help_CopyCommand">कॉपी करें</sys:String>
+  <sys:String x:Key="Help_Copied">कॉपी हो गया</sys:String>
+  <sys:String x:Key="Help_FooterTitle">क्या आपकी समस्या यहाँ सूचीबद्ध नहीं है?</sys:String>
+  <sys:String x:Key="Help_FooterBody">त्रुटि कोड या चरण GitHub Issues पर साझा करें ताकि हम इसे ठीक कर सकें और अंतर्निहित मार्गदर्शिका में जोड़ सकें।</sys:String>
+  <sys:String x:Key="Help_ReportIssue">समस्या की रिपोर्ट करें</sys:String>
+
+</ResourceDictionary>

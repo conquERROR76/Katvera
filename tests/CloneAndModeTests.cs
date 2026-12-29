@@ -107,7 +107,8 @@ public sealed class CloneAndModeTests
 public sealed class TranslationTests
 {
     private static readonly string Repo = FindRepo();
-    public static TheoryData<string> Added => ["ar", "ru", "de"];
+    public static TheoryData<string> Added => ["ar", "ru", "de", "sl", "es", "zh", "pt", "pt-br", "fr", "hi"];
+    public static TheoryData<string> AllLanguages => ["tr", "en", "ar", "ru", "de", "sl", "es", "zh", "pt", "pt-br", "fr", "hi"];
 
     private static string FindRepo()
     {
@@ -166,5 +167,52 @@ public sealed class TranslationTests
         Assert.EndsWith(@"C:\a (1)", new LocalizedText("x", @"Could not start the sandbox. C:\a (1)").For("ru"));
         Assert.Equal("Özel", new LocalizedText("Özel", "").For("ar"));
         Assert.Equal("Untranslated", new LocalizedText("Çevrilmemiş", "Untranslated").For("ar"));
+    }
+
+    [Theory]
+    [MemberData(nameof(AllLanguages))]
+    public void HelpGuide_HasEveryArticleAndCategory(string language)
+    {
+        var english = HelpGuideStore.Load("en");
+        var localized = HelpGuideStore.Load(language);
+
+        Assert.NotEmpty(english.Categories);
+        Assert.True(english.Articles.Count >= 20);
+        Assert.Equal(english.Categories.Select(c => c.Id), localized.Categories.Select(c => c.Id));
+        Assert.Equal(english.Articles.Select(a => a.Id), localized.Articles.Select(a => a.Id));
+
+        Assert.All(localized.Categories, c => Assert.False(string.IsNullOrWhiteSpace(c.Title), c.Id));
+        Assert.All(localized.Articles, a =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(a.Title), a.Id);
+            Assert.False(string.IsNullOrWhiteSpace(a.Summary), a.Id);
+            Assert.False(string.IsNullOrWhiteSpace(a.Outcome), a.Id);
+            Assert.NotEmpty(a.Causes);
+            Assert.True(a.Solutions.Count >= 2, $"{language}:{a.Id} should have multiple solutions");
+            Assert.All(a.Solutions, s =>
+            {
+                Assert.False(string.IsNullOrWhiteSpace(s.Title), a.Id);
+                Assert.NotEmpty(s.Steps);
+            });
+        });
+    }
+
+    [Fact]
+    public void HelpGuide_SearchFindsByErrorCodeDiacriticsAndCategory()
+    {
+        var tr = HelpGuideStore.Load("tr");
+
+        var byCode = HelpGuideStore.Search(tr, "0x80070002");
+        Assert.Contains(byCode, a => a.Id == "sandbox-error-codes");
+
+        var byAscii = HelpGuideStore.Search(tr, "sanallastirma");
+        Assert.Contains(byAscii, a => a.Id == "virtualization-bios-disabled");
+
+        var byCategory = HelpGuideStore.Search(tr, "", "network");
+        Assert.NotEmpty(byCategory);
+        Assert.All(byCategory, a => Assert.Equal("network", a.CategoryId));
+
+        var none = HelpGuideStore.Search(tr, "nonexistent-xyz-99999");
+        Assert.Empty(none);
     }
 }

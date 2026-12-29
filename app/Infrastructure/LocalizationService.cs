@@ -9,11 +9,37 @@ public sealed class LocalizationService : ObservableObject
     private const string StringsPathPrefix = "Resources/Strings.";
     // Arabic numbers and dates would follow the region. Plain "ar" keeps both simple.
     private static readonly Dictionary<string, string> Cultures = new(StringComparer.OrdinalIgnoreCase)
-        { ["tr"] = "tr-TR", ["en"] = "en-US", ["ar"] = "ar", ["ru"] = "ru-RU", ["de"] = "de-DE" };
+    {
+        ["tr"] = "tr-TR",
+        ["en"] = "en-US",
+        ["ar"] = "ar",
+        ["ru"] = "ru-RU",
+        ["de"] = "de-DE",
+        ["sl"] = "sl-SI",
+        ["es"] = "es-ES",
+        ["zh"] = "zh-CN",
+        ["pt"] = "pt-PT",
+        ["pt-br"] = "pt-BR",
+        ["fr"] = "fr-FR",
+        ["hi"] = "hi-IN"
+    };
 
     /// <summary>Codes with the name that speakers of the language use.</summary>
     public static IReadOnlyList<(string Code, string Name)> Languages { get; } =
-        [("tr", "Türkçe"), ("en", "English"), ("ar", "العربية"), ("ru", "Русский"), ("de", "Deutsch")];
+    [
+        ("tr", "Türkçe"),
+        ("en", "English"),
+        ("ar", "العربية"),
+        ("ru", "Русский"),
+        ("de", "Deutsch"),
+        ("sl", "Slovenščina"),
+        ("es", "Español"),
+        ("zh", "中文 (简体)"),
+        ("pt", "Português"),
+        ("pt-br", "Português (Brasil)"),
+        ("fr", "Français"),
+        ("hi", "हिन्दी")
+    ];
 
     private ResourceDictionary? _currentStringsDictionary;
     private string _language = "tr";
@@ -30,7 +56,14 @@ public sealed class LocalizationService : ObservableObject
 
     public void SetLanguage(string language)
     {
-        var normalized = Cultures.ContainsKey(language) ? language.ToLowerInvariant() : "tr";
+        var candidate = language is null ? "tr" : language.Trim().ToLowerInvariant() switch
+        {
+            "ptbr" or "pt_br" => "pt-br",
+            "zh-cn" or "zh_cn" or "zh-hans" => "zh",
+            "pt-pt" or "pt_pt" => "pt",
+            var other => other
+        };
+        var normalized = Cultures.ContainsKey(candidate) ? candidate : "tr";
         var sourceUri = new Uri($"{StringsPathPrefix}{normalized}.xaml", UriKind.Relative);
         var newDictionary = new ResourceDictionary { Source = sourceUri };
 

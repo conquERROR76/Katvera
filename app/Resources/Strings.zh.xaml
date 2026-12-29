@@ -1,0 +1,397 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Common / App -->
+  <sys:String x:Key="App_Name">Katvera</sys:String>
+  <sys:String x:Key="App_Subtitle">独立配置文件与环境管理器</sys:String>
+  <sys:String x:Key="Common_Cancel">取消</sys:String>
+  <sys:String x:Key="Common_Save">保存</sys:String>
+  <sys:String x:Key="Common_Create">创建</sys:String>
+  <sys:String x:Key="Common_Close">关闭</sys:String>
+  <sys:String x:Key="Common_Back">返回</sys:String>
+  <sys:String x:Key="Common_Continue">继续</sys:String>
+  <sys:String x:Key="Common_Retry">重试</sys:String>
+  <sys:String x:Key="Common_Browse">浏览…</sys:String>
+  <sys:String x:Key="Common_Add">添加</sys:String>
+  <sys:String x:Key="Common_Remove">移除</sys:String>
+  <sys:String x:Key="Common_Delete">删除</sys:String>
+  <sys:String x:Key="Common_Dismiss">关闭提示</sys:String>
+  <sys:String x:Key="Common_Loading">正在加载…</sys:String>
+  <sys:String x:Key="Common_None">（无）</sys:String>
+  <sys:String x:Key="Template_UseDefault">使用默认模板</sys:String>
+
+  <!-- Window Chrome Automation -->
+  <sys:String x:Key="Chrome_Minimize">最小化</sys:String>
+  <sys:String x:Key="Chrome_Maximize">最大化</sys:String>
+  <sys:String x:Key="Chrome_Restore">还原</sys:String>
+  <sys:String x:Key="Chrome_Close">关闭</sys:String>
+
+  <!-- Navigation -->
+  <sys:String x:Key="Nav_Clones">克隆</sys:String>
+  <sys:String x:Key="Nav_Designer">环境设计器</sys:String>
+  <sys:String x:Key="Nav_Settings">设置</sys:String>
+  <sys:String x:Key="Nav_About">关于</sys:String>
+
+  <!-- Methods / Compatibility / Severity / Theme -->
+  <sys:String x:Key="Method_LightProfile">轻量克隆</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">持久沙盒克隆</sys:String>
+  <sys:String x:Key="Method_WindowsSandbox">完整沙盒</sys:String>
+
+  <sys:String x:Key="Compat_Verified">已验证</sys:String>
+  <sys:String x:Key="Compat_Partial">部分支持</sys:String>
+  <sys:String x:Key="Compat_Unverified">未验证</sys:String>
+  <sys:String x:Key="Compat_Unsupported">不支持</sys:String>
+  <sys:String x:Key="Compat_Unknown">未知</sys:String>
+
+  <sys:String x:Key="Severity_Info">信息</sys:String>
+  <sys:String x:Key="Severity_Warning">警告</sys:String>
+  <sys:String x:Key="Severity_Error">错误</sys:String>
+
+  <sys:String x:Key="Theme_System">跟随系统</sys:String>
+  <sys:String x:Key="Theme_Dark">深色</sys:String>
+  <sys:String x:Key="Theme_Light">浅色</sys:String>
+
+  <!-- Clones Screen -->
+  <sys:String x:Key="Clones_Title">克隆</sys:String>
+  <sys:String x:Key="Clones_Subtitle">使用独立配置文件并行打开多个应用</sys:String>
+  <sys:String x:Key="Clones_NewButton">新建克隆</sys:String>
+  <sys:String x:Key="Clones_EmptyTitle">尚无克隆配置文件</sys:String>
+  <sys:String x:Key="Clones_EmptyBody">创建一个新克隆，使用独立配置文件夹或在 Windows Sandbox 中启动应用。</sys:String>
+  <sys:String x:Key="Clones_LoadError">无法加载配置文件。</sys:String>
+  <sys:String x:Key="Clones_StateRunning">运行中</sys:String>
+  <sys:String x:Key="Clones_StateStopped">已停止</sys:String>
+  <sys:String x:Key="Clones_NeverOpened">从未打开</sys:String>
+  <sys:String x:Key="Clones_LastOpenedPrefix">上次打开：{0}</sys:String>
+  <sys:String x:Key="Clones_SessionKept">关闭后保留登录状态</sys:String>
+  <sys:String x:Key="Clones_SessionReset">关闭后重置</sys:String>
+  <sys:String x:Key="Clones_SessionUnavailable">暂不可用</sys:String>
+  <sys:String x:Key="Clones_ActionOpen">打开</sys:String>
+  <sys:String x:Key="Clones_ActionOpening">正在打开…</sys:String>
+  <sys:String x:Key="Clones_ActionEdit">编辑</sys:String>
+  <sys:String x:Key="Clones_ActionShortcut">创建桌面快捷方式</sys:String>
+  <sys:String x:Key="Clones_ShortcutDisabledDataRoot">使用自定义数据文件夹（--data-root）时无法创建桌面快捷方式。</sys:String>
+  <sys:String x:Key="Clones_ActionRemove">移除</sys:String>
+  <sys:String x:Key="Clones_ShortcutCreated">已创建桌面快捷方式：{0}</sys:String>
+  <sys:String x:Key="Clones_LaunchFailedTitle">无法启动配置文件</sys:String>
+  <sys:String x:Key="Clones_ProfileNotFound">找不到请求的配置文件（{0}）。</sys:String>
+  <sys:String x:Key="Clones_InvalidGuid">无效的配置文件标识符：{0}</sys:String>
+
+  <!-- Remove Profile Dialog -->
+  <sys:String x:Key="RemoveDialog_Title">移除配置文件</sys:String>
+  <sys:String x:Key="RemoveDialog_Message">将从 Katvera 列表中移除“{0}”。如果不勾选下方选项，配置文件夹仍会保留在磁盘上。</sys:String>
+  <sys:String x:Key="RemoveDialog_DeleteDataCheck">同时将配置文件的数据文件夹移至回收站</sys:String>
+  <sys:String x:Key="RemoveDialog_DataPathLabel">数据文件夹：{0}</sys:String>
+  <sys:String x:Key="RemoveDialog_Confirm">移除</sys:String>
+
+  <!-- Edit Profile Dialog -->
+  <sys:String x:Key="EditDialog_Title">编辑配置文件</sys:String>
+  <sys:String x:Key="EditDialog_NameLabel">配置文件名称</sys:String>
+  <sys:String x:Key="EditDialog_BadgeLabel">徽章文字（最多 2 个字符）</sys:String>
+  <sys:String x:Key="EditDialog_ColorLabel">颜色</sys:String>
+  <sys:String x:Key="EditDialog_HexLabel">十六进制颜色（#RRGGBB）</sys:String>
+  <sys:String x:Key="EditDialog_MethodLabel">隔离方式</sys:String>
+  <sys:String x:Key="EditDialog_TemplateLabel">沙盒模板</sys:String>
+  <sys:String x:Key="EditDialog_NameRequired">配置文件名称不能为空。</sys:String>
+  <sys:String x:Key="EditDialog_InvalidColor">请输入有效的十六进制颜色（例如 #FFDD00）。</sys:String>
+  <sys:String x:Key="EditDialog_CurrentTag">当前</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeWarning">此配置文件当前设置为完整沙盒。切换到较弱的隔离方式将移除安全边界。</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeConfirm">我确认退出完整沙盒隔离</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeRequired">退出完整沙盒前请勾选确认框。</sys:String>
+
+  <!-- Unsaved Changes Dialog -->
+  <sys:String x:Key="UnsavedDialog_Title">未保存的更改</sys:String>
+  <sys:String x:Key="UnsavedDialog_Message">模板“{0}”有未保存的更改。继续前是否保存？</sys:String>
+  <sys:String x:Key="UnsavedDialog_Save">保存</sys:String>
+  <sys:String x:Key="UnsavedDialog_DontSave">不保存</sys:String>
+
+  <!-- New Clone Flow -->
+  <sys:String x:Key="NewClone_Title">新建克隆</sys:String>
+  <sys:String x:Key="NewClone_Step1">1. 选择应用</sys:String>
+  <sys:String x:Key="NewClone_Step2">2. 查看推荐</sys:String>
+  <sys:String x:Key="NewClone_Step3">3. 创建</sys:String>
+  <sys:String x:Key="NewClone_Step1Heading">您想打开哪个应用？</sys:String>
+  <sys:String x:Key="NewClone_Step1Hint">下方列出了此电脑上检测到的应用，您也可以浏览选择任意 .exe 文件。</sys:String>
+  <sys:String x:Key="NewClone_BrowseExe">浏览 .exe 文件…</sys:String>
+  <sys:String x:Key="NewClone_DetectingApps">正在扫描已安装的应用…</sys:String>
+  <sys:String x:Key="NewClone_NoDetectedApps">此电脑上未找到目录中的应用。您可以改为浏览选择 .exe 文件。</sys:String>
+  <sys:String x:Key="NewClone_ChangeApp">更换应用</sys:String>
+  <sys:String x:Key="NewClone_Evaluating">正在准备推荐方案…</sys:String>
+  <sys:String x:Key="NewClone_CompatLabel">兼容性状态：</sys:String>
+  <sys:String x:Key="NewClone_TestedVersionsLabel">已测试版本：</sys:String>
+  <sys:String x:Key="NewClone_ReasonLabel">推荐理由</sys:String>
+  <sys:String x:Key="NewClone_UncertaintyLabel">不确定性说明</sys:String>
+  <sys:String x:Key="NewClone_MethodOptionsTitle">隔离方式</sys:String>
+  <sys:String x:Key="NewClone_RecommendedTag">推荐</sys:String>
+  <sys:String x:Key="NewClone_UnavailableTag">不可用</sys:String>
+  <sys:String x:Key="NewClone_TemplatePickerLabel">Windows Sandbox 模板</sys:String>
+  <sys:String x:Key="NewClone_Step3Heading">为配置文件命名并选择徽章</sys:String>
+  <sys:String x:Key="NewClone_BeforeCreateTitle">创建前须知</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionKept">关闭后保留登录状态。应用配置数据存储在独立文件夹中。</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionReset">关闭后不保留登录状态。Windows Sandbox 在关闭时会重置所有会话和更改。</sys:String>
+  <sys:String x:Key="NewClone_NoticeLightBoundary">轻量克隆不构成安全边界，仅使用独立的配置目录启动应用。</sys:String>
+  <sys:String x:Key="NewClone_NoticeSharesSignIn">警告：此应用可能将登录数据存储在配置目录之外，账号可能无法完全分离。</sys:String>
+  <sys:String x:Key="NewClone_PickExeTitle">选择应用程序（.exe）</sys:String>
+
+  <!-- Environment Designer Screen -->
+  <sys:String x:Key="Designer_Title">环境设计器</sys:String>
+  <sys:String x:Key="Designer_Subtitle">配置并验证可复用的沙盒模板</sys:String>
+  <sys:String x:Key="Designer_TemplatesHeading">模板</sys:String>
+  <sys:String x:Key="Designer_NewTemplate">新建</sys:String>
+  <sys:String x:Key="Designer_Import">导入</sys:String>
+  <sys:String x:Key="Designer_Export">导出</sys:String>
+  <sys:String x:Key="Designer_MoreActions">更多操作</sys:String>
+  <sys:String x:Key="Designer_BuiltInBadge">内置</sys:String>
+  <sys:String x:Key="Designer_DefaultBadge">默认</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">未保存</sys:String>
+  <sys:String x:Key="Designer_BuiltInNotice">内置模板为只读状态，请复制后再编辑。</sys:String>
+  <sys:String x:Key="Designer_DuplicateToEdit">复制并编辑</sys:String>
+  <sys:String x:Key="Designer_SetAsDefault">设为默认</sys:String>
+  <sys:String x:Key="Designer_IsDefault">默认模板</sys:String>
+  <sys:String x:Key="Designer_TestInSandbox">在沙盒中测试</sys:String>
+  <sys:String x:Key="Designer_TestingSandbox">正在准备…</sys:String>
+  <sys:String x:Key="Designer_TestDisabledIssues">在沙盒中测试前，请先修复阻塞性的验证错误。</sys:String>
+  <sys:String x:Key="Designer_InvalidPositiveNumber">请留空或输入大于零的整数。</sys:String>
+  <sys:String x:Key="Designer_EmptySelection">请从列表中选择一个模板，或创建新模板。</sys:String>
+  <sys:String x:Key="Designer_SavedNotice">模板已保存。</sys:String>
+  <sys:String x:Key="Designer_ExportedNotice">模板已导出：{0}</sys:String>
+  <sys:String x:Key="Designer_ImportedNotice">模板已导入。</sys:String>
+  <sys:String x:Key="Designer_SandboxLaunched">Windows Sandbox 已启动。</sys:String>
+  <sys:String x:Key="Designer_DeleteTitle">删除模板</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirm">确定要删除模板“{0}”吗？</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirmWithProfiles">确定要删除模板“{0}”吗？当前有 {1} 个配置文件正在使用此模板。</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameTr">Yeni şablon</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameEn">New template</sys:String>
+
+  <!-- Designer Editor Fields -->
+  <sys:String x:Key="Designer_SectionGeneral">常规</sys:String>
+  <sys:String x:Key="Designer_NameTr">名称（土耳其语）</sys:String>
+  <sys:String x:Key="Designer_NameEn">名称（英语）</sys:String>
+  <sys:String x:Key="Designer_DescTr">说明（土耳其语）</sys:String>
+  <sys:String x:Key="Designer_DescEn">说明（英语）</sys:String>
+  <sys:String x:Key="Designer_Version">版本</sys:String>
+  <sys:String x:Key="Designer_Method">方式</sys:String>
+
+  <sys:String x:Key="Designer_SectionSystem">资源与系统</sys:String>
+  <sys:String x:Key="Designer_MemoryMB">内存限制（MB，可选）</sys:String>
+  <sys:String x:Key="Designer_CpuCount">CPU 核心数（可选）</sys:String>
+  <sys:String x:Key="Designer_Theme">主题</sys:String>
+  <sys:String x:Key="Designer_Language">语言标签（例如 zh-CN，留空则不更改）</sys:String>
+
+  <sys:String x:Key="Designer_SectionPermissions">权限与硬件</sys:String>
+  <sys:String x:Key="Designer_Networking">网络</sys:String>
+  <sys:String x:Key="Designer_Clipboard">剪贴板共享</sys:String>
+  <sys:String x:Key="Designer_Camera">摄像头访问</sys:String>
+  <sys:String x:Key="Designer_Microphone">麦克风访问</sys:String>
+  <sys:String x:Key="Designer_VirtualGpu">虚拟 GPU（vGPU）</sys:String>
+  <sys:String x:Key="Designer_Persistent">持久环境偏好</sys:String>
+
+  <sys:String x:Key="Designer_SectionDependencies">依赖项</sys:String>
+  <sys:String x:Key="Designer_CustomDependencyHint">自定义依赖项 ID</sys:String>
+
+  <sys:String x:Key="Designer_SectionFeatures">Windows 功能</sys:String>
+  <sys:String x:Key="Designer_FeaturePlaceholder">功能名称（例如 Containers）</sys:String>
+
+  <sys:String x:Key="Designer_SectionApps">安装程序应用</sys:String>
+  <sys:String x:Key="Designer_AppName">应用名称</sys:String>
+  <sys:String x:Key="Designer_InstallerPath">安装程序路径</sys:String>
+  <sys:String x:Key="Designer_InstallerArgs">静默安装参数</sys:String>
+  <sys:String x:Key="Designer_InstallerArgsHint">每行输入一个参数（含空格的路径会自动保留）。</sys:String>
+  <sys:String x:Key="Designer_AddApp">添加应用</sys:String>
+  <sys:String x:Key="Designer_NoApps">未添加安装程序应用。</sys:String>
+
+  <sys:String x:Key="Designer_SectionFolders">共享文件夹</sys:String>
+  <sys:String x:Key="Designer_HostFolder">主机文件夹路径</sys:String>
+  <sys:String x:Key="Designer_ReadOnly">只读</sys:String>
+  <sys:String x:Key="Designer_AddFolder">添加文件夹</sys:String>
+  <sys:String x:Key="Designer_NoFolders">未添加共享文件夹。</sys:String>
+  <sys:String x:Key="Designer_GeneralIssuesTitle">验证说明</sys:String>
+  <sys:String x:Key="Designer_PickImportTitle">选择模板文件（.json）</sys:String>
+  <sys:String x:Key="Designer_PickExportTitle">导出模板</sys:String>
+  <sys:String x:Key="Designer_PickFolderTitle">选择共享文件夹</sys:String>
+  <sys:String x:Key="Designer_PickInstallerTitle">选择安装程序</sys:String>
+
+  <!-- Import Preview Dialog -->
+  <sys:String x:Key="ImportDialog_Title">模板导入预览</sys:String>
+  <sys:String x:Key="ImportDialog_ReplacesWarning">已存在相同 ID 的模板。导入将替换原有模板。</sys:String>
+  <sys:String x:Key="ImportDialog_NewTemplateInfo">将作为新的用户模板添加。</sys:String>
+  <sys:String x:Key="ImportDialog_ChangesHeading">更改项</sys:String>
+  <sys:String x:Key="ImportDialog_NoChanges">未列出设置更改。</sys:String>
+  <sys:String x:Key="ImportDialog_IssuesHeading">验证结果</sys:String>
+  <sys:String x:Key="ImportDialog_NoIssues">未发现验证问题。</sys:String>
+  <sys:String x:Key="ImportDialog_BlockedNotice">由于存在错误级别的验证问题，无法导入此模板。</sys:String>
+  <sys:String x:Key="ImportDialog_Confirm">导入</sys:String>
+  <sys:String x:Key="ImportDialog_ColSetting">设置</sys:String>
+  <sys:String x:Key="ImportDialog_ColBefore">更改前</sys:String>
+  <sys:String x:Key="ImportDialog_ColAfter">更改后</sys:String>
+
+  <!-- Settings Screen -->
+  <sys:String x:Key="Settings_Title">设置</sys:String>
+  <sys:String x:Key="Settings_Subtitle">语言、默认模板与数据文件夹</sys:String>
+  <sys:String x:Key="Settings_LanguageLabel">应用语言</sys:String>
+  <sys:String x:Key="Settings_LanguageHint">立即生效，无需重启。</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateLabel">默认沙盒模板</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateHint">创建新的完整沙盒克隆时默认选中。</sys:String>
+  <sys:String x:Key="Settings_DataFolderLabel">数据文件夹位置</sys:String>
+  <sys:String x:Key="Settings_DataFolderHint">配置文件、设置和用户模板均保存在此处。</sys:String>
+  <sys:String x:Key="Settings_OpenFolder">打开文件夹</sys:String>
+  <sys:String x:Key="Settings_Saved">设置已保存。</sys:String>
+
+  <!-- About Screen -->
+  <sys:String x:Key="About_Title">关于</sys:String>
+  <sys:String x:Key="About_Description">Katvera 让您能够轻松使用独立配置文件并行打开 Windows 应用，并构建可复用的沙盒环境。</sys:String>
+  <sys:String x:Key="About_VersionLabel">版本</sys:String>
+  <sys:String x:Key="About_LinksTitle">支持与反馈</sys:String>
+  <sys:String x:Key="About_CoffeeTitle">Buy Me a Coffee</sys:String>
+  <sys:String x:Key="About_CoffeeDesc">请作者喝杯咖啡，支持项目开发。</sys:String>
+  <sys:String x:Key="About_OpenLink">在浏览器中打开</sys:String>
+  <sys:String x:Key="About_IssuesTitle">问题反馈与建议</sys:String>
+  <sys:String x:Key="About_IssuesDesc">用于提交错误报告和功能建议的项目仓库。</sys:String>
+  <sys:String x:Key="About_NotPublishedYet">尚未发布</sys:String>
+
+  <!-- Error Dialog -->
+  <sys:String x:Key="ErrorDialog_DefaultTitle">发生错误</sys:String>
+  <sys:String x:Key="ErrorDialog_ShowDetails">技术详情</sys:String>
+  <sys:String x:Key="ErrorDialog_Unexpected">发生了意外错误。</sys:String>
+  <sys:String x:Key="Designer_Duplicate">复制</sys:String>
+  <sys:String x:Key="Filter_Programs">程序</sys:String>
+  <sys:String x:Key="Filter_AllFiles">所有文件</sys:String>
+
+  <sys:String x:Key="Method_PersistentVm">持久虚拟机</sys:String>
+  <sys:String x:Key="Common_More">更多操作</sys:String>
+  <sys:String x:Key="Clones_Restore">恢复备份</sys:String>
+  <sys:String x:Key="Clones_Copy">复制设置</sys:String>
+  <sys:String x:Key="Clones_CopyName">{0}（副本）</sys:String>
+  <sys:String x:Key="Clones_Backup">备份…</sys:String>
+  <sys:String x:Key="Clones_BackupDone">备份已保存：{0}</sys:String>
+  <sys:String x:Key="Clones_RestoreDone">“{0}”已恢复。</sys:String>
+  <sys:String x:Key="Clones_OpenOutputs">打开输出文件夹</sys:String>
+  <sys:String x:Key="Clones_OutputsKept">保留输出文件夹</sys:String>
+  <sys:String x:Key="Clones_OpenGroup">打开分组</sys:String>
+  <sys:String x:Key="Clones_NoGroup">无分组</sys:String>
+  <sys:String x:Key="Clones_GroupSandboxSkipped">{0}：已跳过，因为 Windows 一次只能打开一个沙盒。</sys:String>
+  <sys:String x:Key="Clones_VmCheckpoint">创建检查点</sys:String>
+  <sys:String x:Key="Clones_VmCheckpointDone">检查点已创建。</sys:String>
+  <sys:String x:Key="Clones_VmRevert">恢复到上一个检查点…</sys:String>
+  <sys:String x:Key="Clones_VmRevertDone">虚拟机已恢复到上一个检查点。</sys:String>
+  <sys:String x:Key="Clones_VmRevertMessage">“{0}”将恢复到上一个检查点。自那时起的所有更改都将永久丢失。</sys:String>
+  <sys:String x:Key="Clones_VmRevertConfirm">恢复</sys:String>
+  <sys:String x:Key="Filter_Backup">Katvera 备份</sys:String>
+  <sys:String x:Key="Filter_Iso">Windows 安装镜像</sys:String>
+  <sys:String x:Key="Password_Label">密码（至少 8 个字符）</sys:String>
+  <sys:String x:Key="Password_Repeat">重复密码</sys:String>
+  <sys:String x:Key="Password_Mismatch">两次输入的密码不一致。</sys:String>
+  <sys:String x:Key="Password_TooShort">密码至少需要 8 个字符。</sys:String>
+  <sys:String x:Key="Backup_Title">备份配置文件</sys:String>
+  <sys:String x:Key="Backup_Message">备份中可能包含已登录的会话，因此会使用密码加密。没有密码将无法打开。浏览器会将登录状态绑定到您的 Windows 账户，因此在其他电脑上可能需要重新登录。</sys:String>
+  <sys:String x:Key="Backup_Confirm">备份</sys:String>
+  <sys:String x:Key="Restore_Title">恢复备份</sys:String>
+  <sys:String x:Key="Restore_Message">请输入此备份的密码。</sys:String>
+  <sys:String x:Key="Restore_Confirm">恢复</sys:String>
+  <sys:String x:Key="Restore_Review" xml:space="preserve">“{0}”将作为新配置文件添加。
+
+程序：{1}
+附加参数：{2}
+
+请仅恢复您信任的备份。</sys:String>
+  <sys:String x:Key="Restore_ExeMissing">此电脑上未找到该程序。安装该程序前，此配置文件将无法打开。</sys:String>
+  <sys:String x:Key="RemoveDialog_VmMessage">将从 Katvera 列表中移除“{0}”。除非勾选下方选项，否则虚拟机仍会保留在 Hyper-V 管理器中。</sys:String>
+  <sys:String x:Key="RemoveDialog_VmCheck">永久删除虚拟机及其磁盘</sys:String>
+  <sys:String x:Key="RemoveDialog_VmDetail">其中的所有内容都将被删除，不会进入回收站，且无法撤销。</sys:String>
+  <sys:String x:Key="Field_Group">分组（可选）</sys:String>
+  <sys:String x:Key="Field_GroupHint">同一分组中的配置文件会集中列出，可一键同时打开。</sys:String>
+  <sys:String x:Key="Field_KeepOutput">保留输出文件夹</sys:String>
+  <sys:String x:Key="Field_KeepOutputHint">沙盒桌面上的“Katvera Çıktılar”文件夹在关闭后仍会保留，沙盒中的程序可以向其写入文件。它存储在 Documents\Katvera 下。</sys:String>
+  <sys:String x:Key="Vm_Iso">Windows 安装镜像（.iso）</sys:String>
+  <sys:String x:Key="Vm_Memory">内存（MB）</sys:String>
+  <sys:String x:Key="Vm_Disk">最大磁盘空间（GB）</sys:String>
+  <sys:String x:Key="Vm_Network">连接互联网</sys:String>
+  <sys:String x:Key="Vm_Notice">关闭后会保留所有内容。该虚拟机独立于您的 Windows 系统，您需要在其中安装 Windows 和应用。每次创建、打开和使用检查点时都需要管理员批准。</sys:String>
+  <sys:String x:Key="Vm_InvalidNumbers">请为内存和磁盘输入数字。</sys:String>
+  <sys:String x:Key="Settings_DesktopLabel">桌面集成</sys:String>
+  <sys:String x:Key="Settings_Tray">关闭窗口后在通知区域保持运行</sys:String>
+  <sys:String x:Key="Settings_Hotkey">按 Ctrl+Alt+K 显示快速启动菜单</sys:String>
+  <sys:String x:Key="Settings_HotkeyHint">仅在 Katvera 运行时生效。</sys:String>
+  <sys:String x:Key="Settings_HotkeyTaken">其他程序已占用 Ctrl+Alt+K 快捷键。</sys:String>
+  <sys:String x:Key="Settings_FileMenu">在右键菜单中添加“在 Katvera 中打开”和“使用 Katvera 克隆”</sys:String>
+  <sys:String x:Key="Settings_FileMenuHint">文件或文件夹的副本将在沙盒中打开，程序将独立启动。在 Windows 11 上位于“显示更多选项”中。</sys:String>
+  <sys:String x:Key="Shell_OpenInSandbox">在 Katvera 中打开</sys:String>
+  <sys:String x:Key="Settings_Updates">每天检查一次新版本</sys:String>
+  <sys:String x:Key="Settings_UpdatesHint">连接到 GitHub。未经您的同意不会安装任何内容。</sys:String>
+  <sys:String x:Key="Update_Check">检查更新</sys:String>
+  <sys:String x:Key="Update_Desc">新版本来自项目仓库。</sys:String>
+  <sys:String x:Key="Update_None">未发现新版本。</sys:String>
+  <sys:String x:Key="Update_Available">有新版本 {0} 可用。</sys:String>
+  <sys:String x:Key="Update_AvailableStatus">Katvera {0} 已发布，请前往“关于”页面安装。</sys:String>
+  <sys:String x:Key="Update_Install">下载并安装</sys:String>
+  <sys:String x:Key="Update_Working">正在处理…</sys:String>
+  <sys:String x:Key="Quick_Title">快速启动</sys:String>
+  <sys:String x:Key="Quick_Empty">尚无配置文件。</sys:String>
+  <sys:String x:Key="Quick_OpenApp">打开 Katvera</sys:String>
+  <sys:String x:Key="Quick_Exit">退出</sys:String>
+  <sys:String x:Key="Settings_ReadyLabel">每个沙盒中预置的应用</sys:String>
+  <sys:String x:Key="Settings_ReadyHint">您选择的应用会在后台预先准备一次。此后无需安装即可出现在每个沙盒的桌面上，即使断网也能使用。它们不会安装到您的电脑上，仅占用磁盘空间，且不会保留登录状态。</sys:String>
+  <sys:String x:Key="Settings_ReadyDownloading">正在后台准备所选应用，这可能需要几分钟…</sys:String>
+  <sys:String x:Key="Settings_ReadyDone">所选应用已在每个沙盒中准备就绪。</sys:String>
+  <sys:String x:Key="Settings_ReadyMissing">部分应用未能准备完成。请关闭所有已打开的沙盒并检查网络连接，Katvera 将在下次启动时重试。</sys:String>
+  <sys:String x:Key="Sandbox_AskTitle">如何打开沙盒？</sys:String>
+  <sys:String x:Key="Sandbox_AskMessage">需要包含哪些应用？</sys:String>
+  <sys:String x:Key="Sandbox_WithApps">包含 Katvera 预置应用</sys:String>
+  <sys:String x:Key="Sandbox_WithAppsHint">Chrome、LibreOffice、VLC、7-Zip 以及设置中选择的其他应用已就绪在桌面上。</sys:String>
+  <sys:String x:Key="Sandbox_Empty">完全空白</sys:String>
+  <sys:String x:Key="Sandbox_EmptyHint">仅包含 Windows 以及模板添加的内容。</sys:String>
+  <sys:String x:Key="Sandbox_ModeLabel">模式</sys:String>
+  <sys:String x:Key="Sandbox_ModeCustom">我的自定义模板</sys:String>
+  <sys:String x:Key="Sandbox_Memory">内存（RAM）</sys:String>
+  <sys:String x:Key="Sandbox_DontAsk">不再询问</sys:String>
+  <sys:String x:Key="Sandbox_DontAskHint">系统会记住您的选择，您随时可以在设置中更改。</sys:String>
+  <sys:String x:Key="Sandbox_Open">打开</sys:String>
+  <sys:String x:Key="Folders_Label">共享文件夹</sys:String>
+  <sys:String x:Key="Folders_Hint">在带共享文件夹的模式下，沙盒会在桌面上显示这些文件夹。</sys:String>
+  <sys:String x:Key="Folders_Pick">选择要共享的文件夹</sys:String>
+  <sys:String x:Key="Folders_Add">添加文件夹</sys:String>
+  <sys:String x:Key="Folders_Writable">允许修改</sys:String>
+  <sys:String x:Key="Folders_WritableHint">开启后，沙盒中的程序可以修改和删除此文件夹中的文件。</sys:String>
+  <sys:String x:Key="Settings_StartLabel">打开沙盒时</sys:String>
+  <sys:String x:Key="Settings_StartHint">每个沙盒都可以附带 Katvera 预置应用，或者以空白方式打开。</sys:String>
+  <sys:String x:Key="Settings_StartAsk">每次询问</sys:String>
+  <sys:String x:Key="Settings_SandboxMode">空白沙盒的模式</sys:String>
+  <sys:String x:Key="Settings_FileMode">从右键菜单打开文件时的模式</sys:String>
+  <sys:String x:Key="Settings_MemoryHint">适用于所有未单独设置内存的模板。</sys:String>
+  <sys:String x:Key="Shell_OpenArchive">在 Katvera 中打开压缩包</sys:String>
+  <sys:String x:Key="Shell_Clone">使用 Katvera 克隆</sys:String>
+  <sys:String x:Key="Shell_CloneFolder">使用 Katvera 克隆其中的应用</sys:String>
+  <sys:String x:Key="Clone_Name">克隆名称</sys:String>
+  <sys:String x:Key="Clone_Shortcut">在桌面创建快捷方式</sys:String>
+  <sys:String x:Key="Clone_OpenNow">创建后立即打开</sys:String>
+  <sys:String x:Key="Clone_Create">克隆</sys:String>
+  <sys:String x:Key="Clones_OpenSandbox">打开沙盒</sys:String>
+
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">帮助</sys:String>
+  <sys:String x:Key="Help_Title">帮助与故障排查</sys:String>
+  <sys:String x:Key="Help_Subtitle">应用与 Windows 常见问题、表现结果及多种分步解决方案——完全离线可用。</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">内置离线指南</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">搜索问题、错误代码（如 0x8007、BIOS、DPAPI、网络、克隆）或现象…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">清除搜索</sys:String>
+  <sys:String x:Key="Help_ExpandAll">全部展开</sys:String>
+  <sys:String x:Key="Help_CollapseAll">全部折叠</sys:String>
+  <sys:String x:Key="Help_CategoryAll">全部</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} 个主题</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">未找到匹配的主题</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">请尝试其他关键词（如 沙盒、BIOS、网络、克隆、Hyper-V），或清除分类筛选。</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">会发生什么？（影响结果）</sys:String>
+  <sys:String x:Key="Help_CausesLabel">可能的原因</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">解决方案</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">方案 {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">{0} 个方案</sys:String>
+  <sys:String x:Key="Help_CopyCommand">复制</sys:String>
+  <sys:String x:Key="Help_Copied">已复制</sys:String>
+  <sys:String x:Key="Help_FooterTitle">这里没有列出您的问题？</sys:String>
+  <sys:String x:Key="Help_FooterBody">请在 GitHub Issues 上分享错误代码或复现步骤，以便我们修复并将其加入内置指南。</sys:String>
+  <sys:String x:Key="Help_ReportIssue">报告问题</sys:String>
+
+</ResourceDictionary>

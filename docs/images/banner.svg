@@ -38,7 +38,7 @@
   <!-- Top Right Version Pill -->
   <g transform="translate(1344 64)">
     <rect width="184" height="44" rx="22" fill="#18181D" stroke="#FFDD00" stroke-opacity="0.45" stroke-width="1.5"/>
-    <text x="92" y="28" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#FFDD00">v0.1.0</text>
+    <text x="92" y="28" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#FFDD00">v0.0.2</text>
   </g>
 
   <!-- Official Katvera Vector Logo (Scaled 0.48x to 246x246, Centered at 800, 285) -->
@@ -72,6 +72,6 @@
     <text x="676" y="30" text-anchor="middle" fill="#F5F5F7">Ortam Tasarımcısı</text>
 
     <rect x="828" y="0" width="248" height="48" rx="24" fill="#18181D" stroke="#FFDD00" stroke-opacity="0.5" stroke-width="1.5"/>
-    <text x="952" y="30" text-anchor="middle" fill="#FFDD00">TR | EN · .NET 10</text>
+    <text x="952" y="30" text-anchor="middle" fill="#FFDD00">12 Dil · .NET 10</text>
   </g>
 </svg>

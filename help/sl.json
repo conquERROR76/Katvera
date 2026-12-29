@@ -1,0 +1,828 @@
+{
+  "categories": [
+    { "id": "sandbox", "title": "Windows Sandbox" },
+    { "id": "windows", "title": "Windows, BIOS in varnost" },
+    { "id": "network", "title": "Omrežje, deljenje in strojna oprema" },
+    { "id": "setup", "title": "Namestitev in zagon" },
+    { "id": "profiles", "title": "Profili in kloni" },
+    { "id": "vm", "title": "Hyper-V in varnostne kopije" }
+  ],
+  "articles": [
+    {
+      "id": "sandbox-not-installed",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "Windows Sandbox ni nameščen ali se ne more zagnati",
+      "summary": "Katvera prikaže Polni peskovnik kot nedosegljiv ali izpiše »Windows Sandbox ni nameščen«.",
+      "outcome": "Polni peskovnik in trajni kloni v peskovniku se ne morejo zagnati. Katvera vas nikoli ne bo tiho preklopila na šibkejši način izolacije.",
+      "causes": [
+        "Izbirna funkcija »Windows Sandbox« v sistemu Windows 11 še ni vklopljena.",
+        "Funkcija je bila vklopljena, vendar računalnik še ni bil znova zagnan.",
+        "Datoteke shrambe komponent Windows morda manjkajo ali so poškodovane."
+      ],
+      "solutions": [
+        {
+          "title": "Omogočite Windows Sandbox v Funkcijah sistema Windows",
+          "steps": [
+            "Odprite meni Start, poiščite »Vklop ali izklop funkcij sistema Windows« (Turn Windows features on or off) in ga odprite.",
+            "Na seznamu označite polje »Windows Sandbox«.",
+            "Kliknite V redu in po končani namestitvi znova zaženite računalnik."
+          ]
+        },
+        {
+          "title": "Omogočite ga z enim ukazom v PowerShell (Skrbnik)",
+          "steps": [
+            "V meniju Start odprite PowerShell kot skrbnik.",
+            "Zaženite spodnji ukaz in po dokončanju znova zaženite računalnik."
+          ],
+          "command": "Enable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -All -Online"
+        },
+        {
+          "title": "Popravite sistemske komponente Windows z orodjema DISM in SFC",
+          "steps": [
+            "Če omogočanje funkcije spodleti s kodo napake, odprite Ukazni poziv (CMD) kot skrbnik.",
+            "Zaženite spodnji ukaz za popravilo, znova zaženite računalnik in ponovno omogočite Windows Sandbox."
+          ],
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        }
+      ],
+      "keywords": ["sandbox", "peskovnik", "ni nameščen", "funkcija", "Containers-DisposableClientVM", "Windows Features", "omogoči"]
+    },
+    {
+      "id": "virtualization-bios-disabled",
+      "categoryId": "windows",
+      "scope": "windows",
+      "title": "Virtualizacija (BIOS / VT-x / AMD-V) je onemogočena ali hipervizor ne deluje",
+      "summary": "Polje za Windows Sandbox je zasivljeno ali Windows sporoči, da je virtualizacija onemogočena.",
+      "outcome": "Niti Windows Sandbox niti navidezni računalniki Hyper-V ne morejo delovati; delujejo samo profili lahkega klona.",
+      "causes": [
+        "Intel VT-x / Virtualization Technology ali AMD-V / SVM Mode je izklopljen v BIOS/UEFI.",
+        "Zagonska konfiguracija Windows ima nastavitev hypervisorlaunchtype nastavljeno na off.",
+        "Drugo orodje za virtualizacijo ali starejši emulator morda zaklepa hipervizor."
+      ],
+      "solutions": [
+        {
+          "title": "Preverite stanje virtualizacije v Upravitelju opravil",
+          "steps": [
+            "Pritisnite Ctrl + Shift + Esc, da odprete Upravitelj opravil, in pojdite na Učinkovitost delovanja → CPE.",
+            "Preverite, ali pri »Virtualizacija« spodaj desno piše »Omogočeno«. Če piše »Onemogočeno«, jo omogočite v BIOS/UEFI."
+          ]
+        },
+        {
+          "title": "Omogočite VT-x ali AMD-V v BIOS / UEFI",
+          "steps": [
+            "Znova zaženite računalnik in vstopite v BIOS/UEFI s tipko vaše matične plošče (običajno Del, F2, F10 ali F12).",
+            "Pod Advanced / CPU Configuration / Overclocking nastavite »Intel Virtualization Technology (VT-x)« ali »SVM Mode (AMD-V)« na Enabled.",
+            "Shranite in zapustite (F10), nato po zagonu sistema Windows poskusite znova."
+          ]
+        },
+        {
+          "title": "Obnovite nastavitev zagona hipervizorja Windows",
+          "steps": [
+            "Če Upravitelj opravil prikazuje, da je virtualizacija omogočena, vendar peskovnik še vedno ne deluje, odprite Ukazni poziv kot skrbnik.",
+            "Zaženite spodnji ukaz in znova zaženite računalnik."
+          ],
+          "command": "bcdedit /set hypervisorlaunchtype auto",
+          "note": "To ne vpliva na vaše osebne datoteke; le zagotovi, da se hipervizor Windows naloži ob zagonu."
+        }
+      ],
+      "keywords": ["BIOS", "UEFI", "VT-x", "AMD-V", "SVM", "virtualizacija", "hipervizor", "hypervisor", "bcdedit", "zasivljeno"]
+    },
+    {
+      "id": "sandbox-home-edition",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "Polni peskovnik ne deluje v sistemu Windows Home",
+      "summary": "Katvera opozori, da »Windows Home ne podpira Windows Sandbox«.",
+      "outcome": "Microsoft vključuje Windows Sandbox in Hyper-V samo v izdajah Windows 11 Pro, Enterprise in Education.",
+      "causes": [
+        "V vašem računalniku je nameščen Windows 11 Home ali Windows 11 Home Single Language."
+      ],
+      "solutions": [
+        {
+          "title": "Uporabite Lahki klon za več računov v sistemu Windows Home",
+          "steps": [
+            "V Katveri odprite Nov klon in izberite aplikacijo.",
+            "Za podprte aplikacije (Chrome, Edge, Firefox, VS Code, Cursor itd.) izberite »Lahki klon« — brez težav deluje v sistemu Windows Home."
+          ],
+          "note": "Lahki klon uporablja ločeno mapo profila, vendar ne zagotavlja varnostne meje."
+        },
+        {
+          "title": "Preverite izdajo sistema Windows ali nadgradite na Pro",
+          "steps": [
+            "Pritisnite Win + R, vnesite »winver« in preverite svojo izdajo sistema Windows.",
+            "Če potrebujete Polni peskovnik ali Hyper-V, nadgradite na Windows 11 Pro prek Nastavitve → Sistem → Aktivacija."
+          ]
+        }
+      ],
+      "keywords": ["Windows Home", "Pro", "izdaja", "nepodprto", "winver", "licenca"]
+    },
+    {
+      "id": "sandbox-freeze-timeout",
+      "categoryId": "sandbox",
+      "scope": "both",
+      "title": "Windows Sandbox zamrzne, ostane na črnem zaslonu ali poteče po 20 sekundah",
+      "summary": "Okno peskovnika se odpre s črnim/modrim zaslonom ali Katvera javi »se ni odprl v 20 sekundah«.",
+      "outcome": "Seja peskovnika se ne zažene ali obstane pred prikazom namizja.",
+      "causes": [
+        "Navidezni GPE (vGPU) je lahko v sporu z vašim gostiteljskim grafičnim gonilnikom.",
+        "Dodeljen pomnilnik (RAM) je prenizek ali pa je pomnilnik gostitelja skoraj poln.",
+        "Odjemalec Windows Sandbox ali storitev Container Manager Service (CmService) je obtičala."
+      ],
+      "solutions": [
+        {
+          "title": "Onemogočite navidezni GPE v predlogi",
+          "steps": [
+            "V Katveri odprite Oblikovalnik okolij in izberite svojo predlogo.",
+            "Izklopite »Navidezni GPE (vGPU)«, shranite predlogo in znova zaženite peskovnik — programsko upodabljanje odpravi večino težav s črnim zaslonom."
+          ]
+        },
+        {
+          "title": "Znova zaženite vsebniške storitve",
+          "steps": [
+            "Odprite PowerShell kot skrbnik in zaženite spodnji ukaz.",
+            "Nato znova poskusite zagnati peskovnik iz Katvere."
+          ],
+          "command": "Restart-Service CmService -Force; Restart-Service vmcompute -Force"
+        },
+        {
+          "title": "Prilagodite omejitev pomnilnika in posodobite grafične gonilnike",
+          "steps": [
+            "V Katvera → Nastavitve nastavite pomnilnik peskovnika na 4096 MB (ali 2048 MB, če ima vaš računalnik 8 GB RAM-a).",
+            "Namestite najnovejši grafični gonilnik NVIDIA / AMD / Intel in čakajoče posodobitve Windows Update."
+          ]
+        }
+      ],
+      "keywords": ["črni zaslon", "zamrzne", "obtiči", "20 sekund", "časovna omejitev", "vGPU", "CmService", "vmcompute"]
+    },
+    {
+      "id": "sandbox-already-running",
+      "categoryId": "sandbox",
+      "scope": "both",
+      "title": "»Hkrati je lahko odprt le en peskovnik« ali obtičali peskovnik v ozadju",
+      "summary": "Katvera sporoči, da je Windows Sandbox že odprt, čeprav ne vidite nobenega okna peskovnika.",
+      "outcome": "Novi peskovniki, trajni kloni v peskovniku in zagon datotek z desnim klikom so blokirani.",
+      "causes": [
+        "Windows dovoljuje le en primerek Windows Sandbox hkrati.",
+        "Prejšnji proces peskovnika (WindowsSandboxClient.exe ali vmmem) se morda še zapira ali je obtičal v ozadju.",
+        "Katvera morda takoj po namestitvi pripravlja pripravljene aplikacije znotraj skritega peskovnika."
+      ],
+      "solutions": [
+        {
+          "title": "Zaprite odprto okno peskovnika in počakajte nekaj sekund",
+          "steps": [
+            "V opravilni vrstici preverite, ali je odprto okno Windows Sandbox, in ga zaprite.",
+            "Počakajte 5–10 sekund, da Windows dokonča čiščenje seje, nato poskusite znova."
+          ]
+        },
+        {
+          "title": "Končajte obtičale procese peskovnika",
+          "steps": [
+            "Če ni vidnega nobenega okna, odprite PowerShell kot skrbnik in zaženite spodnji ukaz.",
+            "Ko se procesi končajo, znova zaženite peskovnik iz Katvere."
+          ],
+          "command": "Get-Process WindowsSandbox,WindowsSandboxClient,WindowsSandboxRemoteSession -ErrorAction SilentlyContinue | Stop-Process -Force"
+        },
+        {
+          "title": "Počakajte, da se konča priprava pripravljenih aplikacij",
+          "steps": [
+            "Če ste pravkar namestili Katvero ali v Nastavitvah omogočili nove pripravljene aplikacije, jih skriti peskovnik morda namešča.",
+            "Počakajte, da vrstica stanja v Katveri sporoči, da je priprava končana, nato poskusite znova."
+          ]
+        }
+      ],
+      "keywords": ["en peskovnik", "že teče", "vmmem", "WindowsSandboxClient", "obtičal", "ozadje"]
+    },
+    {
+      "id": "sandbox-error-codes",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "Kode napak Windows Sandbox (0x80070002, 0x80070057, 0x80072746, 0x800705b4)",
+      "summary": "Peskovnik prikaže »Povezava s peskovnikom je bila prekinjena« ali kodo napake Windows 0x8007xxxx / 0xc037xxxx.",
+      "outcome": "Peskovnik se takoj ob zagonu zapre ali se povezava prekine takoj po odprtju.",
+      "causes": [
+        "Posodobitev sistema Windows je morda poškodovala osnovno sliko peskovnika.",
+        "Sistemska ura ali nastavitve regije/jezika morda niso usklajene.",
+        "VPN, požarni zid ali varnostni gonilnik morda prekinja lokalno povezavo RDP peskovnika."
+      ],
+      "solutions": [
+        {
+          "title": "Onemogočite in znova omogočite Windows Sandbox (čista ponastavitev osnovne slike)",
+          "steps": [
+            "Zaženite spodnji ukaz v skrbniškem PowerShellu in znova zaženite računalnik.",
+            "Po ponovnem zagonu znova omogočite Windows Sandbox in računalnik še enkrat znova zaženite, da se osnovna slika na novo zgradi."
+          ],
+          "command": "Disable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -Online"
+        },
+        {
+          "title": "Popravite sistemske datoteke Windows z orodjema DISM in SFC",
+          "steps": [
+            "Odprite Ukazni poziv (CMD) kot skrbnik in zaženite ukaz za popravilo.",
+            "Po dokončanju znova zaženite računalnik."
+          ],
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        },
+        {
+          "title": "Uskladite sistemski čas in preizkusite brez motenj VPN/požarnega zidu",
+          "steps": [
+            "Pojdite v Nastavitve → Ura in jezik → Datum in čas ter kliknite »Sinhroniziraj zdaj«.",
+            "Začasno zaustavite aktivni VPN ali strogi požarni zid tretje osebe in znova preizkusite peskovnik."
+          ]
+        }
+      ],
+      "keywords": ["0x80070002", "0x80070057", "0x80072746", "0x800705b4", "0xc037", "prekinjena povezava", "koda napake"]
+    },
+    {
+      "id": "sandbox-no-internet",
+      "categoryId": "network",
+      "scope": "both",
+      "title": "Ni dostopa do interneta ali počasen DNS znotraj Windows Sandbox",
+      "summary": "Vaš gostiteljski računalnik ima povezavo, vendar brskalniki ali namestitveni programi v peskovniku ne dosežejo interneta.",
+      "outcome": "Spletne strani se ne naložijo, spletnih odvisnosti predloge pa ni mogoče prenesti.",
+      "causes": [
+        "Izbrani način je »Popolnoma izolirano«, ki namerno onemogoči omrežje.",
+        "Gostiteljski VPN, Cloudflare WARP, GoodbyeDPI ali požarni zid tretje osebe blokira Hyper-V Default Switch.",
+        "Storitev Windows Host Network Service (HNS) ali vEthernet (Default Switch) potrebuje ponastavitev."
+      ],
+      "solutions": [
+        {
+          "title": "Preverite način in nastavitev Omrežje v predlogi",
+          "steps": [
+            "Način »Popolnoma izolirano« zaradi največje varnosti namerno izklopi omrežje.",
+            "Preklopite na »Običajni peskovnik« ali »Peskovnik z mapami v skupni rabi« ali omogočite Omrežje v Oblikovalniku okolij."
+          ]
+        },
+        {
+          "title": "Preverite spore z VPN, WARP ali požarnim zidom",
+          "steps": [
+            "Začasno prekinite gostiteljski VPN, Cloudflare WARP ali filter DPI in znova zaženite peskovnik.",
+            "Če se internet povrne, v nastavitvah odjemalca VPN omogočite lokalno omrežje / razdeljeno tuneliranje (split tunneling)."
+          ]
+        },
+        {
+          "title": "Znova zaženite storitev Windows Host Network Service (HNS)",
+          "steps": [
+            "Odprite PowerShell kot skrbnik in zaženite spodnji ukaz.",
+            "Nato znova zaženite peskovnik."
+          ],
+          "command": "Restart-Service hns -Force"
+        }
+      ],
+      "keywords": ["internet", "omrežje", "DNS", "VPN", "WARP", "GoodbyeDPI", "Default Switch", "hns", "brez povezave"]
+    },
+    {
+      "id": "ready-apps-missing-or-stuck",
+      "categoryId": "sandbox",
+      "scope": "app",
+      "title": "Pripravljene aplikacije (Chrome, LibreOffice, VLC itd.) manjkajo ali priprava obtiči",
+      "summary": "Peskovnik se odpre brez izbranih pripravljenih aplikacij ali pa priprava zastane pri določenem odstotku.",
+      "outcome": "Peskovnik se odpre kot prazen Windows ali pa se prikažejo le nekatere pripravljene aplikacije.",
+      "causes": [
+        "Če ste med nastavitvijo kliknili »Dokončaj brez čakanja«, priprava v ozadju morda še poteka.",
+        "Pripravljene aplikacije potrebujejo približno 1,3 GB prenosov in 4 GB prostega prostora na disku.",
+        "Drug odprt Windows Sandbox je zaustavil skriti peskovnik za pripravo.",
+        "Prekinitev omrežja ali protivirusni pregledovalnik je blokiral enega od prenesenih namestitvenih programov."
+      ],
+      "solutions": [
+        {
+          "title": "Zaprite odprte peskovnike in znova sprožite pripravo v Nastavitvah",
+          "steps": [
+            "Zaprite vsa delujoča okna Windows Sandbox.",
+            "V Katvera → Nastavitve izklopite in znova vklopite katero koli pripravljeno aplikacijo — Katvera bo nadaljevala pripravo manjkajočih aplikacij."
+          ]
+        },
+        {
+          "title": "Preverite prosti prostor na disku in neposreden dostop do interneta",
+          "steps": [
+            "Zagotovite vsaj 5 GB prostega prostora na pogonu C: (ali na pogonu s podatkovno mapo Katvere).",
+            "Katvera pred namestitvijo preverja uradne digitalne podpise; onemogočite posredniške strežnike (proxy), ki spreminjajo prenesene datoteke."
+          ]
+        },
+        {
+          "title": "Preglejte mapo predpomnilnika pripravljenih aplikacij",
+          "steps": [
+            "Pojdite v Katvera → Nastavitve → Odpri mapo.",
+            "Preverite, ali je v mapi »ready« in »cache« mogoče pisati, ter preglejte karanteno protivirusnega programa."
+          ]
+        }
+      ],
+      "keywords": ["pripravljene aplikacije", "Chrome", "LibreOffice", "VLC", "manjkajo", "obtiči", "ready", "cache", "prenos"]
+    },
+    {
+      "id": "shared-folder-blocked",
+      "categoryId": "network",
+      "scope": "app",
+      "title": "Deljenje mape ne deluje ali »Zaščitene mape ni mogoče deliti«",
+      "summary": "Katvera zavrne pot mape v skupni rabi ali pa je mapa v peskovniku samo za branje / nevidna.",
+      "outcome": "Preverjanje predloge blokira zagon ali datotek ni mogoče shraniti nazaj na gostitelja.",
+      "causes": [
+        "Zaradi varnosti so koreni pogonov (C:\\), Windows, Program Files, koren Users in omrežne poti (UNC \\\\server\\...) blokirani.",
+        "Mapa je bila izbrisana, premaknjena ali vsebuje ponovno analizno točko (reparse point) / simbolno povezavo.",
+        "Način »Samo za branje« peskovniku preprečuje pisanje datotek v gostiteljsko mapo."
+      ],
+      "solutions": [
+        {
+          "title": "Ustvarite in delite namensko podmapo",
+          "steps": [
+            "Ustvarite namensko podmapo, na primer C:\\SandboxShare, ki vsebuje samo datoteke, ki jih želite deliti.",
+            "To podmapo dodajte v Nastavitvah Katvere ali v Oblikovalniku okolij → Mape v skupni rabi."
+          ]
+        },
+        {
+          "title": "Uporabite izhodno mapo za ohranjanje datotek po zaprtju",
+          "steps": [
+            "Omogočite »Ohrani izhodno mapo« za svoj profil ali sejo peskovnika.",
+            "Datoteke, shranjene v izhodno mapo na namizju peskovnika, se ohranijo v mapi Documents\\Katvera v vašem gostiteljskem računalniku."
+          ]
+        },
+        {
+          "title": "Odstranite kljukico pri »Samo za branje« le, če peskovnik potrebuje dostop za pisanje",
+          "steps": [
+            "Na seznamu Map v skupni rabi odstranite oznako »Samo za branje« le, če peskovniku zaupate spreminjanje datotek v tej mapi."
+          ],
+          "note": "Če je dostop za pisanje omogočen, lahko programska oprema v peskovniku spreminja ali briše gostiteljske datoteke v tej mapi."
+        }
+      ],
+      "keywords": ["mapa", "skupna raba", "deljenje", "zaščitena", "samo za branje", "izhodna mapa", "UNC", "omrežna pot", "reparse"]
+    },
+    {
+      "id": "clipboard-camera-mic-gpu",
+      "categoryId": "network",
+      "scope": "both",
+      "title": "Odložišče (kopiranje in lepljenje), kamera, mikrofon ali zvok v peskovniku ne delujejo",
+      "summary": "Besedila ni mogoče prilepiti z gostitelja v peskovnik ali pa manjkajo zvočne naprave, kamera ali mikrofon.",
+      "outcome": "Aplikacije v peskovniku nimajo dostopa do odložišča ali strojnih naprav.",
+      "causes": [
+        "Način »Popolnoma izolirano« namerno onemogoči odložišče, kamero, mikrofon in navidezni GPE.",
+        "Nastavitve zasebnosti Windows morda namiznim aplikacijam preprečujejo dostop do kamere ali mikrofona.",
+        "Zvočne naprave, priključene po zagonu peskovnika (npr. slušalke Bluetooth), morda niso samodejno preusmerjene."
+      ],
+      "solutions": [
+        {
+          "title": "Omogočite potrebne naprave v svoji predlogi",
+          "steps": [
+            "Odprite Katvera → Oblikovalnik okolij in izberite ali podvojite svojo predlogo.",
+            "Po potrebi omogočite Odložišče, Kamero, Mikrofon in Navidezni GPE, nato shranite."
+          ]
+        },
+        {
+          "title": "Preverite dovoljenja za zasebnost v sistemu Windows",
+          "steps": [
+            "Odprite Nastavitve Windows → Zasebnost in varnost → Kamera in Mikrofon.",
+            "Prepričajte se, da je vklopljena možnost »Dovoli namiznim aplikacijam dostop do kamere/mikrofona«."
+          ]
+        },
+        {
+          "title": "Pred zagonom peskovnika priključite slušalke ali mikrofone",
+          "steps": [
+            "Pred odpiranjem Windows Sandbox nastavite slušalke USB ali Bluetooth kot privzeto zvočno napravo sistema Windows."
+          ]
+        }
+      ],
+      "keywords": ["odložišče", "kopiraj", "prilepi", "kamera", "mikrofon", "zvok", "slušalke", "vGPU", "zasebnost"]
+    },
+    {
+      "id": "installer-smartscreen-av",
+      "categoryId": "setup",
+      "scope": "windows",
+      "title": "Opozorilo Windows SmartScreen ali protivirusnega programa med namestitvijo",
+      "summary": "Prikaže se »Windows je zaščitil vaš računalnik« ali protivirusni program označi Katvera-Setup.exe.",
+      "outcome": "Namestitveni program se ne zažene takoj ali je premaknjen v karanteno.",
+      "causes": [
+        "Trenutni namestitveni programi Katvere še niso podpisani s komercialnim potrdilom za podpisovanje kode.",
+        "Novo objavljene izdaje potrebujejo nekaj časa, da si pridobijo ugled v sistemu SmartScreen."
+      ],
+      "solutions": [
+        {
+          "title": "Nadaljujte prek »Več informacij« v oknu SmartScreen",
+          "steps": [
+            "Preverite, ali ste namestitveni program prenesli neposredno z uradne strani GitHub Releases (github.com/conquERROR76/Katvera/releases).",
+            "V oknu SmartScreen kliknite »Več informacij« in nato »Vseeno zaženi«."
+          ]
+        },
+        {
+          "title": "Preverite kontrolno vsoto SHA-256 namestitvenega programa",
+          "steps": [
+            "Zaženite spodnji ukaz PowerShell in primerjajte zgoščeno vrednost s SHA-256, objavljeno v opombah ob izdaji na GitHub."
+          ],
+          "command": "Get-FileHash \"$env:USERPROFILE\\Downloads\\Katvera-Setup-*.exe\" -Algorithm SHA256"
+        },
+        {
+          "title": "Preverite karanteno Varnosti Windows",
+          "steps": [
+            "Odprite Varnost Windows → Zaščita pred virusi in grožnjami → Zgodovina zaščite.",
+            "Obnovite Katvero, če je bila pomotoma postavljena v karanteno, ali dodajte %LOCALAPPDATA%\\Programs\\Katvera med izjeme."
+          ]
+        }
+      ],
+      "keywords": ["SmartScreen", "protivirusni", "Windows Defender", "nepodpisan", "blokiran", "SHA-256", "namestitveni program"]
+    },
+    {
+      "id": "app-wont-start",
+      "categoryId": "setup",
+      "scope": "app",
+      "title": "Katvera se ne odpre, ne prikaže okna ali se takoj zapre",
+      "summary": "Klik na ikono Katvere ne naredi ničesar ali pa se aplikacija takoj zapre.",
+      "outcome": "Glavnega okna Katvere ni mogoče odpreti.",
+      "causes": [
+        "Katvera se že izvaja v sistemski vrstici (območju za obvestila).",
+        "Datoteki settings.json ali profiles.json v %LOCALAPPDATA%\\Katvera sta se morda poškodovali po nenadni zaustavitvi.",
+        "Strojno upodabljanje WPF je lahko v sporu z zastarelim grafičnim gonilnikom."
+      ],
+      "solutions": [
+        {
+          "title": "Preverite sistemsko vrstico (skrite ikone)",
+          "steps": [
+            "Kliknite puščico navzgor (^) poleg ure spodaj desno v opravilni vrstici.",
+            "Dvokliknite ikono Katvere ali pritisnite Ctrl + Alt + K, da okno prikličete v ospredje."
+          ]
+        },
+        {
+          "title": "Končajte obtičali proces Katvere in jo znova zaženite",
+          "steps": [
+            "Zaženite spodnji ukaz ali končajte Katvera.exe v Upravitelju opravil, nato pa Katvero znova zaženite."
+          ],
+          "command": "Get-Process Katvera -ErrorAction SilentlyContinue | Stop-Process -Force"
+        },
+        {
+          "title": "Varnostno kopirajte in ponastavite settings.json ali popravite namestitev",
+          "steps": [
+            "Pritisnite Win + R in odprite %LOCALAPPDATA%\\Katvera.",
+            "Preimenujte settings.json v settings.json.bak in znova zaženite Katvero (vaši profili ostanejo nedotaknjeni v profiles.json).",
+            "Če še vedno ne deluje, znova zaženite Katvera-Setup prek obstoječe namestitve."
+          ]
+        }
+      ],
+      "keywords": ["se ne zažene", "sesutje", "zapre", "settings.json", "sistemska vrstica", "WPF"]
+    },
+    {
+      "id": "context-menu-missing",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "»Odpri v Katveri« ali »Kloniraj s Katvero« manjka v meniju desnega klika",
+      "summary": "Desni klik na datoteko ali bližnjico v Raziskovalcu ne prikaže možnosti Katvere.",
+      "outcome": "Hitri zagon peskovnika in hitro kloniranje iz Raziskovalca nista na voljo.",
+      "causes": [
+        "Windows 11 nepodpisane vnose lupine postavi pod »Prikaži več možnosti«.",
+        "Možnost kontekstnega menija je morda izklopljena v Nastavitvah Katvere.",
+        "Ko se Katvera zažene s podatkovno mapo po meri (--data-root), je registracija kontekstnega menija namerno onemogočena."
+      ],
+      "solutions": [
+        {
+          "title": "V sistemu Windows 11 uporabite »Prikaži več možnosti« ali Shift + desni klik",
+          "steps": [
+            "Z desno tipko kliknite datoteko in na dnu menija izberite »Prikaži več možnosti«.",
+            "Za hitrejši dostop med desnim klikom držite Shift — vnosi Katvere se prikažejo takoj."
+          ]
+        },
+        {
+          "title": "Znova registrirajte kontekstni meni v Nastavitvah Katvere",
+          "steps": [
+            "Odprite Katvera → Nastavitve → Namizje ter izklopite in znova vklopite potrditveno polje za kontekstni meni.",
+            "Znova preizkusite desni klik na datoteko v Raziskovalcu."
+          ]
+        },
+        {
+          "title": "Znova zaženite Raziskovalca Windows",
+          "steps": [
+            "Odprite Upravitelj opravil, z desno tipko kliknite »Raziskovalec Windows« in izberite »Znova zaženi«."
+          ]
+        }
+      ],
+      "keywords": ["desni klik", "kontekstni meni", "Prikaži več možnosti", "Shift", "Explorer", "manjka"]
+    },
+    {
+      "id": "light-clone-shared-session",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Lahki klon se odpre z istim računom ali se združi z obstoječim oknom",
+      "summary": "Zagon lahkega klona prikaže vaš glavni račun namesto ločene prijave.",
+      "outcome": "Dveh računov ni mogoče uporabljati ločeno vzporedno.",
+      "causes": [
+        "Aplikacija shranjuje podatke za prijavo zunaj svoje mape profila (Upravitelj poverilnic Windows, register ali skupna pot — npr. Antigravity).",
+        "Aplikacija uveljavlja zaklep enega primerka in prezre argumente za podatkovno mapo po meri.",
+        "V sistemski vrstici se v ozadju še vedno izvaja primerek glavne aplikacije."
+      ],
+      "solutions": [
+        {
+          "title": "Najprej popolnoma zaprite proces glavne aplikacije v ozadju",
+          "steps": [
+            "Popolnoma zaprite glavno aplikacijo prek njene ikone v sistemski vrstici.",
+            "Najprej iz Katvere zaženite svoj lahki klon in preverite, ali ustvari lastno mapo profila."
+          ]
+        },
+        {
+          "title": "Preklopite na Trajni klon v peskovniku ali Polni peskovnik",
+          "steps": [
+            "Če lahki klon za to aplikacijo ne more ločiti računov, uredite profil ali ustvarite novega.",
+            "Za popolno izolacijo izberite »Trajni klon v peskovniku« ali »Polni peskovnik«."
+          ]
+        },
+        {
+          "title": "Za izolirane, vedno prijavljene seje uporabite Trajni navidezni računalnik Hyper-V",
+          "steps": [
+            "Če aplikacija piše zunaj svoje mape profila in želite, da se prijave ohranijo po ponovnih zagonih, uporabite »Trajni navidezni računalnik (Hyper-V)«."
+          ]
+        }
+      ],
+      "keywords": ["lahki klon", "isti račun", "skupna seja", "Antigravity", "en primerek", "Electron"]
+    },
+    {
+      "id": "persistent-sandbox-asks-login",
+      "categoryId": "profiles",
+      "scope": "both",
+      "title": "Trajni klon v peskovniku ob vsakem zagonu zahteva ponovno prijavo",
+      "summary": "Nastavitve in datoteke aplikacije se ohranijo, vendar aplikacije Chromium/Electron vsakič zahtevajo prijavo.",
+      "outcome": "Shranjenih piškotkov seje ali prijavnih žetonov ob naslednjem zagonu ni mogoče dešifrirati.",
+      "causes": [
+        "Aplikacije Chromium in Electron šifrirajo prijavne žetone s sistemom Windows DPAPI, vezanim na šifrirni ključ uporabnika Windows.",
+        "Windows Sandbox ob vsakem zagonu ustvari povsem nov začasni uporabniški ključ (WDAGUtilityAccount), zato prejšnjih podatkov DPAPI ni mogoče dešifrirati."
+      ],
+      "solutions": [
+        {
+          "title": "Za aplikacije Chromium in Electron uporabite Lahki klon",
+          "steps": [
+            "Če varnostna meja ni potrebna, za Chrome, Edge, VS Code, Cursor in podobne aplikacije uporabite »Lahki klon«.",
+            "Lahki klon uporablja ključ DPAPI vašega gostiteljskega uporabnika Windows, zato se prijave ohranijo tudi po ponovnih zagonih."
+          ]
+        },
+        {
+          "title": "Ko potrebujete tako izolacijo kot trajno prijavo, uporabite Trajni navidezni računalnik Hyper-V",
+          "steps": [
+            "Ustvarite profil »Trajni navidezni računalnik (Hyper-V)« — njegov uporabniški ključ Windows ostane trajen, dokler navideznega računalnika ne izbrišete."
+          ]
+        }
+      ],
+      "keywords": ["DPAPI", "prijava", "seja", "trajni peskovnik", "Chromium", "Electron", "piškotki"]
+    },
+    {
+      "id": "profile-exe-not-found",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Zagon profila spodleti: »Datoteka aplikacije ni bila najdena« ali »Najprej zaprite delujoči profil«",
+      "summary": "Pri zagonu klona se prikaže, da datoteka .exe manjka, ali pa so dejanja blokirana, ker je profil videti zagnan.",
+      "outcome": "Profila ni mogoče zagnati, varnostno kopirati ali odstraniti.",
+      "causes": [
+        "Posodobitev aplikacije je spremenila njeno namestitveno mapo z različico (npr. app-1.2.0 → app-1.3.0).",
+        "Aplikacija je bila odstranjena ali premaknjena na drug pogon.",
+        "Proces aplikacije v ozadju je še vedno odprt, čeprav ste zaprli njeno okno."
+      ],
+      "solutions": [
+        {
+          "title": "Po nadgradnji aplikacije posodobite pot do nje",
+          "steps": [
+            "Odprite pogovorno okno Uredi profil ali ustvarite nov klon, ki kaže na posodobljeno lokacijo datoteke .exe."
+          ]
+        },
+        {
+          "title": "Zaprite preostale procese v ozadju",
+          "steps": [
+            "Če vidite sporočilo »Najprej zaprite delujoči profil«, aplikacijo zaprite iz sistemske vrstice.",
+            "V Upravitelju opravil končajte morebitne preostale procese za ta profil in poskusite znova."
+          ]
+        }
+      ],
+      "keywords": ["ni najdeno", "exe", "delujoči profil", "posodobitev", "zagon spodletel"]
+    },
+    {
+      "id": "shortcut-issue",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Bližnjice na namizju ni mogoče ustvariti ali ne odpre profila",
+      "summary": "Gumb za bližnjico je onemogočen ali pa dvoklik na bližnjico na namizju ne naredi ničesar.",
+      "outcome": "Zagon z namizja z enim klikom ne deluje.",
+      "causes": [
+        "Bližnjice na namizju so onemogočene, kadar se Katvera izvaja s podatkovno mapo po meri (--data-root).",
+        "Varnostno kopiranje namizja OneDrive je morda preusmerilo ali zaklenilo mapo Namizje.",
+        "Katvera je bila po ustvarjanju bližnjice premaknjena na drugo namestitveno pot."
+      ],
+      "solutions": [
+        {
+          "title": "Običajno zaženite Katvero in znova ustvarite bližnjico",
+          "steps": [
+            "Zaženite Katvero iz njene običajne namestitve brez stikala --data-root.",
+            "Izbrišite nedelujočo bližnjico na namizju in v razdelku Kloni znova kliknite »Ustvari bližnjico na namizju«."
+          ]
+        },
+        {
+          "title": "Preverite dovoljenja mape Namizje in stanje storitve OneDrive",
+          "steps": [
+            "Prepričajte se, da je v mapo Namizje mogoče pisati in da sinhronizacija OneDrive ni začasno ustavljena ali v napaki."
+          ]
+        }
+      ],
+      "keywords": ["bližnjica", "namizje", "OneDrive", "data-root", "ne odpre"]
+    },
+    {
+      "id": "template-import-validation",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Predloge Oblikovalnika okolij ni mogoče uvoziti ali preverjanje ne uspe",
+      "summary": "Uvoz predloge JSON spodleti s sporočili »morda vsebuje občutljive podatke«, »presega 1 MB« ali napakami sheme.",
+      "outcome": "Uvoz ali zagon predloge je blokiran.",
+      "causes": [
+        "Datoteka presega 1 MB ali vsebuje neveljavno skladnjo JSON.",
+        "Varnostno preverjanje Katvere je v predlogi zaznalo polja z geslom, žetonom, ključem ali sejo.",
+        "Vgrajenih ID-jev predlog (minimal-windows, normal, paylasimli, gelistirici) ni mogoče prepisati.",
+        "Spletne odvisnosti ali prenosi so bili nastavljeni, medtem ko je Omrežje izklopljeno."
+      ],
+      "solutions": [
+        {
+          "title": "Odstranite občutljive podatke iz datoteke predloge",
+          "steps": [
+            "Katvera zasnovano blokira gesla, ključe API in žetone sej v predlogah.",
+            "Odprite datoteko JSON v urejevalniku besedila in pred uvozom odstranite vsa polja s poverilnicami."
+          ]
+        },
+        {
+          "title": "Preverite nastavitve schemaVersion, ID in Omrežje",
+          "steps": [
+            "Prepričajte se, da je nastavljeno \"schemaVersion\": 1, in izberite edinstven \"id\", ki se ne ujema z vgrajenimi predlogami.",
+            "Če predloga prenaša odvisnosti, nastavite \"networking\": true."
+          ]
+        }
+      ],
+      "keywords": ["predloga", "JSON", "uvoz", "občutljivi podatki", "schemaVersion", "preverjanje", "1 MB"]
+    },
+    {
+      "id": "backup-restore-error",
+      "categoryId": "vm",
+      "scope": "app",
+      "title": "Ustvarjanje ali obnovitev varnostne kopije profila (.kvbackup) spodleti",
+      "summary": "Varnostno kopiranje zavrne geslo, javi »Napačno geslo ali poškodovana datoteka varnostne kopije« ali zavrne profil VM.",
+      "outcome": "Profila ni mogoče varnostno kopirati ali obnoviti.",
+      "causes": [
+        "Šifriranje varnostne kopije AES-256 zahteva geslo z vsaj 8 znaki.",
+        "Vneseno geslo je napačno (ali je drugačna razporeditev tipkovnice/Caps Lock) ali pa je bila datoteka med prenosom skrajšana.",
+        "Navideznih računalnikov Hyper-V ni mogoče varnostno kopirati s to metodo.",
+        "Profil se trenutno izvaja."
+      ],
+      "solutions": [
+        {
+          "title": "Zaprite profil in preverite zahteve za geslo",
+          "steps": [
+            "Pred varnostnim kopiranjem ali obnovitvijo se prepričajte, da je ciljna aplikacija popolnoma zaprta.",
+            "Uporabite geslo z vsaj 8 znaki in pri obnovitvi preverite tipko Caps Lock / razporeditev tipkovnice."
+          ]
+        },
+        {
+          "title": "Obnovitev varnostne kopije v drugem računalniku",
+          "steps": [
+            "Pri obnovitvi varnostnih kopij brskalnikov ali aplikacij Electron v drugem računalniku bodo prijave, šifrirane z DPAPI, zahtevale ponovno prijavo.",
+            "To je pričakovano obnašanje sistema Windows — zaznamki, razširitve in nastavitve se vseeno ohranijo."
+          ]
+        }
+      ],
+      "keywords": ["varnostna kopija", "obnovitev", "kvbackup", "geslo", "AES-256", "poškodovana"]
+    },
+    {
+      "id": "hyperv-vm-issues",
+      "categoryId": "vm",
+      "scope": "windows",
+      "title": "Ustvarjanje trajnega VM Hyper-V spodleti, zavrnjena skrbniška odobritev ali napaka ISO",
+      "summary": "Hyper-V ni nameščen, odobritev UAC ni uspela ali pa niso izpolnjene minimalne zahteve glede virov.",
+      "outcome": "Ustvarjanja, zagona, kontrolne točke ali obnovitve trajnega VM ni mogoče dokončati.",
+      "causes": [
+        "Funkcija Hyper-V ni nameščena v sistemu Windows 11 Pro/Enterprise.",
+        "Poziv za skrbniško odobritev Windows UAC je bil zavrnjen.",
+        "Navidezni računalniki Windows 11 potrebujejo najmanj 4096 MB RAM-a, 64 GB diska in 2 jedri CPE.",
+        "Ni bila izbrana veljavna namestitvena slika Windows .iso."
+      ],
+      "solutions": [
+        {
+          "title": "Omogočite Hyper-V in znova zaženite računalnik",
+          "steps": [
+            "Odprite PowerShell kot skrbnik in zaženite spodnji ukaz.",
+            "Po končani namestitvi znova zaženite računalnik."
+          ],
+          "command": "Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All"
+        },
+        {
+          "title": "Odobrite pozive UAC in izpolnite minimalne zahteve VM",
+          "steps": [
+            "Postopki Hyper-V vedno zahtevajo skrbniško odobritev; v pozivu UAC kliknite »Da«.",
+            "Zagotovite vsaj 4096 MB RAM-a, 64 GB prostega prostora na disku, 2 jedri CPE in uradno datoteko Windows .iso."
+          ]
+        }
+      ],
+      "keywords": ["Hyper-V", "navidezni računalnik", "VM", "ISO", "UAC", "skrbnik", "kontrolna točka", "4096"]
+    },
+    {
+      "id": "disk-ram-usage",
+      "categoryId": "windows",
+      "scope": "both",
+      "title": "Prostor na disku se hitro polni ali pride do visoke porabe RAM / CPE",
+      "summary": "Prosti prostor na pogonu C: hitro upada ali pa se računalnik upočasni, medtem ko je odprt peskovnik.",
+      "outcome": "Počasno delovanje sistema ali neuspeli prenosi zaradi pomanjkanja prostora na disku.",
+      "causes": [
+        "Pripravljene aplikacije (~4 GB), predpomnilniki namestitvenih programov in podatki trajnih klonov zasedajo prostor na disku.",
+        "Izbrisane mape profilov se zaradi varnosti premaknejo v Koš, namesto da bi se trajno izbrisale.",
+        "Omejitev pomnilnika peskovnika je morda nastavljena previsoko glede na skupni RAM vašega računalnika."
+      ],
+      "solutions": [
+        {
+          "title": "Znižajte omejitev pomnilnika peskovnika in onemogočite neuporabljene pripravljene aplikacije",
+          "steps": [
+            "V Katvera → Nastavitve nastavite pomnilnik peskovnika na 4096 MB ali 2048 MB.",
+            "Odstranite kljukice pri pripravljenih aplikacijah, ki jih ne potrebujete."
+          ]
+        },
+        {
+          "title": "Izpraznite Koš in preglejte podatkovno mapo Katvere",
+          "steps": [
+            "Če odstranjenih profilov ne potrebujete več, izpraznite Koš sistema Windows.",
+            "V Nastavitvah Katvere kliknite »Odpri mapo«, da preverite velikost profilov in predpomnilnika."
+          ]
+        }
+      ],
+      "keywords": ["disk", "RAM", "pomnilnik", "CPE", "počasno", "prostor", "Koš", "zmogljivost"]
+    },
+    {
+      "id": "hotkey-tray-issue",
+      "categoryId": "setup",
+      "scope": "app",
+      "title": "Bližnjica za hitri zagon (Ctrl + Alt + K) ali ikona v sistemski vrstici ne deluje",
+      "summary": "Pritisk tipk Ctrl + Alt + K ne naredi ničesar ali pa ikona Katvere v sistemski vrstici ni vidna.",
+      "outcome": "Hitri zagon s tipkovnico ali dostop iz sistemske vrstice ni na voljo.",
+      "causes": [
+        "Stikali za sistemsko vrstico ali bližnjico sta izklopljeni v Katvera → Nastavitve → Namizje.",
+        "Druga aplikacija (NVIDIA, AMD, orodje za posnetke zaslona itd.) je že registrirala Ctrl + Alt + K.",
+        "Windows 11 je ikono skril v meni pretoka (^)."
+      ],
+      "solutions": [
+        {
+          "title": "Omogočite sistemsko vrstico in bližnjico v Nastavitvah Katvere",
+          "steps": [
+            "Pojdite v Katvera → Nastavitve → Namizje.",
+            "Omogočite tako ikono v sistemski vrstici kot bližnjico za hitri zagon Ctrl + Alt + K."
+          ]
+        },
+        {
+          "title": "Odpravite spore bližnjic in pripnite ikono v sistemsko vrstico",
+          "steps": [
+            "Če Katvera sporoči, da je bližnjica že zasedena, jo v drugi aplikaciji spremenite ali onemogočite, nato preklopite nastavitev v Katveri.",
+            "Povlecite ikono Katvere iz menija pretoka (^) neposredno v opravilno vrstico, da bo vedno vidna."
+          ]
+        }
+      ],
+      "keywords": ["Ctrl+Alt+K", "bližnjica", "tipkovna bližnjica", "sistemska vrstica", "hitri zagon", "spor"]
+    },
+    {
+      "id": "update-check-failed",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "Preverjanje posodobitev spodleti ali prenesenega namestitvenega programa ni mogoče preveriti",
+      "summary": "Preverjanje posodobitev na strani O aplikaciji spodleti ali prikaže »Prenesene posodobitve ni bilo mogoče preveriti«.",
+      "outcome": "Samodejna posodobitev v aplikaciji se ne dokonča.",
+      "causes": [
+        "Računalnik nima internetne povezave ali pa požarni zid/posredniški strežnik blokira GitHub API / Releases.",
+        "Prenos je bil prekinjen in preverjanje celovitosti ni uspelo."
+      ],
+      "solutions": [
+        {
+          "title": "Preverite dostop do interneta in poskusite znova",
+          "steps": [
+            "Preverite, ali lahko v brskalniku odprete github.com/conquERROR76/Katvera/releases.",
+            "V Katvera → O aplikaciji znova kliknite »Preveri posodobitve«."
+          ]
+        },
+        {
+          "title": "Ročno prenesite in namestite najnovejšo izdajo",
+          "steps": [
+            "Prenesite najnovejšo datoteko Katvera-Setup-*.exe neposredno s strani GitHub Releases.",
+            "Zaprite Katvero (vključno z ikono v sistemski vrstici) in zaženite namestitveni program; vaši profili in nastavitve se ohranijo."
+          ]
+        }
+      ],
+      "keywords": ["posodobitev", "preveri", "GitHub", "prenos spodletel", "izdaje"]
+    },
+    {
+      "id": "language-mixed-text",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "Jezik je bil spremenjen, vendar nekatere sistemske napake ali vnosi desnega klika ostajajo v starem jeziku",
+      "summary": "Katvera je preklopila jezik, vendar določena sporočila o napakah ali elementi menija Raziskovalca ostajajo v prejšnjem jeziku.",
+      "outcome": "Na nekaj mestih se prikažejo besedila v mešanih jezikih.",
+      "causes": [
+        "Sporočila o napakah na nizki ravni, ki jih neposredno vrne Windows ali aplikacije tretjih oseb, uporabljajo prikazni jezik sistema Windows.",
+        "Raziskovalec Windows lahko predpomni oznake kontekstnega menija."
+      ],
+      "solutions": [
+        {
+          "title": "Osvežite oznake kontekstnega menija v Nastavitvah",
+          "steps": [
+            "Preverite, ali je v Katvera → Nastavitve izbran vaš želeni jezik.",
+            "Izklopite in znova vklopite potrditveno polje za kontekstni meni, da Katvera posodobi oznake v registru v novem jeziku."
+          ]
+        },
+        {
+          "title": "Popolnoma znova zaženite Katvero",
+          "steps": [
+            "Zaprite Katvero iz sistemske vrstice in jo znova odprite."
+          ]
+        }
+      ],
+      "keywords": ["jezik", "prevod", "desni klik", "mešano", "slovenščina", "angleščina", "turščina"]
+    }
+  ]
+}

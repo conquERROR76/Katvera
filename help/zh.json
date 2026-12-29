@@ -1,0 +1,828 @@
+{
+  "categories": [
+    { "id": "sandbox", "title": "Windows Sandbox" },
+    { "id": "windows", "title": "Windows、BIOS 与安全" },
+    { "id": "network", "title": "网络、共享与硬件" },
+    { "id": "setup", "title": "安装与启动" },
+    { "id": "profiles", "title": "配置文件与克隆" },
+    { "id": "vm", "title": "Hyper-V 与备份" }
+  ],
+  "articles": [
+    {
+      "id": "sandbox-not-installed",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "未安装 Windows Sandbox 或无法启动",
+      "summary": "Katvera 显示“完整沙盒”不可用，或提示“未安装 Windows Sandbox”。",
+      "outcome": "完整沙盒和持久沙盒克隆无法启动。Katvera 绝不会在未告知的情况下将您降级到较弱的隔离方式。",
+      "causes": [
+        "Windows 11 中尚未启用可选功能“Windows Sandbox”。",
+        "已启用该功能，但尚未重启电脑。",
+        "Windows 组件存储文件可能缺失或已损坏。"
+      ],
+      "solutions": [
+        {
+          "title": "在“Windows 功能”中启用 Windows Sandbox",
+          "steps": [
+            "打开“开始”菜单，搜索“启用或关闭 Windows 功能”并打开。",
+            "在列表中勾选“Windows Sandbox”。",
+            "点击“确定”，安装完成后重启电脑。"
+          ]
+        },
+        {
+          "title": "使用单条 PowerShell（管理员）命令启用",
+          "steps": [
+            "从“开始”菜单以管理员身份打开 PowerShell。",
+            "运行下方命令，完成后重启电脑。"
+          ],
+          "command": "Enable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -All -Online"
+        },
+        {
+          "title": "使用 DISM 和 SFC 修复 Windows 系统组件",
+          "steps": [
+            "如果启用该功能时出现错误代码，请以管理员身份打开命令提示符（CMD）。",
+            "运行下方修复命令，重启电脑后再次启用 Windows Sandbox。"
+          ],
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        }
+      ],
+      "keywords": ["沙盒", "sandbox", "未安装", "功能", "Containers-DisposableClientVM", "Windows 功能", "启用", "enable"]
+    },
+    {
+      "id": "virtualization-bios-disabled",
+      "categoryId": "windows",
+      "scope": "windows",
+      "title": "虚拟化（BIOS / VT-x / AMD-V）已禁用或虚拟机监控程序未运行",
+      "summary": "Windows Sandbox 复选框呈灰色不可选，或 Windows 提示虚拟化已禁用。",
+      "outcome": "Windows Sandbox 和 Hyper-V 虚拟机均无法运行；仅轻量克隆配置文件可用。",
+      "causes": [
+        "BIOS/UEFI 中关闭了 Intel VT-x / Virtualization Technology 或 AMD-V / SVM Mode。",
+        "Windows 启动配置中的 hypervisorlaunchtype 被设为 off。",
+        "其他虚拟化工具或较旧的模拟器可能锁定了虚拟机监控程序。"
+      ],
+      "solutions": [
+        {
+          "title": "在任务管理器中检查虚拟化状态",
+          "steps": [
+            "按 Ctrl + Shift + Esc 打开任务管理器，转到“性能”→“CPU”。",
+            "确认右下角的“虚拟化”显示为“已启用”。如果显示为“已禁用”，请在 BIOS/UEFI 中开启。"
+          ]
+        },
+        {
+          "title": "在 BIOS / UEFI 中启用 VT-x 或 AMD-V",
+          "steps": [
+            "重启电脑并按主板快捷键（通常为 Del、F2、F10 或 F12）进入 BIOS/UEFI。",
+            "在 Advanced / CPU Configuration / Overclocking 下，将“Intel Virtualization Technology (VT-x)”或“SVM Mode (AMD-V)”设为 Enabled。",
+            "保存并退出（F10），进入 Windows 后重试。"
+          ]
+        },
+        {
+          "title": "恢复 Windows 虚拟机监控程序启动设置",
+          "steps": [
+            "如果任务管理器显示虚拟化已启用但沙盒仍然失败，请以管理员身份打开命令提示符。",
+            "运行下方命令并重启电脑。"
+          ],
+          "command": "bcdedit /set hypervisorlaunchtype auto",
+          "note": "此操作不会影响您的个人文件，仅确保开机时加载 Windows 虚拟机监控程序。"
+        }
+      ],
+      "keywords": ["BIOS", "UEFI", "VT-x", "AMD-V", "SVM", "虚拟化", "virtualization", "hypervisor", "bcdedit", "灰色"]
+    },
+    {
+      "id": "sandbox-home-edition",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "完整沙盒在 Windows 家庭版上无法使用",
+      "summary": "Katvera 提示“Windows 家庭版不支持 Windows Sandbox”。",
+      "outcome": "Microsoft 仅在 Windows 11 专业版、企业版和教育版中提供 Windows Sandbox 和 Hyper-V。",
+      "causes": [
+        "您的电脑正在运行 Windows 11 家庭版或 Windows 11 家庭中文版。"
+      ],
+      "solutions": [
+        {
+          "title": "在 Windows 家庭版上使用轻量克隆实现多账号",
+          "steps": [
+            "在 Katvera 中打开“新建克隆”并选择您的应用程序。",
+            "对于受支持的应用（Chrome、Edge、Firefox、VS Code、Cursor 等），选择“轻量克隆”——它可在 Windows 家庭版上流畅运行。"
+          ],
+          "note": "轻量克隆使用独立配置文件夹，但不提供安全边界。"
+        },
+        {
+          "title": "检查 Windows 版本或升级到专业版",
+          "steps": [
+            "按 Win + R，输入“winver”以确认您的 Windows 版本。",
+            "如果您确实需要完整沙盒或 Hyper-V，可通过“设置”→“系统”→“激活”升级到 Windows 11 专业版。"
+          ]
+        }
+      ],
+      "keywords": ["Windows 家庭版", "Windows Home", "Pro", "专业版", "版本", "不支持", "winver", "许可证"]
+    },
+    {
+      "id": "sandbox-freeze-timeout",
+      "categoryId": "sandbox",
+      "scope": "both",
+      "title": "Windows Sandbox 卡死、黑屏或在 20 秒后超时",
+      "summary": "沙盒窗口一直停留在黑屏/蓝屏，或 Katvera 提示“未能在 20 秒内打开”。",
+      "outcome": "沙盒会话无法启动，或在进入桌面之前无响应。",
+      "causes": [
+        "虚拟 GPU（vGPU）可能与主机显卡驱动冲突。",
+        "分配的内存（RAM）过低或主机内存即将耗尽。",
+        "Windows Sandbox 客户端或容器管理器服务（CmService）卡住。"
+      ],
+      "solutions": [
+        {
+          "title": "在模板中禁用虚拟 GPU",
+          "steps": [
+            "在 Katvera 中打开“环境设计器”并选择您的模板。",
+            "关闭“虚拟 GPU”，保存模板后重新启动沙盒——软件渲染可解决大多数黑屏问题。"
+          ]
+        },
+        {
+          "title": "重启容器相关服务",
+          "steps": [
+            "以管理员身份打开 PowerShell 并运行下方命令。",
+            "然后再次从 Katvera 启动沙盒。"
+          ],
+          "command": "Restart-Service CmService -Force; Restart-Service vmcompute -Force"
+        },
+        {
+          "title": "调整内存限制并更新显卡驱动",
+          "steps": [
+            "在 Katvera → 设置中，将沙盒内存设为 4096 MB（如果电脑只有 8 GB 内存，请设为 2048 MB）。",
+            "安装最新的 NVIDIA / AMD / Intel 显卡驱动和待安装的 Windows 更新。"
+          ]
+        }
+      ],
+      "keywords": ["黑屏", "卡死", "无响应", "20 秒", "超时", "timeout", "vGPU", "CmService", "vmcompute"]
+    },
+    {
+      "id": "sandbox-already-running",
+      "categoryId": "sandbox",
+      "scope": "both",
+      "title": "提示“一次只能打开一个沙盒”或后台沙盒卡住",
+      "summary": "即使看不到任何沙盒窗口，Katvera 仍提示已有一个 Windows Sandbox 正在运行。",
+      "outcome": "无法启动新沙盒、持久沙盒克隆或通过右键菜单打开文件。",
+      "causes": [
+        "Windows 一次仅允许运行一个 Windows Sandbox 实例。",
+        "之前的沙盒进程（WindowsSandboxClient.exe 或 vmmem）可能仍在关闭中或卡在后台。",
+        "安装后，Katvera 可能正在隐藏的沙盒中准备预置应用。"
+      ],
+      "solutions": [
+        {
+          "title": "关闭已打开的沙盒窗口并等待几秒",
+          "steps": [
+            "检查任务栏是否有已打开的 Windows Sandbox 窗口并将其关闭。",
+            "等待 5–10 秒让 Windows 完成会话清理，然后重试。"
+          ]
+        },
+        {
+          "title": "结束卡住的沙盒进程",
+          "steps": [
+            "如果没有可见窗口，请以管理员身份打开 PowerShell 并运行下方命令。",
+            "待进程退出后，再次从 Katvera 启动沙盒。"
+          ],
+          "command": "Get-Process WindowsSandbox,WindowsSandboxClient,WindowsSandboxRemoteSession -ErrorAction SilentlyContinue | Stop-Process -Force"
+        },
+        {
+          "title": "等待预置应用准备完成",
+          "steps": [
+            "如果您刚安装 Katvera 或在设置中启用了新的预置应用，隐藏沙盒可能正在安装它们。",
+            "请等待 Katvera 状态栏提示准备完成后再重试。"
+          ]
+        }
+      ],
+      "keywords": ["一个沙盒", "已在运行", "vmmem", "WindowsSandboxClient", "卡住", "后台", "already running"]
+    },
+    {
+      "id": "sandbox-error-codes",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "Windows Sandbox 错误代码（0x80070002、0x80070057、0x80072746、0x800705b4）",
+      "summary": "沙盒显示“与沙盒的连接已断开”或出现 Windows 0x8007xxxx / 0xc037xxxx 错误代码。",
+      "outcome": "沙盒在启动时立即关闭，或在打开后立刻断开连接。",
+      "causes": [
+        "某次 Windows 更新可能导致沙盒基础镜像损坏。",
+        "系统时钟或区域/语言设置可能未同步。",
+        "VPN、防火墙或安全驱动可能阻断了本地沙盒 RDP 连接。"
+      ],
+      "solutions": [
+        {
+          "title": "禁用并重新启用 Windows Sandbox（重建干净的基础镜像）",
+          "steps": [
+            "在管理员 PowerShell 中运行下方命令并重启电脑。",
+            "重启后再次启用 Windows Sandbox 并再重启一次，以重新生成干净的基础镜像。"
+          ],
+          "command": "Disable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -Online"
+        },
+        {
+          "title": "使用 DISM 和 SFC 修复 Windows 系统文件",
+          "steps": [
+            "以管理员身份打开命令提示符（CMD）并运行修复命令。",
+            "完成后重启电脑。"
+          ],
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        },
+        {
+          "title": "同步系统时间并排除 VPN/防火墙干扰",
+          "steps": [
+            "前往“设置”→“时间和语言”→“日期和时间”，点击“立即同步”。",
+            "暂时暂停正在运行的 VPN 或严格的第三方防火墙，然后重新测试沙盒。"
+          ]
+        }
+      ],
+      "keywords": ["0x80070002", "0x80070057", "0x80072746", "0x800705b4", "0xc037", "连接已断开", "错误代码"]
+    },
+    {
+      "id": "sandbox-no-internet",
+      "categoryId": "network",
+      "scope": "both",
+      "title": "Windows Sandbox 中无法上网或 DNS 缓慢",
+      "summary": "主机电脑联网正常，但沙盒内的浏览器或安装程序无法访问互联网。",
+      "outcome": "网页无法加载，且无法下载在线模板依赖项。",
+      "causes": [
+        "当前选择的模式为“完全隔离”，该模式有意禁用了网络。",
+        "主机上的 VPN、Cloudflare WARP、GoodbyeDPI 或第三方防火墙拦截了 Hyper-V Default Switch。",
+        "Windows 主机网络服务（HNS）或 vEthernet (Default Switch) 需要重置。"
+      ],
+      "solutions": [
+        {
+          "title": "检查模式和模板的网络设置",
+          "steps": [
+            "为了最高安全性，“完全隔离”模式会刻意关闭网络。",
+            "切换到“常规沙盒”或“带共享文件夹的沙盒”，或在环境设计器中启用“网络”。"
+          ]
+        },
+        {
+          "title": "排查 VPN、WARP 或防火墙冲突",
+          "steps": [
+            "暂时断开主机上的 VPN、Cloudflare WARP 或 DPI 过滤工具，然后重新启动沙盒。",
+            "如果网络恢复，请在 VPN 客户端设置中启用局域网访问或分流（Split Tunneling）。"
+          ]
+        },
+        {
+          "title": "重启 Windows 主机网络服务（HNS）",
+          "steps": [
+            "以管理员身份打开 PowerShell 并运行下方命令。",
+            "随后重新启动沙盒。"
+          ],
+          "command": "Restart-Service hns -Force"
+        }
+      ],
+      "keywords": ["互联网", "网络", "internet", "network", "DNS", "VPN", "WARP", "GoodbyeDPI", "Default Switch", "hns", "断网"]
+    },
+    {
+      "id": "ready-apps-missing-or-stuck",
+      "categoryId": "sandbox",
+      "scope": "app",
+      "title": "预置应用（Chrome、LibreOffice、VLC 等）缺失或卡在准备中",
+      "summary": "打开沙盒后未出现所选的预置应用，或准备进度停在某个百分比不动。",
+      "outcome": "沙盒以纯 Windows 状态打开，或仅显示部分预置应用。",
+      "causes": [
+        "如果在安装向导中点击了“不等待直接完成”，后台准备可能仍在进行中。",
+        "预置应用需要约 1.3 GB 的下载流量和 4 GB 的可用磁盘空间。",
+        "另一个已打开的 Windows Sandbox 暂停了隐藏的准备沙盒。",
+        "网络中断或杀毒软件拦截了某个下载的安装程序。"
+      ],
+      "solutions": [
+        {
+          "title": "关闭已打开的沙盒并在设置中重新触发准备",
+          "steps": [
+            "关闭所有正在运行的 Windows Sandbox 窗口。",
+            "在 Katvera → 设置中，将任意一个预置应用取消勾选再重新勾选——Katvera 将继续准备缺失的应用。"
+          ]
+        },
+        {
+          "title": "检查可用磁盘空间与直接网络连接",
+          "steps": [
+            "确保 C: 盘（或存放 Katvera 数据文件夹的磁盘）至少有 5 GB 可用空间。",
+            "Katvera 会在安装前验证官方数字签名；请关闭可能篡改下载文件的代理。"
+          ]
+        },
+        {
+          "title": "检查预置应用缓存文件夹",
+          "steps": [
+            "前往 Katvera → 设置 → 打开文件夹。",
+            "确认“ready”和“cache”文件夹可写，并检查杀毒软件的隔离区。"
+          ]
+        }
+      ],
+      "keywords": ["预置应用", "Chrome", "LibreOffice", "VLC", "缺失", "卡住", "ready", "cache", "下载"]
+    },
+    {
+      "id": "shared-folder-blocked",
+      "categoryId": "network",
+      "scope": "app",
+      "title": "文件夹共享无效或提示“受保护的文件夹无法共享”",
+      "summary": "Katvera 拒绝共享某个文件夹路径，或者该文件夹在沙盒内只读/不可见。",
+      "outcome": "模板验证阻止启动，或文件无法保存回主机。",
+      "causes": [
+        "出于安全考虑，磁盘根目录（C:\\）、Windows、Program Files、Users 根目录以及网络路径（UNC \\\\server\\...）均被禁止共享。",
+        "该文件夹已被删除、移动，或包含重解析点/符号链接。",
+        "只读模式阻止沙盒向主机文件夹写入文件。"
+      ],
+      "solutions": [
+        {
+          "title": "创建并共享专用子文件夹",
+          "steps": [
+            "创建一个专用子文件夹（例如 C:\\SandboxShare），仅放入需要共享的文件。",
+            "在 Katvera 设置或环境设计器 → 共享文件夹中添加该子文件夹。"
+          ]
+        },
+        {
+          "title": "使用输出文件夹在关闭后保留文件",
+          "steps": [
+            "为您的配置文件或沙盒会话启用“保留输出文件夹”。",
+            "保存到沙盒桌面输出文件夹中的文件会保留在主机的 Documents\\Katvera 下。"
+          ]
+        },
+        {
+          "title": "仅在沙盒需要写入权限时取消勾选“只读”",
+          "steps": [
+            "在共享文件夹列表中，仅当您信任沙盒修改该文件夹中的文件时才取消勾选“只读”。"
+          ],
+          "note": "启用写入权限后，沙盒中的软件可以修改或删除该文件夹中的主机文件。"
+        }
+      ],
+      "keywords": ["文件夹", "共享", "受保护", "只读", "输出", "UNC", "网络路径", "reparse"]
+    },
+    {
+      "id": "clipboard-camera-mic-gpu",
+      "categoryId": "network",
+      "scope": "both",
+      "title": "沙盒中的剪贴板（复制粘贴）、摄像头、麦克风或音频无法使用",
+      "summary": "无法从主机粘贴文本到沙盒，或缺少音频/摄像头/麦克风设备。",
+      "outcome": "沙盒中的应用无法访问剪贴板或硬件设备。",
+      "causes": [
+        "“完全隔离”模式有意禁用了剪贴板、摄像头、麦克风和虚拟 GPU。",
+        "Windows 隐私设置可能阻止桌面应用访问摄像头或麦克风。",
+        "在启动沙盒后才连接的音频设备（如蓝牙耳机）可能不会自动路由到沙盒。"
+      ],
+      "solutions": [
+        {
+          "title": "在模板中启用所需设备",
+          "steps": [
+            "打开 Katvera → 环境设计器，选择或复制您的模板。",
+            "按需启用剪贴板共享、摄像头、麦克风和虚拟 GPU，然后保存。"
+          ]
+        },
+        {
+          "title": "检查 Windows 隐私权限",
+          "steps": [
+            "打开 Windows 设置 → 隐私和安全性 → 摄像头和麦克风。",
+            "确保已开启“允许桌面应用访问你的摄像头/麦克风”。"
+          ]
+        },
+        {
+          "title": "在启动沙盒前连接耳机或麦克风",
+          "steps": [
+            "在打开 Windows Sandbox 之前，先将 USB 或蓝牙耳机设为 Windows 默认音频设备。"
+          ]
+        }
+      ],
+      "keywords": ["剪贴板", "复制", "粘贴", "摄像头", "麦克风", "音频", "耳机", "vGPU", "隐私"]
+    },
+    {
+      "id": "installer-smartscreen-av",
+      "categoryId": "setup",
+      "scope": "windows",
+      "title": "安装时出现 Windows SmartScreen 或杀毒软件警告",
+      "summary": "弹出“Windows 已保护你的电脑”，或杀毒软件误报 Katvera-Setup.exe。",
+      "outcome": "安装程序无法立即运行或被移至隔离区。",
+      "causes": [
+        "当前的 Katvera 安装程序尚未使用商业代码签名证书进行签名。",
+        "新发布的版本需要一段时间才能在 SmartScreen 中建立信誉。"
+      ],
+      "solutions": [
+        {
+          "title": "在 SmartScreen 中点击“更多信息”继续运行",
+          "steps": [
+            "确认您是从官方 GitHub Releases 页面（github.com/conquERROR76/Katvera/releases）直接下载的安装程序。",
+            "在 SmartScreen 提示中点击“更多信息”，然后点击“仍要运行”。"
+          ]
+        },
+        {
+          "title": "验证安装程序的 SHA-256 校验和",
+          "steps": [
+            "运行下方 PowerShell 命令，并将结果与 GitHub 发布说明中公布的 SHA-256 进行比对。"
+          ],
+          "command": "Get-FileHash \"$env:USERPROFILE\\Downloads\\Katvera-Setup-*.exe\" -Algorithm SHA256"
+        },
+        {
+          "title": "检查 Windows 安全中心隔离区",
+          "steps": [
+            "打开 Windows 安全中心 → 病毒和威胁防护 → 保护历史记录。",
+            "如果 Katvera 被误隔离，请将其还原，或将 %LOCALAPPDATA%\\Programs\\Katvera 添加到排除项。"
+          ]
+        }
+      ],
+      "keywords": ["SmartScreen", "杀毒软件", "Windows Defender", "未签名", "拦截", "SHA-256", "安装程序"]
+    },
+    {
+      "id": "app-wont-start",
+      "categoryId": "setup",
+      "scope": "app",
+      "title": "Katvera 无法打开、不显示窗口或立即关闭",
+      "summary": "点击 Katvera 图标毫无反应，或应用启动后立刻退出。",
+      "outcome": "无法打开 Katvera 主窗口。",
+      "causes": [
+        "Katvera 已经在系统托盘（通知区域）中运行。",
+        "异常关机后，%LOCALAPPDATA%\\Katvera 下的 settings.json 或 profiles.json 可能已损坏。",
+        "WPF 硬件渲染可能与过时的显卡驱动冲突。"
+      ],
+      "solutions": [
+        {
+          "title": "检查系统托盘（隐藏的图标）",
+          "steps": [
+            "点击任务栏右下角时钟旁的向上箭头（^）。",
+            "双击 Katvera 图标或按 Ctrl + Alt + K 将窗口置于前台。"
+          ]
+        },
+        {
+          "title": "结束卡住的 Katvera 进程并重新启动",
+          "steps": [
+            "运行下方命令或在任务管理器中结束 Katvera.exe，然后重新启动 Katvera。"
+          ],
+          "command": "Get-Process Katvera -ErrorAction SilentlyContinue | Stop-Process -Force"
+        },
+        {
+          "title": "备份并重置 settings.json，或修复安装",
+          "steps": [
+            "按 Win + R，打开 %LOCALAPPDATA%\\Katvera。",
+            "将 settings.json 重命名为 settings.json.bak 后重新启动 Katvera（您的配置文件仍完整保留在 profiles.json 中）。",
+            "如果仍然失败，请直接重新运行 Katvera-Setup 覆盖安装。"
+          ]
+        }
+      ],
+      "keywords": ["无法启动", "崩溃", "闪退", "settings.json", "系统托盘", "WPF"]
+    },
+    {
+      "id": "context-menu-missing",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "右键菜单中缺少“在 Katvera 中打开”或“使用 Katvera 克隆”",
+      "summary": "在文件资源管理器中右键点击文件或快捷方式时，没有显示 Katvera 选项。",
+      "outcome": "无法从资源管理器快速启动沙盒或快速克隆。",
+      "causes": [
+        "Windows 11 会将未签名的外壳扩展菜单项放在“显示更多选项”下。",
+        "Katvera 设置中的右键菜单选项可能处于关闭状态。",
+        "使用自定义 --data-root 启动 Katvera 时，会有意禁用右键菜单注册。"
+      ],
+      "solutions": [
+        {
+          "title": "在 Windows 11 上使用“显示更多选项”或 Shift + 右键",
+          "steps": [
+            "右键点击文件，然后选择菜单底部的“显示更多选项”。",
+            "要更快访问，请按住 Shift 键再右键点击——Katvera 菜单项会立即显示。"
+          ]
+        },
+        {
+          "title": "在 Katvera 设置中重新注册右键菜单",
+          "steps": [
+            "打开 Katvera → 设置 → 桌面集成，取消勾选右键菜单复选框后再重新勾选。",
+            "在文件资源管理器中再次右键测试。"
+          ]
+        },
+        {
+          "title": "重启 Windows 资源管理器",
+          "steps": [
+            "打开任务管理器，右键点击“Windows 资源管理器”，然后选择“重新启动”。"
+          ]
+        }
+      ],
+      "keywords": ["右键", "上下文菜单", "显示更多选项", "Shift", "资源管理器", "Explorer", "缺失"]
+    },
+    {
+      "id": "light-clone-shared-session",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "轻量克隆打开了相同的账号，或合并到了现有窗口中",
+      "summary": "启动轻量克隆后显示的仍是主账号，而不是独立的登录界面。",
+      "outcome": "无法并行分离两个账号。",
+      "causes": [
+        "该应用将登录数据存储在配置文件夹之外（Windows 凭据管理器、注册表或共享路径——例如 Antigravity）。",
+        "该应用强制执行单实例锁并忽略自定义数据目录参数。",
+        "主应用的后台进程仍在系统托盘中运行。"
+      ],
+      "solutions": [
+        {
+          "title": "先完全退出主应用的后台进程",
+          "steps": [
+            "从系统托盘图标彻底退出主应用。",
+            "先从 Katvera 启动您的轻量克隆，确认它创建了自己的配置目录。"
+          ]
+        },
+        {
+          "title": "切换到持久沙盒克隆或完整沙盒",
+          "steps": [
+            "如果轻量克隆无法为此应用分离账号，请编辑该配置文件或新建一个。",
+            "选择“持久沙盒克隆”或“完整沙盒”以获得完整隔离。"
+          ]
+        },
+        {
+          "title": "使用 Hyper-V 持久虚拟机实现隔离且常驻登录的会话",
+          "steps": [
+            "如果应用会将数据写入配置文件夹之外，且您希望重启后保持登录状态，请使用“持久虚拟机（Hyper-V）”。"
+          ]
+        }
+      ],
+      "keywords": ["轻量克隆", "相同账号", "共享会话", "Antigravity", "单实例", "Electron"]
+    },
+    {
+      "id": "persistent-sandbox-asks-login",
+      "categoryId": "profiles",
+      "scope": "both",
+      "title": "持久沙盒克隆每次启动都需要重新登录",
+      "summary": "应用设置和文件均已保留，但 Chromium/Electron 应用每次仍要求重新登录。",
+      "outcome": "下次启动时无法解密已保存的会话 Cookie 或登录令牌。",
+      "causes": [
+        "Chromium 和 Electron 应用使用绑定到 Windows 用户加密密钥的 Windows DPAPI 加密登录令牌。",
+        "Windows Sandbox 每次启动都会生成全新的临时用户密钥（WDAGUtilityAccount），因此无法解密先前的 DPAPI 数据。"
+      ],
+      "solutions": [
+        {
+          "title": "对 Chromium 和 Electron 应用使用轻量克隆",
+          "steps": [
+            "如果不需要安全边界，请对 Chrome、Edge、VS Code、Cursor 及类似应用使用“轻量克隆”。",
+            "轻量克隆使用主机 Windows 用户的 DPAPI 密钥，因此重启后仍可保持登录状态。"
+          ]
+        },
+        {
+          "title": "同时需要隔离和持久登录时，使用 Hyper-V 持久虚拟机",
+          "steps": [
+            "创建一个“持久虚拟机（Hyper-V）”配置文件——在删除虚拟机之前，其 Windows 用户密钥会永久保留。"
+          ]
+        }
+      ],
+      "keywords": ["DPAPI", "登录", "login", "会话", "持久沙盒", "Chromium", "Electron", "cookies"]
+    },
+    {
+      "id": "profile-exe-not-found",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "配置文件启动失败：“未找到应用程序文件”或“请先关闭正在运行的配置文件”",
+      "summary": "启动克隆时提示缺少 .exe，或因配置文件显示正在运行而阻止操作。",
+      "outcome": "无法启动、备份或移除该配置文件。",
+      "causes": [
+        "应用更新后更改了带版本号的安装文件夹（例如 app-1.2.0 → app-1.3.0）。",
+        "该应用程序已被卸载或移动到其他磁盘。",
+        "即使关闭了窗口，该应用的后台进程仍在运行。"
+      ],
+      "solutions": [
+        {
+          "title": "应用升级后更新程序路径",
+          "steps": [
+            "打开配置文件的“编辑”对话框，或新建一个指向更新后 .exe 位置的克隆。"
+          ]
+        },
+        {
+          "title": "关闭残留的后台进程",
+          "steps": [
+            "如果提示“请先关闭正在运行的配置文件”，请从系统托盘退出该应用。",
+            "在任务管理器中结束该配置文件残留的所有进程，然后重试。"
+          ]
+        }
+      ],
+      "keywords": ["未找到", "exe", "正在运行", "更新", "启动失败"]
+    },
+    {
+      "id": "shortcut-issue",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "无法创建桌面快捷方式，或快捷方式打不开配置文件",
+      "summary": "快捷方式按钮呈禁用状态，或双击桌面快捷方式没有任何反应。",
+      "outcome": "无法通过桌面一键启动。",
+      "causes": [
+        "当 Katvera 使用自定义 --data-root 文件夹运行时，桌面快捷方式功能会被禁用。",
+        "OneDrive 桌面备份可能重定向或锁定了桌面文件夹。",
+        "创建快捷方式后，Katvera 被移动到了其他安装路径。"
+      ],
+      "solutions": [
+        {
+          "title": "正常启动 Katvera 并重新创建快捷方式",
+          "steps": [
+            "不使用 --data-root，从标准安装路径启动 Katvera。",
+            "删除失效的桌面快捷方式，然后在“克隆”页面再次点击“创建桌面快捷方式”。"
+          ]
+        },
+        {
+          "title": "检查桌面文件夹权限和 OneDrive 状态",
+          "steps": [
+            "确保您的桌面文件夹可写，且 OneDrive 同步未暂停或报错。"
+          ]
+        }
+      ],
+      "keywords": ["快捷方式", "桌面", "OneDrive", "data-root", "打不开"]
+    },
+    {
+      "id": "template-import-validation",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "环境设计器模板无法导入或验证失败",
+      "summary": "导入 JSON 模板时提示“可能包含敏感数据”、“超过 1 MB”或架构错误。",
+      "outcome": "模板被阻止导入或无法启动。",
+      "causes": [
+        "文件超过 1 MB 或包含无效的 JSON 语法。",
+        "Katvera 的安全检查在模板中检测到密码、令牌、密钥或会话字段。",
+        "内置模板 ID（minimal-windows、normal、paylasimli、gelistirici）不能被覆盖。",
+        "在禁用网络的情况下配置了在线依赖项或下载任务。"
+      ],
+      "solutions": [
+        {
+          "title": "从模板文件中移除敏感数据",
+          "steps": [
+            "出于安全设计，Katvera 会阻止模板中包含密码、API 密钥和会话令牌。",
+            "在文本编辑器中打开 JSON 文件，删除所有凭据字段后再导入。"
+          ]
+        },
+        {
+          "title": "检查 schemaVersion、ID 和网络设置",
+          "steps": [
+            "确保设置了 \"schemaVersion\": 1，并选择一个不与内置模板冲突的唯一 \"id\"。",
+            "如果模板需要下载依赖项，请将 \"networking\" 设为 true。"
+          ]
+        }
+      ],
+      "keywords": ["模板", "JSON", "导入", "敏感数据", "schemaVersion", "验证", "1 MB"]
+    },
+    {
+      "id": "backup-restore-error",
+      "categoryId": "vm",
+      "scope": "app",
+      "title": "配置文件备份（.kvbackup）创建或恢复失败",
+      "summary": "备份拒绝密码、提示“密码错误或备份文件已损坏”，或拒绝备份虚拟机配置文件。",
+      "outcome": "无法备份或恢复配置文件。",
+      "causes": [
+        "AES-256 备份加密要求密码至少包含 8 个字符。",
+        "输入的密码不正确（或键盘布局/Caps Lock 不同），或文件在传输过程中被截断。",
+        "Hyper-V 虚拟机无法使用此方式备份。",
+        "配置文件当前正在运行。"
+      ],
+      "solutions": [
+        {
+          "title": "关闭配置文件并核对密码要求",
+          "steps": [
+            "在备份或恢复之前，确保目标应用已完全关闭。",
+            "使用至少 8 个字符的密码，并在恢复时检查 Caps Lock 与键盘布局。"
+          ]
+        },
+        {
+          "title": "在另一台电脑上恢复备份",
+          "steps": [
+            "在另一台电脑上恢复浏览器或 Electron 备份时，经 DPAPI 加密的登录状态会要求您重新登录。",
+            "这是 Windows 的正常机制——书签、扩展和设置仍会完整保留。"
+          ]
+        }
+      ],
+      "keywords": ["备份", "恢复", "kvbackup", "密码", "AES-256", "损坏"]
+    },
+    {
+      "id": "hyperv-vm-issues",
+      "categoryId": "vm",
+      "scope": "windows",
+      "title": "Hyper-V 持久虚拟机创建失败、管理员批准被拒绝或 ISO 错误",
+      "summary": "未安装 Hyper-V、UAC 提权失败，或未达到最低资源要求。",
+      "outcome": "无法完成持久虚拟机的创建、启动、快照或恢复操作。",
+      "causes": [
+        "Windows 11 专业版/企业版上尚未安装 Hyper-V 功能。",
+        "拒绝了 Windows UAC 管理员权限提升提示。",
+        "Windows 11 虚拟机至少需要 4096 MB 内存、64 GB 磁盘和 2 个 CPU 核心。",
+        "未选择有效的 Windows 安装 .iso 镜像。"
+      ],
+      "solutions": [
+        {
+          "title": "启用 Hyper-V 并重启电脑",
+          "steps": [
+            "以管理员身份打开 PowerShell 并运行下方命令。",
+            "安装完成后重启电脑。"
+          ],
+          "command": "Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All"
+        },
+        {
+          "title": "批准 UAC 提示并满足最低虚拟机配置",
+          "steps": [
+            "Hyper-V 操作始终需要管理员批准；请在 UAC 提示中点击“是”。",
+            "确保至少有 4096 MB 内存、64 GB 可用磁盘空间、2 个 CPU 核心以及官方 Windows .iso 文件。"
+          ]
+        }
+      ],
+      "keywords": ["Hyper-V", "虚拟机", "VM", "ISO", "UAC", "管理员", "快照", "4096"]
+    },
+    {
+      "id": "disk-ram-usage",
+      "categoryId": "windows",
+      "scope": "both",
+      "title": "磁盘空间迅速减少，或内存 / CPU 占用过高",
+      "summary": "C: 盘可用空间快速下降，或在打开沙盒时电脑变卡。",
+      "outcome": "系统卡顿或因磁盘空间不足导致下载失败。",
+      "causes": [
+        "预置应用（约 4 GB）、安装程序缓存和持久克隆数据会占用磁盘空间。",
+        "为了安全，删除的配置文件夹会移至回收站，而不会直接永久清除。",
+        "沙盒内存上限相对于电脑总内存可能设置过高。"
+      ],
+      "solutions": [
+        {
+          "title": "调低沙盒内存限制并取消不需要的预置应用",
+          "steps": [
+            "在 Katvera → 设置中，将沙盒内存设为 4096 MB 或 2048 MB。",
+            "取消勾选您不需要的预置应用。"
+          ]
+        },
+        {
+          "title": "清空回收站并检查 Katvera 数据文件夹",
+          "steps": [
+            "如果不再需要已移除的配置文件，请清空 Windows 回收站。",
+            "在 Katvera 设置中点击“打开文件夹”以查看配置文件和缓存大小。"
+          ]
+        }
+      ],
+      "keywords": ["磁盘", "RAM", "内存", "CPU", "卡顿", "空间", "回收站", "性能"]
+    },
+    {
+      "id": "hotkey-tray-issue",
+      "categoryId": "setup",
+      "scope": "app",
+      "title": "快速启动快捷键（Ctrl + Alt + K）或系统托盘图标不起作用",
+      "summary": "按下 Ctrl + Alt + K 没有反应，或看不到 Katvera 托盘图标。",
+      "outcome": "无法使用键盘快速启动或通过托盘访问。",
+      "causes": [
+        "Katvera 设置 → 桌面集成中的托盘或快捷键开关处于关闭状态。",
+        "其他应用（NVIDIA、AMD、截图工具等）已注册了 Ctrl + Alt + K。",
+        "Windows 11 将托盘图标隐藏在了溢出（^）菜单中。"
+      ],
+      "solutions": [
+        {
+          "title": "在 Katvera 设置中启用托盘和快捷键",
+          "steps": [
+            "前往 Katvera → 设置 → 桌面集成。",
+            "同时开启系统托盘图标和 Ctrl + Alt + K 快速启动快捷键。"
+          ]
+        },
+        {
+          "title": "解决快捷键冲突并固定托盘图标",
+          "steps": [
+            "如果 Katvera 提示快捷键已被占用，请在冲突的应用中修改或禁用该快捷键，然后在 Katvera 中重新开关该选项。",
+            "将 Katvera 图标从任务栏溢出（^）菜单直接拖到任务栏上，使其始终可见。"
+          ]
+        }
+      ],
+      "keywords": ["Ctrl+Alt+K", "快捷键", "热键", "托盘", "快速启动", "冲突"]
+    },
+    {
+      "id": "update-check-failed",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "检查更新失败或无法验证下载的安装程序",
+      "summary": "在“关于”页面检查更新失败，或显示“无法验证下载的更新文件”。",
+      "outcome": "应用内自动更新无法完成。",
+      "causes": [
+        "电脑处于离线状态，或公司防火墙/代理拦截了 GitHub API / Releases。",
+        "下载中断导致完整性校验失败。"
+      ],
+      "solutions": [
+        {
+          "title": "检查网络连接并重试",
+          "steps": [
+            "确认您可以在浏览器中打开 github.com/conquERROR76/Katvera/releases。",
+            "在 Katvera → 关于中再次点击“检查更新”。"
+          ]
+        },
+        {
+          "title": "手动下载并安装最新版本",
+          "steps": [
+            "直接从 GitHub Releases 下载最新的 Katvera-Setup-*.exe。",
+            "关闭 Katvera（包括托盘图标）并运行安装程序；您的配置文件和设置都会保留。"
+          ]
+        }
+      ],
+      "keywords": ["更新", "验证", "GitHub", "下载失败", "releases"]
+    },
+    {
+      "id": "language-mixed-text",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "切换语言后，部分系统错误或右键菜单项仍显示旧语言",
+      "summary": "Katvera 已切换语言，但某些错误消息或资源管理器菜单项仍保留之前的语言。",
+      "outcome": "少数位置出现混合语言文本。",
+      "causes": [
+        "由 Windows 或第三方应用直接返回的底层错误消息使用 Windows 系统的显示语言。",
+        "Windows 文件资源管理器可能会缓存右键菜单标签。"
+      ],
+      "solutions": [
+        {
+          "title": "在设置中刷新右键菜单标签",
+          "steps": [
+            "在 Katvera → 设置中确认已选择您偏好的语言。",
+            "将右键菜单复选框取消勾选再重新勾选，使 Katvera 使用新语言更新注册表标签。"
+          ]
+        },
+        {
+          "title": "彻底重启 Katvera",
+          "steps": [
+            "从系统托盘退出 Katvera，然后重新打开。"
+          ]
+        }
+      ],
+      "keywords": ["语言", "翻译", "右键", "混合", "中文", "English", "Turkish"]
+    }
+  ]
+}

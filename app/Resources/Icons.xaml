@@ -6,6 +6,8 @@
   <sys:String x:Key="Glyph_Clones">&#xE8F1;</sys:String>
   <sys:String x:Key="Glyph_Designer">&#xE74C;</sys:String>
   <sys:String x:Key="Glyph_Settings">&#xE713;</sys:String>
+  <sys:String x:Key="Glyph_Help">&#xE897;</sys:String>
+  <sys:String x:Key="Glyph_Search">&#xE721;</sys:String>
   <sys:String x:Key="Glyph_About">&#xE946;</sys:String>
   <sys:String x:Key="Glyph_Add">&#xE710;</sys:String>
   <sys:String x:Key="Glyph_Play">&#xE768;</sys:String>

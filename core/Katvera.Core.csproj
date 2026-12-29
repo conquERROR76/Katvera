@@ -10,6 +10,7 @@
     <EmbeddedResource Include="..\templates\*.json" LogicalName="templates/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\compatibility\*.json" LogicalName="compatibility/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\translations\*.json" LogicalName="translations/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\help\*.json" LogicalName="help/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Katvera.Tests" />

@@ -1,0 +1,829 @@
+{
+  "categories": [
+    { "id": "sandbox", "title": "Windows Sandbox" },
+    { "id": "windows", "title": "Windows, BIOS ve Güvenlik" },
+    { "id": "network", "title": "Ağ, Paylaşım ve Donanım" },
+    { "id": "setup", "title": "Kurulum ve Başlatma" },
+    { "id": "profiles", "title": "Profiller ve Klonlar" },
+    { "id": "vm", "title": "Hyper-V ve Yedekleme" }
+  ],
+  "articles": [
+    {
+      "id": "sandbox-not-installed",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "Windows Sandbox kurulu değil veya başlatılamıyor",
+      "summary": "Katvera tam sandbox seçeneğini kilitli gösteriyor veya \"Windows Sandbox yüklü değil\" uyarısı veriyor.",
+      "outcome": "Tam sandbox ve kalıcı sandbox klonları başlatılamaz. Katvera güvenlik sınırını düşürmemek için sizi sessizce hafif klona geçirmez.",
+      "causes": [
+        "Windows 11 üzerinde \"Windows Korumalı Alanı\" (Windows Sandbox) isteğe bağlı özelliği henüz açılmamıştır.",
+        "Özellik açıldıktan sonra bilgisayar henüz yeniden başlatılmamıştır.",
+        "Windows bileşen deposunda eksik veya bozuk sistem dosyası olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Windows Özelliklerinden etkinleştirin",
+          "steps": [
+            "Başlat menüsüne \"Windows özelliklerini aç veya kapat\" yazıp açın.",
+            "Listede \"Windows Korumalı Alanı\" (Windows Sandbox) kutusunu işaretleyin.",
+            "Tamam'a basın, kurulum bitince bilgisayarınızı mutlaka yeniden başlatın."
+          ]
+        },
+        {
+          "title": "PowerShell (Yönetici) ile tek komutla açın",
+          "steps": [
+            "Başlat menüsünden PowerShell'i Yönetici olarak çalıştırın.",
+            "Aşağıdaki komutu yapıştırıp Enter'a basın ve işlem bitince bilgisayarı yeniden başlatın."
+          ],
+          "command": "Enable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -All -Online"
+        },
+        {
+          "title": "DISM ile sistem bileşenlerini onarıp tekrar deneyin",
+          "steps": [
+            "Özellik açılırken hata kodu alıyorsanız Yönetici Komut İstemi (CMD) açın.",
+            "Aşağıdaki onarım komutunu çalıştırın, ardından bilgisayarı yeniden başlatıp Windows Sandbox'ı tekrar etkinleştirin."
+          ],
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        }
+      ],
+      "keywords": ["sandbox", "yüklü değil", "özellik", "Containers-DisposableClientVM", "Windows Korumalı Alanı", "kurulu değil"]
+    },
+    {
+      "id": "virtualization-bios-disabled",
+      "categoryId": "windows",
+      "scope": "windows",
+      "title": "Sanallaştırma (BIOS / VT-x / AMD-V) kapalı veya Hypervisor çalışmıyor",
+      "summary": "Windows Sandbox kutusu gri (tıklanamaz) görünüyor veya \"Sanallaştırma desteği kapalı\" hatası alınıyor.",
+      "outcome": "Ne Windows Sandbox ne de Hyper-V sanal makineleri açılabilir; sadece hafif klon profilleri çalışır.",
+      "causes": [
+        "Anakart BIOS/UEFI ayarlarında Intel VT-x / Virtualization Technology veya AMD-V / SVM Mode kapalıdır.",
+        "Windows önyükleme yapılandırmasında Hypervisor başlatma türü (hypervisorlaunchtype) kapalı (off) bırakılmıştır.",
+        "Başka bir sanallaştırma yazılımı (eski VirtualBox, VMware veya emülatör) hipervizörü kilitlemiş olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Görev Yöneticisi'nden sanallaştırma durumunu doğrulayın",
+          "steps": [
+            "Ctrl + Shift + Esc ile Görev Yöneticisi'ni açın ve Performans → CPU sekmesine geçin.",
+            "Sağ altta \"Sanallaştırma\" değerinin \"Etkin\" yazdığından emin olun. \"Devre dışı\" yazıyorsa BIOS'tan açmanız gerekir."
+          ]
+        },
+        {
+          "title": "BIOS / UEFI üzerinden VT-x veya AMD-V açın",
+          "steps": [
+            "Bilgisayarı yeniden başlatın ve açılışta anakart tuşuyla (genellikle Del, F2, F10 veya F12) BIOS/UEFI ekranına girin.",
+            "Advanced / CPU Configuration / Overclocking menüsünde \"Intel Virtualization Technology (VT-x)\" veya \"SVM Mode (AMD-V)\" ayarını Enabled yapın.",
+            "Kaydedip çıkın (F10) ve Windows açıldığında tekrar deneyin."
+          ]
+        },
+        {
+          "title": "Windows Hypervisor başlatma ayarını onarın",
+          "steps": [
+            "Görev Yöneticisi'nde sanallaştırma Etkin görünmesine rağmen Sandbox açılmıyorsa Yönetici Komut İstemi (CMD) açın.",
+            "Aşağıdaki komutu çalıştırın ve bilgisayarı yeniden başlatın."
+          ],
+          "command": "bcdedit /set hypervisorlaunchtype auto",
+          "note": "Bu değişiklik ana sistemdeki kişisel dosyalarınıza dokunmaz; yalnızca Windows hipervizörünün açılışta yüklenmesini sağlar."
+        }
+      ],
+      "keywords": ["BIOS", "UEFI", "VT-x", "AMD-V", "SVM", "sanallaştırma", "hypervisor", "bcdedit", "gri", "tıklanamıyor"]
+    },
+    {
+      "id": "sandbox-home-edition",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "Windows Home sürümünde Tam Sandbox çalışmıyor",
+      "summary": "Katvera \"Windows Home, Windows Sandbox'ı desteklemez\" uyarısı gösteriyor.",
+      "outcome": "Windows Sandbox ve Hyper-V Microsoft tarafından yalnızca Windows 11 Pro, Enterprise ve Education sürümlerinde sunulur.",
+      "causes": [
+        "Bilgisayarınızda Windows 11 Home veya Windows 11 Home Single Language yüklüdür."
+      ],
+      "solutions": [
+        {
+          "title": "Aynı uygulamada çoklu hesap için Hafif Klon kullanın",
+          "steps": [
+            "Katvera'da Yeni Klon ekranında uygulamanızı seçin.",
+            "Destekleyen uygulamalar (Chrome, Edge, Firefox, VS Code, Cursor vb.) için \"Hafif klon\" yöntemini seçin; bu yöntem Windows Home'da sorunsuz çalışır."
+          ],
+          "note": "Hafif klon ayrı profil klasörü kullanır ancak güvenlik sınırı sağlamaz."
+        },
+        {
+          "title": "Windows sürümünüzü kontrol edin veya Pro'ya yükseltin",
+          "steps": [
+            "Win + R tuşlarına basıp \"winver\" yazın ve mevcut Windows sürümünüzü doğrulayın.",
+            "Tam sandbox ve Hyper-V gerekiyorsa Ayarlar → Sistem → Etkinleştirme üzerinden Windows 11 Pro sürümüne yükseltin."
+          ]
+        }
+      ],
+      "keywords": ["Windows Home", "Pro", "sürüm", "desteklemez", "winver", "lisans"]
+    },
+    {
+      "id": "sandbox-freeze-timeout",
+      "categoryId": "sandbox",
+      "scope": "both",
+      "title": "Windows Sandbox donuyor, siyah ekranda kalıyor veya 20 saniyede açılmıyor",
+      "summary": "Sandbox penceresi açılıyor ama siyah/mavi ekranda takılıyor ya da Katvera \"20 saniye içinde açılmadı\" hatası veriyor.",
+      "outcome": "Sandbox oturumu başlatılamaz veya kullanılamaz halde donar.",
+      "causes": [
+        "Sanal GPU (vGPU) ile ekran kartı sürücüsü arasında uyumsuzluk yaşanıyor olabilir.",
+        "Şablonda ayrılan bellek (RAM) yetersiz veya sistem belleği dolu olabilir.",
+        "Windows Sandbox istemcisi ya da Kapsayıcı Yöneticisi (CmService) kilitlenmiş olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Şablonda Sanal GPU'yu kapatıp deneyin",
+          "steps": [
+            "Katvera → Ortam Tasarımcısı sekmesine gidin ve kullandığınız şablonu seçin.",
+            "\"Sanal GPU\" (Virtual GPU) seçeneğini kapatıp kaydedin.",
+            "Sandbox'ı yeniden başlatın; yazılım işleme modunda siyah ekran sorunları büyük oranda çözülür."
+          ]
+        },
+        {
+          "title": "Kapsayıcı servisini yeniden başlatın",
+          "steps": [
+            "Yönetici olarak PowerShell açın ve aşağıdaki komutu çalıştırın.",
+            "Komut tamamlandıktan sonra Katvera üzerinden sandbox'ı yeniden açın."
+          ],
+          "command": "Restart-Service CmService -Force; Restart-Service vmcompute -Force"
+        },
+        {
+          "title": "Bellek sınırını düzenleyin ve ekran kartı sürücüsünü güncelleyin",
+          "steps": [
+            "Katvera → Ayarlar'da Sandbox belleğini en az 4096 MB (sisteminizde 8 GB RAM varsa 2048 MB) olarak ayarlayın.",
+            "NVIDIA / AMD / Intel ekran kartı sürücünüzü ve Windows Update güncellemelerini yükleyin."
+          ]
+        }
+      ],
+      "keywords": ["siyah ekran", "donuyor", "20 saniye", "zaman aşımı", "vGPU", "CmService", "vmcompute", "açılmıyor"]
+    },
+    {
+      "id": "sandbox-already-running",
+      "categoryId": "sandbox",
+      "scope": "both",
+      "title": "\"Aynı anda yalnızca bir sandbox açılabilir\" veya arka planda takılı kalan sandbox",
+      "summary": "Açık bir Sandbox penceresi görünmese bile yeni sandbox açarken zaten açık olduğu hatası geliyor.",
+      "outcome": "Yeni sandbox, kalıcı sandbox klonu veya sağ tıkla dosya açma işlemi başlamaz.",
+      "causes": [
+        "Windows işletim sistemi mimarisi aynı anda yalnızca tek bir Windows Sandbox oturumuna izin verir.",
+        "Önceki sandbox penceresi kapanırken arka plan süreci (WindowsSandboxClient.exe veya vmmem) askıda kalmış olabilir.",
+        "Katvera kurulum sonrası hazır uygulamaları gizli sandbox'ta hazırlıyor olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Açık sandbox penceresini kapatın ve birkaç saniye bekleyin",
+          "steps": [
+            "Görev çubuğunda açık bir Windows Sandbox penceresi varsa kapatın.",
+            "Kapanış temizliğinin bitmesi için 5–10 saniye bekleyip tekrar deneyin."
+          ]
+        },
+        {
+          "title": "Askıda kalan Sandbox süreçlerini sonlandırın",
+          "steps": [
+            "Açık pencere yoksa Yönetici PowerShell açıp aşağıdaki komutu çalıştırın.",
+            "Süreçler kapandıktan sonra Katvera'dan tekrar başlatın."
+          ],
+          "command": "Get-Process WindowsSandbox,WindowsSandboxClient,WindowsSandboxRemoteSession -ErrorAction SilentlyContinue | Stop-Process -Force"
+        },
+        {
+          "title": "Hazır uygulama hazırlığının bitmesini bekleyin",
+          "steps": [
+            "Katvera yeni kurulduysa veya Ayarlar'dan yeni hazır uygulamalar seçtiyseniz arka planda gizli sandbox çalışıyor olabilir.",
+            "Katvera alt durum çubuğunda hazırlığın bittiğini gördükten sonra tekrar deneyin."
+          ]
+        }
+      ],
+      "keywords": ["tek sandbox", "zaten açık", "vmmem", "WindowsSandboxClient", "takılı kaldı", "arka plan"]
+    },
+    {
+      "id": "sandbox-error-codes",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "Windows Sandbox hata kodları (0x80070002, 0x80070057, 0x80072746, 0x800705b4)",
+      "summary": "Sandbox açılırken \"Connection to the sandbox was lost\" veya 0x8007xxxx / 0xc037xxxx biçiminde bir Windows hata kodu çıkıyor.",
+      "outcome": "Sandbox oturumu başlatılamadan kapanır veya açıldıktan hemen sonra bağlantısı kesilir.",
+      "causes": [
+        "Windows güncellemesi sonrası Sandbox temel görüntüsü (base image) bozulmuş olabilir.",
+        "Windows bölge/dil veya sistem saati ayarları tutarsız olabilir.",
+        "VPN, güvenlik duvarı veya çekirdek sürücüsü sandbox RDP bağlantısını kesiyor olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Windows Sandbox özelliğini kapatıp yeniden açın (en etkili temiz sıfırlama)",
+          "steps": [
+            "Yönetici PowerShell'de Sandbox özelliğini kapatın ve bilgisayarı yeniden başlatın.",
+            "Açıldığında aynı özelliği tekrar etkinleştirip yeniden başlatın; bu işlem bozuk temel görüntüyü sıfırdan oluşturur."
+          ],
+          "command": "Disable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -Online"
+        },
+        {
+          "title": "Sistem dosyalarını DISM ve SFC ile onarın",
+          "steps": [
+            "Yönetici Komut İstemi (CMD) açın ve sistem deposunu onarın.",
+            "Bittiğinde bilgisayarı yeniden başlatın."
+          ],
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        },
+        {
+          "title": "Sistem saatini eşitleyin ve geçici olarak VPN/güvenlik duvarını duraklatın",
+          "steps": [
+            "Ayarlar → Saat ve dil → Tarih ve saat bölümünde \"Şimdi eşitle\" düğmesine basın.",
+            "Aktif bir VPN veya agresif güvenlik duvarı kuralı varsa geçici olarak kapatıp Sandbox'ı test edin."
+          ]
+        }
+      ],
+      "keywords": ["0x80070002", "0x80070057", "0x80072746", "0x800705b4", "0xc037", "connection lost", "bağlantı kesildi", "hata kodu"]
+    },
+    {
+      "id": "sandbox-no-internet",
+      "categoryId": "network",
+      "scope": "both",
+      "title": "Windows Sandbox içinde internet yok veya siteler açılmıyor",
+      "summary": "Ana bilgisayarda internet var ama Sandbox içindeki tarayıcı veya kurulumlar internete bağlanamıyor.",
+      "outcome": "Web siteleri açılmaz, şablondaki çevrimiçi bağımlılıklar indirilemez.",
+      "causes": [
+        "Seçilen mod \"Tam izole\" (Ağ kapalı) olabilir.",
+        "Ana bilgisayarda çalışan VPN, WARP, GoodbyeDPI veya üçüncü parti güvenlik duvarı Hyper-V sanal anahtarını (Default Switch) engelliyor olabilir.",
+        "Windows Host Network Service (HNS) veya vEthernet (Default Switch) yapılandırması bozulmuş olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Modun ve şablonun Ağ ayarını kontrol edin",
+          "steps": [
+            "\"Tam izole\" mod güvenliğiniz için interneti bilerek kapatır.",
+            "İnternet gerekiyorsa \"Normal sandbox\" veya \"Klasör paylaşımlı\" modunu seçin ya da Ortam Tasarımcısı'nda Ağ kutusunu işaretleyin."
+          ]
+        },
+        {
+          "title": "VPN / DPI / Güvenlik duvarı çakışmasını test edin",
+          "steps": [
+            "Ana bilgisayardaki VPN, Cloudflare WARP veya ağ filtresini geçici olarak kapatın.",
+            "Sandbox'ı yeniden başlatıp bağlantıyı kontrol edin; çalışırsa VPN ayarlarından yerel ağ (LAN) / bölünmüş tünelleme (Split Tunneling) izni verin."
+          ]
+        },
+        {
+          "title": "Windows HNS ağ servisini yeniden başlatın",
+          "steps": [
+            "Yönetici PowerShell açın ve aşağıdaki komutla Host Network Service servisini yenileyin.",
+            "Ardından Sandbox'ı yeniden açın."
+          ],
+          "command": "Restart-Service hns -Force"
+        }
+      ],
+      "keywords": ["internet", "ağ", "DNS", "VPN", "WARP", "GoodbyeDPI", "Default Switch", "hns", "bağlanmıyor"]
+    },
+    {
+      "id": "ready-apps-missing-or-stuck",
+      "categoryId": "sandbox",
+      "scope": "app",
+      "title": "Hazır uygulamalar (Chrome, LibreOffice, VLC vb.) inmiyor veya Sandbox'ta görünmüyor",
+      "summary": "Sandbox açıldığında seçili hazır uygulamalar masaüstünde yok ya da indirme/hazırlama %'de takılı kalıyor.",
+      "outcome": "Sandbox boş Windows olarak açılır veya hazır uygulamaların bir kısmı eksik kalır.",
+      "causes": [
+        "Kurulum sırasında \"Beklemeden bitir\" seçildiyse arka plan hazırlığı henüz bitmemiş olabilir.",
+        "Hazır uygulamalar yaklaşık 1,3 GB indirme ve 4 GB boş disk alanı gerektirir.",
+        "O sırada açık başka bir Windows Sandbox olduğu için gizli kurulum sandbox'ı başlayamamış olabilir.",
+        "İnternet kesintisi veya antivirüs yazılımı indirilen kurulum dosyasını engellemiş olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Açık sandbox'ları kapatıp Katvera Ayarlar'dan hazırlığı tetikleyin",
+          "steps": [
+            "Açık bir Windows Sandbox penceresi varsa kapatın.",
+            "Katvera → Ayarlar'da istediğiniz bir hazır uygulamanın kutusunu kapatıp tekrar açın; Katvera eksikleri yeniden indirip hazırlar."
+          ]
+        },
+        {
+          "title": "Boş disk alanını ve İnternet erişimini kontrol edin",
+          "steps": [
+            "C: sürücüsünde (veya Katvera veri klasörünün bulunduğu diskte) en az 5 GB boş alan olduğundan emin olun.",
+            "Katvera yalnızca resmi dijital imzası doğrulanan paketleri kabul eder; ağınızda dosya indirmeyi değiştiren bir proxy varsa kapatın."
+          ]
+        },
+        {
+          "title": "Hazır uygulama önbelleğini inceleyin",
+          "steps": [
+            "Katvera → Ayarlar → Veri klasörünü aç düğmesine tıklayın.",
+            "Açılan klasörde \"ready\" ve \"cache\" dizinlerinin yazma iznine sahip olduğunu ve antivirüs karantinasında dosya olmadığını doğrulayın."
+          ]
+        }
+      ],
+      "keywords": ["hazır uygulamalar", "Chrome", "LibreOffice", "VLC", "inmiyor", "takıldı", "ready", "cache", "eksik"]
+    },
+    {
+      "id": "shared-folder-blocked",
+      "categoryId": "network",
+      "scope": "app",
+      "title": "Klasör paylaşımı çalışmıyor veya \"Korumalı klasör paylaşılamaz\" hatası",
+      "summary": "Ortam Tasarımcısı veya Ayarlar'da eklemek istediğiniz klasör reddediliyor ya da Sandbox içinde görünmüyor.",
+      "outcome": "Şablon doğrulama hatası verir veya klasör Sandbox içine bağlanmaz.",
+      "causes": [
+        "Güvenlik gereği disk kökleri (C:\\), Windows, Program Files, Users ana dizini ve ağ (UNC \\\\sunucu\\...) yolları paylaşılamaz.",
+        "Seçilen klasör silinmiş, taşınmış veya sembolik bağlantı (reparse point) içeriyor olabilir.",
+        "Klasör \"Salt okunur\" olarak eklendiyse Sandbox içinden üzerine dosya yazılamaz."
+      ],
+      "solutions": [
+        {
+          "title": "Özel bir alt klasör oluşturup onu paylaşın",
+          "steps": [
+            "Örneğin C:\\ yerine C:\\SandboxPaylasim gibi yalnızca paylaşmak istediğiniz dosyaları içeren bir alt klasör oluşturun.",
+            "Bu klasörü Katvera Ayarlar veya Ortam Tasarımcısı → Ortak klasörler bölümüne ekleyin."
+          ]
+        },
+        {
+          "title": "Sandbox'tan dışarı dosya çıkarmak için Çıktılar klasörünü kullanın",
+          "steps": [
+            "Profil veya Sandbox başlatma ayarlarında \"Çıktılar klasörünü koru\" seçeneğini açın.",
+            "Sandbox masaüstündeki Çıktılar klasörüne kaydettiğiniz dosyalar kapanınca ana bilgisayarınızda Belgeler\\Katvera altında kalır."
+          ]
+        },
+        {
+          "title": "Yazma izni gerekiyorsa Salt okunur kutusunu kaldırın",
+          "steps": [
+            "Ortak klasörler listesinde klasörün yanındaki \"Salt okunur\" işaretini yalnızca Sandbox'ın ana klasöre yazmasına güveniyorsanız kaldırın."
+          ],
+          "note": "Yazılabilir klasörlerde Sandbox içindeki bir yazılım ana bilgisayardaki o klasörün içeriğini değiştirebilir veya silebilir."
+        }
+      ],
+      "keywords": ["klasör", "paylaşım", "korumalı", "salt okunur", "çıktılar", "UNC", "ağ yolu", "reparse"]
+    },
+    {
+      "id": "clipboard-camera-mic-gpu",
+      "categoryId": "network",
+      "scope": "both",
+      "title": "Sandbox'ta pano (kopyala-yapıştır), kamera, mikrofon veya ses çalışmıyor",
+      "summary": "Ana bilgisayardan Sandbox'a metin kopyalanamıyor ya da ses/kamera/mikrofon algılanmıyor.",
+      "outcome": "Sandbox içindeki uygulamalar panoya veya donanım aygıtlarına erişemez.",
+      "causes": [
+        "\"Tam izole\" modunda pano, kamera, mikrofon ve sanal GPU güvenlik nedeniyle kapalıdır.",
+        "Windows Gizlilik ayarlarında masaüstü uygulamalarının kamera/mikrofon erişimi kapalı olabilir.",
+        "Ses aygıtı Sandbox açıldıktan sonra takıldıysa (Bluetooth kulaklık vb.) oturum içi ses yönlendirmesi güncellenmemiş olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Şablon ayarlarından ilgili izinleri açın",
+          "steps": [
+            "Katvera → Ortam Tasarımcısı'nda kullandığınız şablonu açın (veya yeni bir şablon kopyalayın).",
+            "Pano, Kamera, Mikrofon ve gerekirse Sanal GPU kutularını işaretleyip kaydedin."
+          ]
+        },
+        {
+          "title": "Windows Gizlilik izinlerini kontrol edin",
+          "steps": [
+            "Windows Ayarlar → Gizlilik ve güvenlik → Kamera ve Mikrofon bölümlerine gidin.",
+            "\"Masaüstü uygulamalarının kameranıza/mikrofonunuza erişmesine izin ver\" seçeneğinin açık olduğunu doğrulayın."
+          ]
+        },
+        {
+          "title": "Kulaklık veya mikrofonu Sandbox açmadan önce bağlayın",
+          "steps": [
+            "USB veya Bluetooth ses aygıtınızı Windows'ta varsayılan aygıt olarak seçin, ardından Sandbox'ı başlatın."
+          ]
+        }
+      ],
+      "keywords": ["pano", "kopyala", "yapıştır", "kamera", "mikrofon", "ses", "kulaklık", "vGPU", "gizlilik"]
+    },
+    {
+      "id": "installer-smartscreen-av",
+      "categoryId": "setup",
+      "scope": "windows",
+      "title": "Kurulum sırasında Windows SmartScreen veya Antivirüs uyarısı çıkıyor",
+      "summary": "\"Windows bilgisayarınızı korudu\" penceresi açılıyor veya antivirüs Katvera-Setup.exe dosyasını engelliyor.",
+      "outcome": "Kurulum dosyası doğrudan çalışmıyor veya karantinaya alınıyor.",
+      "causes": [
+        "Katvera'nın mevcut kurulum dosyası ücretli ticari kod imzalama sertifikasıyla henüz imzalanmamıştır.",
+        "Yeni yayınlanan sürümlerin SmartScreen itibar puanı zamanla oluşur."
+      ],
+      "solutions": [
+        {
+          "title": "SmartScreen uyarısında Ek bilgi üzerinden devam edin",
+          "steps": [
+            "Dosyayı yalnızca resmi GitHub Releases (github.com/conquERROR76/Katvera/releases) sayfasından indirdiğinizden emin olun.",
+            "SmartScreen penceresinde \"Ek bilgi\" (More info) bağlantısına, ardından \"Yine de çalıştır\" (Run anyway) düğmesine tıklayın."
+          ]
+        },
+        {
+          "title": "İndirilen dosyanın SHA-256 özetini doğrulayın",
+          "steps": [
+            "PowerShell'de aşağıdaki komutla kurulum dosyasının SHA-256 değerini hesaplayın ve GitHub sürüm notlarındaki değerle karşılaştırın."
+          ],
+          "command": "Get-FileHash \"$env:USERPROFILE\\Downloads\\Katvera-Setup-*.exe\" -Algorithm SHA256"
+        },
+        {
+          "title": "Windows Güvenliği karantinasını kontrol edin",
+          "steps": [
+            "Windows Güvenliği → Virüs ve tehdit koruması → Koruma geçmişi bölümüne bakın.",
+            "Katvera yanlışlıkla engellendiyse geri yükleyin veya %LOCALAPPDATA%\\Programs\\Katvera klasörünü dışlamalara ekleyin."
+          ]
+        }
+      ],
+      "keywords": ["SmartScreen", "antivirüs", "Windows Defender", "imzasız", "virüs", "engellendi", "SHA-256", "kurulum"]
+    },
+    {
+      "id": "app-wont-start",
+      "categoryId": "setup",
+      "scope": "app",
+      "title": "Katvera açılmıyor, tepki vermiyor veya açılır açılmaz kapanıyor",
+      "summary": "Katvera simgesine tıklayınca pencere gelmiyor ya da hemen kapanıyor.",
+      "outcome": "Uygulama arayüzüne erişilemiyor.",
+      "causes": [
+        "Katvera zaten sistem tepsisinde (saat yanında) arka planda çalışıyor olabilir.",
+        "%LOCALAPPDATA%\\Katvera altındaki settings.json veya profiles.json dosyası elektrik kesintisi vb. nedenle bozulmuş olabilir.",
+        "WPF donanım hızlandırma eski veya sorunlu ekran kartı sürücüsüyle çakışıyor olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Sistem tepsisini (gizli simgeleri) kontrol edin",
+          "steps": [
+            "Görev çubuğunun sağ altındaki yukarı ok (^) simgesine tıklayın.",
+            "Katvera simgesini görüyorsanız çift tıklayarak veya Ctrl + Alt + K kısayoluyla pencereyi öne getirin."
+          ]
+        },
+        {
+          "title": "Kilitli süreci kapatıp yeniden başlatın",
+          "steps": [
+            "Görev Yöneticisi'nde Katvera.exe sürecini bulup Görevi Sonlandır deyin ve uygulamayı tekrar açın."
+          ],
+          "command": "Get-Process Katvera -ErrorAction SilentlyContinue | Stop-Process -Force"
+        },
+        {
+          "title": "Ayar dosyasını yedekleyip sıfırlayın veya kurulumu onarın",
+          "steps": [
+            "Win + R → %LOCALAPPDATA%\\Katvera yazıp klasörü açın.",
+            "settings.json dosyasının adını settings.json.bak olarak değiştirin ve Katvera'yı tekrar açın (profilleriniz profiles.json içinde korunur).",
+            "Sorun sürerse Katvera-Setup kurulum dosyasını mevcut kurulumun üzerine tekrar çalıştırın."
+          ]
+        }
+      ],
+      "keywords": ["açılmıyor", "çöküyor", "kapanıyor", "settings.json", "sistem tepsisi", "başlamıyor", "WPF"]
+    },
+    {
+      "id": "context-menu-missing",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "Sağ tık menüsünde \"Katvera ortamında aç\" veya \"Katvera ile klonla\" görünmüyor",
+      "summary": "Dosya veya kısayola sağ tıkladığınızda Katvera seçenekleri çıkmıyor.",
+      "outcome": "Explorer üzerinden hızlı sandbox açma ve hızlı klonlama menüsü kullanılamıyor.",
+      "causes": [
+        "Windows 11 yeni sağ tık menüsü imzasız uygulamaların girdilerini \"Daha fazla seçenek göster\" altına koyar.",
+        "Katvera Ayarlar'da sağ tık menüsü seçeneği kapalı olabilir.",
+        "Katvera özel veri klasörü (--data-root) ile açıldıysa sağ tık kaydı bilerek devre dışı bırakılır."
+      ],
+      "solutions": [
+        {
+          "title": "Windows 11'de \"Daha fazla seçenek göster\" veya Shift + Sağ Tık kullanın",
+          "steps": [
+            "Dosyaya sağ tıklayıp en alttaki \"Daha fazla seçenek göster\" seçeneğine basın.",
+            "Daha hızlı açmak için klavyede Shift tuşuna basılı tutarak sağ tıklayın; Katvera seçenekleri doğrudan görünür."
+          ]
+        },
+        {
+          "title": "Katvera Ayarlar'dan sağ tık menüsünü yenileyin",
+          "steps": [
+            "Katvera → Ayarlar → Masaüstü bölümünde sağ tık menüsü kutusunu kapatıp tekrar işaretleyin.",
+            "Ayar kaydedildikten sonra dosya gezgininde tekrar sağ tıklayın."
+          ]
+        },
+        {
+          "title": "Windows Gezgini'ni (Explorer) yeniden başlatın",
+          "steps": [
+            "Görev Yöneticisi'nde \"Windows Gezgini\" öğesine sağ tıklayıp \"Yeniden başlat\" seçin."
+          ]
+        }
+      ],
+      "keywords": ["sağ tık", "bağlam menüsü", "Daha fazla seçenek göster", "Shift", "Explorer", "görünmüyor"]
+    },
+    {
+      "id": "light-clone-shared-session",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Hafif klon açılıyor ama aynı hesap geliyor veya ikinci pencere birleşiyor",
+      "summary": "Yeni oluşturduğunuz hafif klon, ayrı hesap açmak yerine mevcut oturumunuzu açıyor.",
+      "outcome": "İki hesap yan yana ayrılamıyor.",
+      "causes": [
+        "Uygulama oturum bilgisini profil klasörü dışında (Windows Credential Manager, kayıt defteri veya paylaşılan klasör) saklıyor olabilir (ör. Antigravity).",
+        "Uygulamanın tek örnek (single-instance) kilidi varsa ve ayrı veri dizini parametresini yoksayıyorsa yeni pencere eski sürece bağlanır.",
+        "Uygulamanın mevcut arka plan süreci (sistem tepsisindeki simgesi) açık kalmış olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Uygulamanın arka plan süreçlerini kapatıp klonu deneyin",
+          "steps": [
+            "Asıl uygulamanın sistem tepsisindeki simgesinden tamamen çıkış yapın.",
+            "Katvera'dan önce oluşturduğunuz hafif klonu başlatıp ayrı profil klasörü oluşturduğunu doğrulayın."
+          ]
+        },
+        {
+          "title": "Kalıcı Sandbox Klonu veya Tam Sandbox yöntemine geçin",
+          "steps": [
+            "Hafif klon bu uygulamada hesapları ayıramıyorsa Katvera'da profili düzenleyin veya yeni profil oluşturun.",
+            "Yöntem olarak \"Kalıcı sandbox klonu\" veya tam izolasyon için \"Tam sandbox\" seçin."
+          ]
+        },
+        {
+          "title": "Oturumu tamamen kalıcı tutmak için Hyper-V Kalıcı Sanal Makine kullanın",
+          "steps": [
+            "Uygulama hem profil dışına veri yazıyor hem de her açılışta giriş istememesini istiyorsanız \"Kalıcı sanal makine (Hyper-V)\" yöntemini tercih edin."
+          ]
+        }
+      ],
+      "keywords": ["hafif klon", "aynı hesap", "oturum", "karışıyor", "Antigravity", "single-instance", "Electron"]
+    },
+    {
+      "id": "persistent-sandbox-asks-login",
+      "categoryId": "profiles",
+      "scope": "both",
+      "title": "Kalıcı Sandbox Klonu her açılışta yeniden giriş (login) istiyor",
+      "summary": "Ayarlar ve dosyalar korunuyor ama tarayıcı veya Electron/Chromium uygulaması her açılışta hesap şifresi soruyor.",
+      "outcome": "Oturum çerezleri veya giriş belirteçleri bir sonraki sandbox açılışında okunamıyor.",
+      "causes": [
+        "Chromium ve Electron tabanlı uygulamalar oturum anahtarlarını Windows DPAPI (Data Protection API) ile mevcut Windows kullanıcısının anahtarına bağlı şifreler.",
+        "Windows Sandbox her açıldığında yeni bir geçici kullanıcı anahtarı (WDAGUtilityAccount) üretir; bu yüzden önceki oturumun DPAPI şifresi çözülemez."
+      ],
+      "solutions": [
+        {
+          "title": "Chromium / Electron uygulamaları için Hafif Klon kullanın",
+          "steps": [
+            "Güvenlik izolasyonu şart değilse Chrome, Edge, VS Code, Cursor gibi uygulamalarda \"Hafif klon\" yöntemini seçin.",
+            "Hafif klon ana Windows kullanıcınızın DPAPI anahtarını kullandığı için oturumlar kapanınca korunur."
+          ]
+        },
+        {
+          "title": "Hem tam izolasyon hem kalıcı giriş için Hyper-V Sanal Makine kullanın",
+          "steps": [
+            "Hem ayrı işletim sistemi güvenliği hem de yeniden giriş yapmadan kalıcı oturum istiyorsanız \"Kalıcı sanal makine (Hyper-V)\" oluşturun."
+          ]
+        }
+      ],
+      "keywords": ["DPAPI", "yeniden giriş", "login", "oturum", "kalıcı sandbox", "Chromium", "Electron", "çerez"]
+    },
+    {
+      "id": "profile-exe-not-found",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Profil başlatılamıyor: \"Uygulama dosyası bulunamadı\" veya \"Önce çalışan profili kapatın\"",
+      "summary": "Klonu açarken .exe bulunamadı uyarısı çıkıyor ya da profil zaten çalışıyor görünüyor.",
+      "outcome": "Seçilen profil başlatılamıyor veya yedeklenemiyor/silinemiyor.",
+      "causes": [
+        "Uygulama güncellendikten sonra sürüm klasörü adı değişmiş olabilir (ör. app-1.2.0 → app-1.3.0).",
+        "Uygulama kaldırılmış veya başka bir diske taşınmış olabilir.",
+        "Uygulamanın penceresi kapansa bile arka plan süreci çalışmaya devam ediyor olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Güncellenen uygulamanın yeni yolunu güncelleyin",
+          "steps": [
+            "Klonlar listesinde profilin menüsünden \"Düzenle\" seçeneğine tıklayın veya yeni bir klon oluşturup güncel .exe dosyasını seçin."
+          ]
+        },
+        {
+          "title": "Arka planda çalışan profil sürecini kapatın",
+          "steps": [
+            "\"Önce çalışan profili kapatın\" uyarısı alıyorsanız sistem tepsisinden uygulamadan çıkın.",
+            "Görev Yöneticisi'nde o profilin veri klasörünü kullanan uygulama sürecini sonlandırıp tekrar deneyin."
+          ]
+        }
+      ],
+      "keywords": ["dosya bulunamadı", "exe", "çalışan profil", "güncelleme", "başlatılamıyor"]
+    },
+    {
+      "id": "shortcut-issue",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Masaüstü kısayolu oluşturulamıyor veya tıklandığında açılmıyor",
+      "summary": "Kısayol düğmesi devre dışı ya da oluşturulan kısayol profili başlatmıyor.",
+      "outcome": "Masaüstünden tek tıkla profil başlatma çalışmıyor.",
+      "causes": [
+        "Katvera özel veri klasörü (--data-root) parametresiyle açıldıysa masaüstü kısayolu bilerek devre dışı bırakılır.",
+        "OneDrive Masaüstü yedeklemesi klasör yolunu değiştirmiş veya senkronizasyonu kilitlemiş olabilir.",
+        "Katvera farklı bir klasöre taşındıysa eski kısayol hedefi geçersiz kalmış olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Katvera'yı normal kurulumundan açıp kısayolu yeniden oluşturun",
+          "steps": [
+            "Katvera'yı --data-root parametresi olmadan normal şekilde başlatın.",
+            "Masaüstündeki eski kısayolu silin ve Katvera → Klonlar üzerinden \"Masaüstü kısayolu oluştur\" seçeneğine tekrar tıklayın."
+          ]
+        },
+        {
+          "title": "OneDrive ve klasör izinlerini kontrol edin",
+          "steps": [
+            "Masaüstü klasörünüzün yazılabilir olduğundan ve OneDrive eşitlemesinin duraklatılmadığından emin olun."
+          ]
+        }
+      ],
+      "keywords": ["kısayol", "masaüstü", "OneDrive", "data-root", "açılmıyor"]
+    },
+    {
+      "id": "template-import-validation",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Ortam Tasarımcısı şablonu içe aktarılamıyor veya doğrulama hatası veriyor",
+      "summary": "JSON şablon dosyası reddediliyor, \"Hassas veri içerebilir\" veya \"Şema sürümü 1 olmalıdır\" uyarısı çıkıyor.",
+      "outcome": "Şablon kaydedilemiyor veya içe aktarma engelleniyor.",
+      "causes": [
+        "Dosya 1 MB sınırını aşıyor veya geçerli JSON biçiminde değildir.",
+        "Şablon içerisinde parola, token, API anahtarı veya oturum bilgisi şüphesi taşıyan alanlar tespit edilmiştir.",
+        "Yerleşik şablonların (minimal-windows, normal, paylasimli, gelistirici) ID'si doğrudan değiştirilemez.",
+        "Ağ kapalıyken çevrimiçi bağımlılık veya indirme tanımlanmış olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Şablon dosyasındaki hassas verileri temizleyin",
+          "steps": [
+            "Katvera şablonlara parola, gizli anahtar veya oturum belirteci yazılmasına güvenlik nedeniyle izin vermez.",
+            "JSON dosyasını bir metin düzenleyiciyle açıp parola/token içeren satırları kaldırın."
+          ]
+        },
+        {
+          "title": "Şema sürümünü ve ID'yi kontrol edin",
+          "steps": [
+            "JSON içinde \"schemaVersion\": 1 olduğundan ve \"id\" değerinin yerleşik şablon adlarıyla çakışmadığından emin olun.",
+            "Bağımlılık indiriliyorsa \"networking\": true olarak ayarlayın."
+          ]
+        }
+      ],
+      "keywords": ["şablon", "JSON", "içe aktar", "hassas veri", "schemaVersion", "doğrulama", "1 MB"]
+    },
+    {
+      "id": "backup-restore-error",
+      "categoryId": "vm",
+      "scope": "app",
+      "title": "Profil yedeği (.kvbackup) oluşturulamıyor veya geri yüklenemiyor",
+      "summary": "Yedekleme şifre hatası veriyor, \"Yanlış parola veya bozuk yedek\" diyor ya da VM yedeği alınamıyor.",
+      "outcome": "Profil yedeği açılamıyor veya geri yükleme tamamlanamıyor.",
+      "causes": [
+        "AES-256 şifreleme için parola en az 8 karakter olmalıdır.",
+        "Geri yükleme sırasında yanlış parola girilmiş veya dosya aktarım sırasında yarım kalıp bozulmuştur.",
+        "Hyper-V sanal makineleri bu yedekleme yöntemiyle yedeklenemez.",
+        "Profil açıkken yedek alınmaya çalışılıyordur."
+      ],
+      "solutions": [
+        {
+          "title": "Profili kapatıp en az 8 karakterli parola kullanın",
+          "steps": [
+            "Yedeklemek istediğiniz uygulamanın tamamen kapalı olduğundan emin olun.",
+            "Büyük/küçük harf duyarlılığına ve klavye düzenine (TR/EN) dikkat ederek parolayı tekrar girin."
+          ]
+        },
+        {
+          "title": "Başka bilgisayara taşınan yedekte oturum açma",
+          "steps": [
+            "Tarayıcı veya uygulama yedeği başka bir bilgisayarda geri yüklendiğinde DPAPI nedeniyle şifreler/oturumlar sıfırlanabilir.",
+            "Bu normaldir; ayarlarınız ve yer imleriniz korunur, yalnızca hesabınıza tekrar giriş yapmanız gerekir."
+          ]
+        }
+      ],
+      "keywords": ["yedek", "backup", "kvbackup", "parola", "şifre", "AES-256", "bozuk", "geri yükle"]
+    },
+    {
+      "id": "hyperv-vm-issues",
+      "categoryId": "vm",
+      "scope": "windows",
+      "title": "Hyper-V Kalıcı Sanal Makine oluşturulamıyor, yönetici onayı veya ISO hatası",
+      "summary": "Hyper-V yüklü değil, yönetici onayı reddedildi veya kaynak yetersiz hatası alınıyor.",
+      "outcome": "Kalıcı sanal makine oluşturulamıyor, başlatılamıyor veya anlık görüntü (snapshot) alınamıyor.",
+      "causes": [
+        "Windows 11 Pro/Enterprise üzerinde Hyper-V özelliği henüz etkinleştirilmemiştir.",
+        "UAC (Kullanıcı Hesabı Denetimi) yönetici onayı penceresi reddedilmiştir.",
+        "Windows 11 sanal makinesi en az 4096 MB RAM, 64 GB disk ve 2 CPU çekirdeği ister.",
+        "Geçerli bir Windows .iso kurulum dosyası seçilmemiştir."
+      ],
+      "solutions": [
+        {
+          "title": "Hyper-V özelliğini etkinleştirip yeniden başlatın",
+          "steps": [
+            "Yönetici PowerShell açın ve aşağıdaki komutu çalıştırın.",
+            "Kurulum tamamlanınca bilgisayarınızı yeniden başlatın."
+          ],
+          "command": "Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All"
+        },
+        {
+          "title": "Yönetici onayını kabul edin ve minimum gereksinimleri sağlayın",
+          "steps": [
+            "Her Hyper-V işlemi (oluşturma, anlık görüntü, geri dönüş, silme) Windows yönetici onayı ister; UAC penceresinde \"Evet\" seçin.",
+            "En az 4096 MB bellek, 64 GB boş disk alanı, 2 çekirdek ve resmi bir Windows .iso dosyası seçtiğinizden emin olun."
+          ]
+        }
+      ],
+      "keywords": ["Hyper-V", "sanal makine", "VM", "ISO", "UAC", "yönetici", "anlık görüntü", "snapshot", "4096"]
+    },
+    {
+      "id": "disk-ram-usage",
+      "categoryId": "windows",
+      "scope": "both",
+      "title": "Disk alanı hızla doluyor veya yüksek RAM / CPU kullanımı yaşanıyor",
+      "summary": "C: sürücüsünde yer azaldı ya da Sandbox açıkken bilgisayar yavaşlıyor.",
+      "outcome": "Sistem performansı düşüyor veya yeni indirme/kurulum yapılamıyor.",
+      "causes": [
+        "Hazır uygulamalar (~4 GB), indirilen önbellekler ve kalıcı klon verileri disk alanı kullanır.",
+        "Silinen profil verileri güvenlik için kalıcı silinmez, Geri Dönüşüm Kutusu'na taşınır.",
+        "Sandbox'a sisteminizin kaldırabileceğinden fazla bellek atanmış olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Sandbox bellek sınırını ve hazır uygulamaları azaltın",
+          "steps": [
+            "Katvera → Ayarlar'da bellek sınırını 4096 MB veya 2048 MB olarak düşürün.",
+            "Kullanmadığınız hazır uygulamaların işaretini kaldırın."
+          ]
+        },
+        {
+          "title": "Geri Dönüşüm Kutusu'nu ve kullanılmayan önbelleği kontrol edin",
+          "steps": [
+            "Kaldırdığınız eski profillere artık ihtiyacınız yoksa Windows Geri Dönüşüm Kutusu'nu boşaltın.",
+            "Katvera → Ayarlar → Veri klasörünü aç yolundan profil boyutlarını inceleyin."
+          ]
+        }
+      ],
+      "keywords": ["disk", "RAM", "bellek", "CPU", "yavaş", "alan", "Geri Dönüşüm Kutusu", "performans"]
+    },
+    {
+      "id": "hotkey-tray-issue",
+      "categoryId": "setup",
+      "scope": "app",
+      "title": "Hızlı Açma (Ctrl + Alt + K) kısayolu veya bildirim alanı simgesi çalışmıyor",
+      "summary": "Ctrl + Alt + K tuşlarına basınca menü açılmıyor veya görev çubuğunda Katvera simgesi görünmüyor.",
+      "outcome": "Hızlı klavye erişimi veya sistem tepsisinden hızlı başlatma kullanılamıyor.",
+      "causes": [
+        "Katvera Ayarlar → Masaüstü bölümünde ilgili seçenekler kapalı olabilir.",
+        "Bilgisayardaki başka bir uygulama (NVIDIA, AMD, ekran görüntüsü aracı vb.) Ctrl + Alt + K kısayolunu zaten almış olabilir.",
+        "Windows 11 görev çubuğu simgeyi gizli taşma menüsüne (^) saklamış olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Ayarlar'dan kısayolu ve sistem tepsisini açın",
+          "steps": [
+            "Katvera → Ayarlar → Masaüstü bölümüne gidin.",
+            "\"Sistem tepsisi simgesi\" ve \"Hızlı açma kısayolu (Ctrl+Alt+K)\" kutularını işaretleyin."
+          ]
+        },
+        {
+          "title": "Kısayol çakışmasını giderin ve simgeyi sabitleyin",
+          "steps": [
+            "\"Kısayol başka bir uygulama tarafından kullanılıyor\" uyarısı görüyorsanız çakışan uygulamanın kısayolunu değiştirip Katvera'da kutuyu kapatıp açın.",
+            "Görev çubuğundaki (^) menüsünden Katvera simgesini sürükleyip görev çubuğuna sabitleyebilirsiniz."
+          ]
+        }
+      ],
+      "keywords": ["Ctrl+Alt+K", "kısayol", "tepsi", "tray", "hızlı açma", "çakışma"]
+    },
+    {
+      "id": "update-check-failed",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "Güncelleme denetimi başarısız oluyor veya indirme doğrulanamıyor",
+      "summary": "Hakkında ekranında güncelleme kontrolü hata veriyor ya da \"İndirilen güncelleme doğrulanamadı\" uyarısı çıkıyor.",
+      "outcome": "Otomatik güncelleme tamamlanamıyor.",
+      "causes": [
+        "İnternet bağlantısı yok veya kurumsal güvenlik duvarı GitHub API / Releases erişimini engelliyor olabilir.",
+        "İndirme sırasında bağlantı kopmuş ve dosya bütünlüğü doğrulamasından geçememiş olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "İnternet bağlantısını kontrol edip tekrar deneyin",
+          "steps": [
+            "Tarayıcınızdan github.com/conquERROR76/Katvera/releases adresine erişebildiğinizi doğrulayın.",
+            "Hakkında ekranından \"Güncellemeleri denetle\" düğmesine tekrar basın."
+          ]
+        },
+        {
+          "title": "Yeni sürümü GitHub Releases üzerinden elle indirip kurun",
+          "steps": [
+            "Son Katvera-Setup-*.exe dosyasını GitHub Releases sayfasından indirin.",
+            "Açık Katvera pencerelerini ve tepsi simgesini kapatıp yeni kurulumu çalıştırın; mevcut profilleriniz ve ayarlarınız korunur."
+          ]
+        }
+      ],
+      "keywords": ["güncelleme", "update", "doğrulanamadı", "GitHub", "indirilemedi"]
+    },
+    {
+      "id": "language-mixed-text",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "Dil değiştirdim ama bazı mesajlar veya sağ tık menüsü eski dilde kaldı",
+      "summary": "Katvera arayüzü yeni dile geçti ancak bazı hata mesajları veya Explorer sağ tık yazıları eski dilde görünüyor.",
+      "outcome": "Karışık dil görünümü oluşuyor.",
+      "causes": [
+        "Windows işletim sisteminden veya harici bir uygulamadan doğrudan dönen düşük seviye hatalar Windows'un kendi dilinde görünür.",
+        "Windows Gezgini (Explorer) sağ tık menüsü metinlerini önbellekte tutmuş olabilir."
+      ],
+      "solutions": [
+        {
+          "title": "Sağ tık menüsünü Ayarlar'dan yenileyin",
+          "steps": [
+            "Katvera → Ayarlar'da istediğiniz dili seçtiğinizden emin olun.",
+            "Masaüstü bölümünde sağ tık menüsü kutusunu kapatıp tekrar açın; Katvera yeni dildeki metinleri kayıt defterine yazar."
+          ]
+        },
+        {
+          "title": "Katvera'yı kapatıp yeniden açın",
+          "steps": [
+            "Sistem tepsisindeki Katvera simgesinden tamamen çıkış yapıp uygulamayı yeniden başlatın."
+          ]
+        }
+      ],
+      "keywords": ["dil", "çeviri", "sağ tık", "karışık", "İngilizce", "Türkçe"]
+    }
+  ]
+}

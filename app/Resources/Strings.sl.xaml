@@ -1,0 +1,397 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Common / App -->
+  <sys:String x:Key="App_Name">Katvera</sys:String>
+  <sys:String x:Key="App_Subtitle">Upravitelj neodvisnih profilov in okolij</sys:String>
+  <sys:String x:Key="Common_Cancel">Prekliči</sys:String>
+  <sys:String x:Key="Common_Save">Shrani</sys:String>
+  <sys:String x:Key="Common_Create">Ustvari</sys:String>
+  <sys:String x:Key="Common_Close">Zapri</sys:String>
+  <sys:String x:Key="Common_Back">Nazaj</sys:String>
+  <sys:String x:Key="Common_Continue">Nadaljuj</sys:String>
+  <sys:String x:Key="Common_Retry">Poskusi znova</sys:String>
+  <sys:String x:Key="Common_Browse">Prebrskaj…</sys:String>
+  <sys:String x:Key="Common_Add">Dodaj</sys:String>
+  <sys:String x:Key="Common_Remove">Odstrani</sys:String>
+  <sys:String x:Key="Common_Delete">Izbriši</sys:String>
+  <sys:String x:Key="Common_Dismiss">Opusti</sys:String>
+  <sys:String x:Key="Common_Loading">Nalaganje…</sys:String>
+  <sys:String x:Key="Common_None">(Brez)</sys:String>
+  <sys:String x:Key="Template_UseDefault">Uporabi privzeto predlogo</sys:String>
+
+  <!-- Window Chrome Automation -->
+  <sys:String x:Key="Chrome_Minimize">Pomanjšaj</sys:String>
+  <sys:String x:Key="Chrome_Maximize">Povečaj</sys:String>
+  <sys:String x:Key="Chrome_Restore">Obnovi</sys:String>
+  <sys:String x:Key="Chrome_Close">Zapri</sys:String>
+
+  <!-- Navigation -->
+  <sys:String x:Key="Nav_Clones">Kloni</sys:String>
+  <sys:String x:Key="Nav_Designer">Oblikovalnik okolij</sys:String>
+  <sys:String x:Key="Nav_Settings">Nastavitve</sys:String>
+  <sys:String x:Key="Nav_About">O aplikaciji</sys:String>
+
+  <!-- Methods / Compatibility / Severity / Theme -->
+  <sys:String x:Key="Method_LightProfile">Lahki klon</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">Trajni klon v peskovniku</sys:String>
+  <sys:String x:Key="Method_WindowsSandbox">Polni peskovnik</sys:String>
+
+  <sys:String x:Key="Compat_Verified">Preverjeno</sys:String>
+  <sys:String x:Key="Compat_Partial">Delna podpora</sys:String>
+  <sys:String x:Key="Compat_Unverified">Nepreverjeno</sys:String>
+  <sys:String x:Key="Compat_Unsupported">Nepodprto</sys:String>
+  <sys:String x:Key="Compat_Unknown">Neznano</sys:String>
+
+  <sys:String x:Key="Severity_Info">Informacija</sys:String>
+  <sys:String x:Key="Severity_Warning">Opozorilo</sys:String>
+  <sys:String x:Key="Severity_Error">Napaka</sys:String>
+
+  <sys:String x:Key="Theme_System">Sistemska</sys:String>
+  <sys:String x:Key="Theme_Dark">Temna</sys:String>
+  <sys:String x:Key="Theme_Light">Svetla</sys:String>
+
+  <!-- Clones Screen -->
+  <sys:String x:Key="Clones_Title">Kloni</sys:String>
+  <sys:String x:Key="Clones_Subtitle">Odpirajte aplikacije vzporedno z ločenimi profili</sys:String>
+  <sys:String x:Key="Clones_NewButton">Nov klon</sys:String>
+  <sys:String x:Key="Clones_EmptyTitle">Še ni kloniranih profilov</sys:String>
+  <sys:String x:Key="Clones_EmptyBody">Ustvarite nov klon, da aplikacijo zaženete z lastno mapo profila ali znotraj Windows Sandbox.</sys:String>
+  <sys:String x:Key="Clones_LoadError">Profilov ni bilo mogoče naložiti.</sys:String>
+  <sys:String x:Key="Clones_StateRunning">Se izvaja</sys:String>
+  <sys:String x:Key="Clones_StateStopped">Ustavljeno</sys:String>
+  <sys:String x:Key="Clones_NeverOpened">Nikoli odprto</sys:String>
+  <sys:String x:Key="Clones_LastOpenedPrefix">Nazadnje odprto: {0}</sys:String>
+  <sys:String x:Key="Clones_SessionKept">Prijava se ohrani ob zaprtju</sys:String>
+  <sys:String x:Key="Clones_SessionReset">Ponastavi se ob zaprtju</sys:String>
+  <sys:String x:Key="Clones_SessionUnavailable">Še ni na voljo</sys:String>
+  <sys:String x:Key="Clones_ActionOpen">Odpri</sys:String>
+  <sys:String x:Key="Clones_ActionOpening">Odpiranje…</sys:String>
+  <sys:String x:Key="Clones_ActionEdit">Uredi</sys:String>
+  <sys:String x:Key="Clones_ActionShortcut">Ustvari bližnjico na namizju</sys:String>
+  <sys:String x:Key="Clones_ShortcutDisabledDataRoot">Bližnjice na namizju niso na voljo pri uporabi podatkovne mape po meri (--data-root).</sys:String>
+  <sys:String x:Key="Clones_ActionRemove">Odstrani</sys:String>
+  <sys:String x:Key="Clones_ShortcutCreated">Bližnjica na namizju je ustvarjena: {0}</sys:String>
+  <sys:String x:Key="Clones_LaunchFailedTitle">Profila ni bilo mogoče zagnati</sys:String>
+  <sys:String x:Key="Clones_ProfileNotFound">Zahtevani profil ni bil najden ({0}).</sys:String>
+  <sys:String x:Key="Clones_InvalidGuid">Neveljaven identifikator profila: {0}</sys:String>
+
+  <!-- Remove Profile Dialog -->
+  <sys:String x:Key="RemoveDialog_Title">Odstrani profil</sys:String>
+  <sys:String x:Key="RemoveDialog_Message">Profil »{0}« bo odstranjen s seznama Katvera. Če polje ostane neoznačeno, mapa profila ostane na disku.</sys:String>
+  <sys:String x:Key="RemoveDialog_DeleteDataCheck">Premakni tudi podatkovno mapo profila v Koš</sys:String>
+  <sys:String x:Key="RemoveDialog_DataPathLabel">Podatkovna mapa: {0}</sys:String>
+  <sys:String x:Key="RemoveDialog_Confirm">Odstrani</sys:String>
+
+  <!-- Edit Profile Dialog -->
+  <sys:String x:Key="EditDialog_Title">Uredi profil</sys:String>
+  <sys:String x:Key="EditDialog_NameLabel">Ime profila</sys:String>
+  <sys:String x:Key="EditDialog_BadgeLabel">Besedilo značke (do 2 znaka)</sys:String>
+  <sys:String x:Key="EditDialog_ColorLabel">Barva</sys:String>
+  <sys:String x:Key="EditDialog_HexLabel">Šestnajstiška barva (#RRGGBB)</sys:String>
+  <sys:String x:Key="EditDialog_MethodLabel">Način izolacije</sys:String>
+  <sys:String x:Key="EditDialog_TemplateLabel">Predloga peskovnika</sys:String>
+  <sys:String x:Key="EditDialog_NameRequired">Ime profila ne sme biti prazno.</sys:String>
+  <sys:String x:Key="EditDialog_InvalidColor">Vnesite veljavno šestnajstiško barvo (npr. #FFDD00).</sys:String>
+  <sys:String x:Key="EditDialog_CurrentTag">Trenutno</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeWarning">Ta profil je trenutno nastavljen na Polni peskovnik. Prehod na šibkejši način odstrani varnostno mejo.</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeConfirm">Potrjujem zapustitev izolacije Polnega peskovnika</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeRequired">Pred zapustitvijo Polnega peskovnika označite potrditveno polje.</sys:String>
+
+  <!-- Unsaved Changes Dialog -->
+  <sys:String x:Key="UnsavedDialog_Title">Neshranjene spremembe</sys:String>
+  <sys:String x:Key="UnsavedDialog_Message">Predloga »{0}« ima neshranjene spremembe. Ali jih želite shraniti pred nadaljevanjem?</sys:String>
+  <sys:String x:Key="UnsavedDialog_Save">Shrani</sys:String>
+  <sys:String x:Key="UnsavedDialog_DontSave">Ne shrani</sys:String>
+
+  <!-- New Clone Flow -->
+  <sys:String x:Key="NewClone_Title">Nov klon</sys:String>
+  <sys:String x:Key="NewClone_Step1">1. Izberite aplikacijo</sys:String>
+  <sys:String x:Key="NewClone_Step2">2. Preglejte priporočilo</sys:String>
+  <sys:String x:Key="NewClone_Step3">3. Ustvari</sys:String>
+  <sys:String x:Key="NewClone_Step1Heading">Katero aplikacijo želite odpreti?</sys:String>
+  <sys:String x:Key="NewClone_Step1Hint">Aplikacije, zaznane v tem računalniku, so navedene spodaj, lahko pa prebrskate tudi katero koli datoteko .exe.</sys:String>
+  <sys:String x:Key="NewClone_BrowseExe">Prebrskaj za .exe…</sys:String>
+  <sys:String x:Key="NewClone_DetectingApps">Pregledovanje nameščenih aplikacij…</sys:String>
+  <sys:String x:Key="NewClone_NoDetectedApps">V tem računalniku ni bila najdena nobena aplikacija iz kataloga. Namesto tega lahko prebrskate datoteko .exe.</sys:String>
+  <sys:String x:Key="NewClone_ChangeApp">Zamenjaj aplikacijo</sys:String>
+  <sys:String x:Key="NewClone_Evaluating">Priprava priporočila…</sys:String>
+  <sys:String x:Key="NewClone_CompatLabel">Stanje združljivosti:</sys:String>
+  <sys:String x:Key="NewClone_TestedVersionsLabel">Preizkušene različice:</sys:String>
+  <sys:String x:Key="NewClone_ReasonLabel">Razlog za priporočilo</sys:String>
+  <sys:String x:Key="NewClone_UncertaintyLabel">Opomba o negotovosti</sys:String>
+  <sys:String x:Key="NewClone_MethodOptionsTitle">Način izolacije</sys:String>
+  <sys:String x:Key="NewClone_RecommendedTag">Priporočeno</sys:String>
+  <sys:String x:Key="NewClone_UnavailableTag">Ni na voljo</sys:String>
+  <sys:String x:Key="NewClone_TemplatePickerLabel">Predloga za Windows Sandbox</sys:String>
+  <sys:String x:Key="NewClone_Step3Heading">Poimenujte profil in izberite njegovo značko</sys:String>
+  <sys:String x:Key="NewClone_BeforeCreateTitle">Preden ustvarite</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionKept">Prijava se ohrani ob zaprtju. Podatki profila aplikacije so shranjeni v ločeni mapi.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionReset">Prijava se ob zaprtju ne ohrani. Windows Sandbox ob zaprtju ponastavi vse seje in spremembe.</sys:String>
+  <sys:String x:Key="NewClone_NoticeLightBoundary">Lahki klon ni varnostna meja. Aplikacijo le zažene z ločeno mapo profila.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSharesSignIn">Opozorilo: ta aplikacija morda shranjuje podatke za prijavo zunaj mape profila. Računi morda ne bodo ločeni.</sys:String>
+  <sys:String x:Key="NewClone_PickExeTitle">Izberite aplikacijo (.exe)</sys:String>
+
+  <!-- Environment Designer Screen -->
+  <sys:String x:Key="Designer_Title">Oblikovalnik okolij</sys:String>
+  <sys:String x:Key="Designer_Subtitle">Nastavite in preverite ponovno uporabne predloge peskovnika</sys:String>
+  <sys:String x:Key="Designer_TemplatesHeading">Predloge</sys:String>
+  <sys:String x:Key="Designer_NewTemplate">Nova</sys:String>
+  <sys:String x:Key="Designer_Import">Uvozi</sys:String>
+  <sys:String x:Key="Designer_Export">Izvozi</sys:String>
+  <sys:String x:Key="Designer_MoreActions">Več dejanj</sys:String>
+  <sys:String x:Key="Designer_BuiltInBadge">Vgrajena</sys:String>
+  <sys:String x:Key="Designer_DefaultBadge">Privzeta</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">Neshranjeno</sys:String>
+  <sys:String x:Key="Designer_BuiltInNotice">Vgrajene predloge so samo za branje. Podvojite jih za urejanje.</sys:String>
+  <sys:String x:Key="Designer_DuplicateToEdit">Podvoji za urejanje</sys:String>
+  <sys:String x:Key="Designer_SetAsDefault">Nastavi kot privzeto</sys:String>
+  <sys:String x:Key="Designer_IsDefault">Privzeta predloga</sys:String>
+  <sys:String x:Key="Designer_TestInSandbox">Preizkusi v peskovniku</sys:String>
+  <sys:String x:Key="Designer_TestingSandbox">Priprava…</sys:String>
+  <sys:String x:Key="Designer_TestDisabledIssues">Pred preizkusom v peskovniku odpravite napake pri preverjanju.</sys:String>
+  <sys:String x:Key="Designer_InvalidPositiveNumber">Pustite prazno ali vnesite celo število, večje od nič.</sys:String>
+  <sys:String x:Key="Designer_EmptySelection">Izberite predlogo s seznama ali ustvarite novo.</sys:String>
+  <sys:String x:Key="Designer_SavedNotice">Predloga je shranjena.</sys:String>
+  <sys:String x:Key="Designer_ExportedNotice">Predloga je izvožena: {0}</sys:String>
+  <sys:String x:Key="Designer_ImportedNotice">Predloga je uvožena.</sys:String>
+  <sys:String x:Key="Designer_SandboxLaunched">Windows Sandbox je zagnan.</sys:String>
+  <sys:String x:Key="Designer_DeleteTitle">Izbriši predlogo</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirm">Ali želite izbrisati predlogo »{0}«?</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirmWithProfiles">Ali želite izbrisati predlogo »{0}«? Trenutno se na to predlogo sklicuje {1} profil(ov).</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameTr">Yeni şablon</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameEn">New template</sys:String>
+
+  <!-- Designer Editor Fields -->
+  <sys:String x:Key="Designer_SectionGeneral">Splošno</sys:String>
+  <sys:String x:Key="Designer_NameTr">Ime (turščina)</sys:String>
+  <sys:String x:Key="Designer_NameEn">Ime (angleščina)</sys:String>
+  <sys:String x:Key="Designer_DescTr">Opis (turščina)</sys:String>
+  <sys:String x:Key="Designer_DescEn">Opis (angleščina)</sys:String>
+  <sys:String x:Key="Designer_Version">Različica</sys:String>
+  <sys:String x:Key="Designer_Method">Način</sys:String>
+
+  <sys:String x:Key="Designer_SectionSystem">Viri in sistem</sys:String>
+  <sys:String x:Key="Designer_MemoryMB">Omejitev pomnilnika (MB, neobvezno)</sys:String>
+  <sys:String x:Key="Designer_CpuCount">Število procesorskih jeder (neobvezno)</sys:String>
+  <sys:String x:Key="Designer_Theme">Tema</sys:String>
+  <sys:String x:Key="Designer_Language">Oznaka jezika (npr. sl-SI, prazno za nespremenjeno)</sys:String>
+
+  <sys:String x:Key="Designer_SectionPermissions">Dovoljenja in strojna oprema</sys:String>
+  <sys:String x:Key="Designer_Networking">Omrežje</sys:String>
+  <sys:String x:Key="Designer_Clipboard">Deljenje odložišča</sys:String>
+  <sys:String x:Key="Designer_Camera">Dostop do kamere</sys:String>
+  <sys:String x:Key="Designer_Microphone">Dostop do mikrofona</sys:String>
+  <sys:String x:Key="Designer_VirtualGpu">Navidezni GPE (vGPU)</sys:String>
+  <sys:String x:Key="Designer_Persistent">Nastavitev trajnega okolja</sys:String>
+
+  <sys:String x:Key="Designer_SectionDependencies">Odvisnosti</sys:String>
+  <sys:String x:Key="Designer_CustomDependencyHint">ID odvisnosti po meri</sys:String>
+
+  <sys:String x:Key="Designer_SectionFeatures">Funkcije sistema Windows</sys:String>
+  <sys:String x:Key="Designer_FeaturePlaceholder">Ime funkcije (npr. Containers)</sys:String>
+
+  <sys:String x:Key="Designer_SectionApps">Namestitvene aplikacije</sys:String>
+  <sys:String x:Key="Designer_AppName">Ime aplikacije</sys:String>
+  <sys:String x:Key="Designer_InstallerPath">Pot do namestitvenega programa</sys:String>
+  <sys:String x:Key="Designer_InstallerArgs">Argumenti za tiho namestitev</sys:String>
+  <sys:String x:Key="Designer_InstallerArgsHint">Vnesite en argument na vrstico (poti s presledki se ohranijo).</sys:String>
+  <sys:String x:Key="Designer_AddApp">Dodaj aplikacijo</sys:String>
+  <sys:String x:Key="Designer_NoApps">Nobena namestitvena aplikacija ni dodana.</sys:String>
+
+  <sys:String x:Key="Designer_SectionFolders">Mape v skupni rabi</sys:String>
+  <sys:String x:Key="Designer_HostFolder">Pot do gostiteljske mape</sys:String>
+  <sys:String x:Key="Designer_ReadOnly">Samo za branje</sys:String>
+  <sys:String x:Key="Designer_AddFolder">Dodaj mapo</sys:String>
+  <sys:String x:Key="Designer_NoFolders">Nobena mapa v skupni rabi ni dodana.</sys:String>
+  <sys:String x:Key="Designer_GeneralIssuesTitle">Opombe preverjanja</sys:String>
+  <sys:String x:Key="Designer_PickImportTitle">Izberite datoteko predloge (.json)</sys:String>
+  <sys:String x:Key="Designer_PickExportTitle">Izvozi predlogo</sys:String>
+  <sys:String x:Key="Designer_PickFolderTitle">Izberite mapo v skupni rabi</sys:String>
+  <sys:String x:Key="Designer_PickInstallerTitle">Izberite namestitveni program</sys:String>
+
+  <!-- Import Preview Dialog -->
+  <sys:String x:Key="ImportDialog_Title">Predogled uvoza predloge</sys:String>
+  <sys:String x:Key="ImportDialog_ReplacesWarning">Predloga s tem ID-jem že obstaja. Uvoz jo bo nadomestil.</sys:String>
+  <sys:String x:Key="ImportDialog_NewTemplateInfo">Dodana bo kot nova uporabniška predloga.</sys:String>
+  <sys:String x:Key="ImportDialog_ChangesHeading">Spremembe</sys:String>
+  <sys:String x:Key="ImportDialog_NoChanges">Nobena sprememba nastavitev ni navedena.</sys:String>
+  <sys:String x:Key="ImportDialog_IssuesHeading">Ugotovitve preverjanja</sys:String>
+  <sys:String x:Key="ImportDialog_NoIssues">Težav pri preverjanju ni bilo najdenih.</sys:String>
+  <sys:String x:Key="ImportDialog_BlockedNotice">Te predloge ni mogoče uvoziti, ker vsebuje napake pri preverjanju.</sys:String>
+  <sys:String x:Key="ImportDialog_Confirm">Uvozi</sys:String>
+  <sys:String x:Key="ImportDialog_ColSetting">Nastavitev</sys:String>
+  <sys:String x:Key="ImportDialog_ColBefore">Prej</sys:String>
+  <sys:String x:Key="ImportDialog_ColAfter">Potem</sys:String>
+
+  <!-- Settings Screen -->
+  <sys:String x:Key="Settings_Title">Nastavitve</sys:String>
+  <sys:String x:Key="Settings_Subtitle">Jezik, privzeta predloga in podatkovna mapa</sys:String>
+  <sys:String x:Key="Settings_LanguageLabel">Jezik aplikacije</sys:String>
+  <sys:String x:Key="Settings_LanguageHint">Uveljavi se takoj brez ponovnega zagona.</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateLabel">Privzeta predloga peskovnika</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateHint">Vnaprej izbrana pri ustvarjanju novih klonov v polnem peskovniku.</sys:String>
+  <sys:String x:Key="Settings_DataFolderLabel">Lokacija podatkovne mape</sys:String>
+  <sys:String x:Key="Settings_DataFolderHint">Tukaj so shranjeni profili, nastavitve in uporabniške predloge.</sys:String>
+  <sys:String x:Key="Settings_OpenFolder">Odpri mapo</sys:String>
+  <sys:String x:Key="Settings_Saved">Nastavitve so shranjene.</sys:String>
+
+  <!-- About Screen -->
+  <sys:String x:Key="About_Title">O aplikaciji</sys:String>
+  <sys:String x:Key="About_Description">Katvera omogoča preprosto vzporedno odpiranje aplikacij Windows z ločenimi profili in ustvarjanje ponovno uporabnih peskovniških okolij.</sys:String>
+  <sys:String x:Key="About_VersionLabel">Različica</sys:String>
+  <sys:String x:Key="About_LinksTitle">Podpora in povratne informacije</sys:String>
+  <sys:String x:Key="About_CoffeeTitle">Buy Me a Coffee</sys:String>
+  <sys:String x:Key="About_CoffeeDesc">Podprite razvoj z nakupom kave.</sys:String>
+  <sys:String x:Key="About_OpenLink">Odpri v brskalniku</sys:String>
+  <sys:String x:Key="About_IssuesTitle">Poročila o napakah in predlogi</sys:String>
+  <sys:String x:Key="About_IssuesDesc">Repozitorij projekta za poročila o napakah in predloge funkcij.</sys:String>
+  <sys:String x:Key="About_NotPublishedYet">Še ni objavljeno</sys:String>
+
+  <!-- Error Dialog -->
+  <sys:String x:Key="ErrorDialog_DefaultTitle">Prišlo je do napake</sys:String>
+  <sys:String x:Key="ErrorDialog_ShowDetails">Tehnične podrobnosti</sys:String>
+  <sys:String x:Key="ErrorDialog_Unexpected">Prišlo je do nepričakovane napake.</sys:String>
+  <sys:String x:Key="Designer_Duplicate">Podvoji</sys:String>
+  <sys:String x:Key="Filter_Programs">Programi</sys:String>
+  <sys:String x:Key="Filter_AllFiles">Vse datoteke</sys:String>
+
+  <sys:String x:Key="Method_PersistentVm">Trajni navidezni računalnik</sys:String>
+  <sys:String x:Key="Common_More">Več dejanj</sys:String>
+  <sys:String x:Key="Clones_Restore">Obnovi varnostno kopijo</sys:String>
+  <sys:String x:Key="Clones_Copy">Kopiraj nastavitve</sys:String>
+  <sys:String x:Key="Clones_CopyName">{0} (kopija)</sys:String>
+  <sys:String x:Key="Clones_Backup">Varnostno kopiraj…</sys:String>
+  <sys:String x:Key="Clones_BackupDone">Varnostna kopija je shranjena: {0}</sys:String>
+  <sys:String x:Key="Clones_RestoreDone">Profil »{0}« je bil obnovljen.</sys:String>
+  <sys:String x:Key="Clones_OpenOutputs">Odpri izhodno mapo</sys:String>
+  <sys:String x:Key="Clones_OutputsKept">Izhodna mapa se ohrani</sys:String>
+  <sys:String x:Key="Clones_OpenGroup">Odpri skupino</sys:String>
+  <sys:String x:Key="Clones_NoGroup">Brez skupine</sys:String>
+  <sys:String x:Key="Clones_GroupSandboxSkipped">{0}: preskočeno, ker lahko Windows hkrati odpre le en peskovnik.</sys:String>
+  <sys:String x:Key="Clones_VmCheckpoint">Ustvari kontrolno točko</sys:String>
+  <sys:String x:Key="Clones_VmCheckpointDone">Kontrolna točka je ustvarjena.</sys:String>
+  <sys:String x:Key="Clones_VmRevert">Vrni se na zadnjo kontrolno točko…</sys:String>
+  <sys:String x:Key="Clones_VmRevertDone">Navidezni računalnik je povrnjen na zadnjo kontrolno točko.</sys:String>
+  <sys:String x:Key="Clones_VmRevertMessage">»{0}« se bo vrnil na zadnjo kontrolno točko. Vse spremembe od takrat bodo trajno izgubljene.</sys:String>
+  <sys:String x:Key="Clones_VmRevertConfirm">Vrni</sys:String>
+  <sys:String x:Key="Filter_Backup">Varnostna kopija Katvera</sys:String>
+  <sys:String x:Key="Filter_Iso">Namestitvena slika Windows</sys:String>
+  <sys:String x:Key="Password_Label">Geslo (vsaj 8 znakov)</sys:String>
+  <sys:String x:Key="Password_Repeat">Ponovite geslo</sys:String>
+  <sys:String x:Key="Password_Mismatch">Gesli se ne ujemata.</sys:String>
+  <sys:String x:Key="Password_TooShort">Geslo mora imeti vsaj 8 znakov.</sys:String>
+  <sys:String x:Key="Backup_Title">Varnostno kopiranje profila</sys:String>
+  <sys:String x:Key="Backup_Message">Varnostna kopija lahko vsebuje prijavljene seje, zato je šifrirana z geslom. Brez gesla je ni mogoče odpreti. Brskalniki prijave vežejo na vaš račun Windows, zato vas bo drug računalnik morda znova pozval k prijavi.</sys:String>
+  <sys:String x:Key="Backup_Confirm">Varnostno kopiraj</sys:String>
+  <sys:String x:Key="Restore_Title">Obnovitev varnostne kopije</sys:String>
+  <sys:String x:Key="Restore_Message">Vnesite geslo te varnostne kopije.</sys:String>
+  <sys:String x:Key="Restore_Confirm">Obnovi</sys:String>
+  <sys:String x:Key="Restore_Review" xml:space="preserve">»{0}« bo dodan kot nov profil.
+
+Program: {1}
+Dodatni argumenti: {2}
+
+Obnavljajte le varnostne kopije, ki jim zaupate.</sys:String>
+  <sys:String x:Key="Restore_ExeMissing">Ta program ni bil najden v tem računalniku. Profila ne bo mogoče odpreti, dokler ga ne namestite.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmMessage">»{0}« bo odstranjen s seznama Katvera. Navidezni računalnik ostane v upravitelju Hyper-V, razen če označite spodnje polje.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmCheck">Trajno izbriši navidezni računalnik in njegov disk</sys:String>
+  <sys:String x:Key="RemoveDialog_VmDetail">Vse v notranjosti bo izbrisano. Ne premakne se v Koš in dejanja ni mogoče razveljaviti.</sys:String>
+  <sys:String x:Key="Field_Group">Skupina (neobvezno)</sys:String>
+  <sys:String x:Key="Field_GroupHint">Profili v isti skupini so navedeni skupaj in se odprejo z enim klikom.</sys:String>
+  <sys:String x:Key="Field_KeepOutput">Ohrani izhodno mapo</sys:String>
+  <sys:String x:Key="Field_KeepOutputHint">Mapa »Katvera Çıktılar« na namizju peskovnika se ohrani po zaprtju. Programi v peskovniku lahko pišejo vanjo. Shranjena je v mapi Documents\Katvera.</sys:String>
+  <sys:String x:Key="Vm_Iso">Namestitvena slika Windows (.iso)</sys:String>
+  <sys:String x:Key="Vm_Memory">Pomnilnik (MB)</sys:String>
+  <sys:String x:Key="Vm_Disk">Največji disk (GB)</sys:String>
+  <sys:String x:Key="Vm_Network">Poveži z internetom</sys:String>
+  <sys:String x:Key="Vm_Notice">Ob zaprtju se vse ohrani. Navidezni računalnik je ločen od vašega sistema Windows. V njem namestite Windows in aplikacijo. Ustvarjanje, odpiranje in kontrolne točke vsakič zahtevajo skrbniško odobritev.</sys:String>
+  <sys:String x:Key="Vm_InvalidNumbers">Za pomnilnik in disk vnesite števila.</sys:String>
+  <sys:String x:Key="Settings_DesktopLabel">Namizje</sys:String>
+  <sys:String x:Key="Settings_Tray">Ob zaprtju naj ostane zagnana v območju za obvestila</sys:String>
+  <sys:String x:Key="Settings_Hotkey">Ctrl+Alt+K prikaže meni za hitri zagon</sys:String>
+  <sys:String x:Key="Settings_HotkeyHint">Deluje le, dokler se Katvera izvaja.</sys:String>
+  <sys:String x:Key="Settings_HotkeyTaken">Bližnjico Ctrl+Alt+K že uporablja drug program.</sys:String>
+  <sys:String x:Key="Settings_FileMenu">Dodaj »Odpri v Katveri« in »Kloniraj s Katvero« v kontekstni meni desnega klika</sys:String>
+  <sys:String x:Key="Settings_FileMenuHint">Kopija datoteke ali mape se odpre v peskovniku, program pa se zažene samostojno. V sistemu Windows 11 je možnost pod »Prikaži več možnosti«.</sys:String>
+  <sys:String x:Key="Shell_OpenInSandbox">Odpri v Katveri</sys:String>
+  <sys:String x:Key="Settings_Updates">Enkrat na dan preveri, ali je na voljo nova različica</sys:String>
+  <sys:String x:Key="Settings_UpdatesHint">Poveže se z GitHub. Brez vaše odobritve se nič ne namesti.</sys:String>
+  <sys:String x:Key="Update_Check">Preveri posodobitve</sys:String>
+  <sys:String x:Key="Update_Desc">Nove različice prihajajo iz repozitorija projekta.</sys:String>
+  <sys:String x:Key="Update_None">Nova izdaja ni bila najdena.</sys:String>
+  <sys:String x:Key="Update_Available">Na voljo je različica {0}.</sys:String>
+  <sys:String x:Key="Update_AvailableStatus">Na voljo je Katvera {0}. Namestite jo na strani O aplikaciji.</sys:String>
+  <sys:String x:Key="Update_Install">Prenesi in namesti</sys:String>
+  <sys:String x:Key="Update_Working">Poteka obdelava…</sys:String>
+  <sys:String x:Key="Quick_Title">Hitri zagon</sys:String>
+  <sys:String x:Key="Quick_Empty">Še ni profilov.</sys:String>
+  <sys:String x:Key="Quick_OpenApp">Odpri Katvero</sys:String>
+  <sys:String x:Key="Quick_Exit">Izhod</sys:String>
+  <sys:String x:Key="Settings_ReadyLabel">Pripravljeno v vsakem peskovniku</sys:String>
+  <sys:String x:Key="Settings_ReadyHint">Izbrane aplikacije se enkrat pripravijo v ozadju. Nato so brez nameščanja na voljo na namizju vsakega peskovnika, tudi brez omrežja. Niso nameščene v vašem računalniku in zasedajo le prostor na disku. Prijave se ne ohranijo.</sys:String>
+  <sys:String x:Key="Settings_ReadyDownloading">Pripravljanje izbranih aplikacij v ozadju. To lahko traja nekaj minut…</sys:String>
+  <sys:String x:Key="Settings_ReadyDone">Izbrane aplikacije so pripravljene v vsakem peskovniku.</sys:String>
+  <sys:String x:Key="Settings_ReadyMissing">Nekaterih aplikacij ni bilo mogoče pripraviti. Zaprite morebitne odprte peskovnike in preverite povezavo. Katvera bo ob naslednjem zagonu poskusila znova.</sys:String>
+  <sys:String x:Key="Sandbox_AskTitle">Kako naj se odpre peskovnik?</sys:String>
+  <sys:String x:Key="Sandbox_AskMessage">Katere aplikacije naj vsebuje?</sys:String>
+  <sys:String x:Key="Sandbox_WithApps">Z aplikacijami Katvere</sys:String>
+  <sys:String x:Key="Sandbox_WithAppsHint">Chrome, LibreOffice, VLC, 7-Zip in druge aplikacije, izbrane v Nastavitvah, so pripravljene na namizju.</sys:String>
+  <sys:String x:Key="Sandbox_Empty">Popolnoma prazen</sys:String>
+  <sys:String x:Key="Sandbox_EmptyHint">Samo Windows in tisto, kar doda predloga.</sys:String>
+  <sys:String x:Key="Sandbox_ModeLabel">Način</sys:String>
+  <sys:String x:Key="Sandbox_ModeCustom">Moja lastna predloga</sys:String>
+  <sys:String x:Key="Sandbox_Memory">Pomnilnik (RAM)</sys:String>
+  <sys:String x:Key="Sandbox_DontAsk">Ne sprašuj me več</sys:String>
+  <sys:String x:Key="Sandbox_DontAskHint">Vaša izbira se zapomni. Kadar koli jo lahko spremenite v Nastavitvah.</sys:String>
+  <sys:String x:Key="Sandbox_Open">Odpri</sys:String>
+  <sys:String x:Key="Folders_Label">Mape v skupni rabi</sys:String>
+  <sys:String x:Key="Folders_Hint">V načinu z mapami v skupni rabi peskovnik te mape prikaže na svojem namizju.</sys:String>
+  <sys:String x:Key="Folders_Pick">Izberite mapo za skupno rabo</sys:String>
+  <sys:String x:Key="Folders_Add">Dodaj mapo</sys:String>
+  <sys:String x:Key="Folders_Writable">Dovoli spremembe</sys:String>
+  <sys:String x:Key="Folders_WritableHint">Ko je vklopljeno, lahko programi v peskovniku spreminjajo in brišejo datoteke v tej mapi.</sys:String>
+  <sys:String x:Key="Settings_StartLabel">Ko se odpre peskovnik</sys:String>
+  <sys:String x:Key="Settings_StartHint">Vsak peskovnik se lahko odpre z aplikacijami Katvere ali pa prazen.</sys:String>
+  <sys:String x:Key="Settings_StartAsk">Vprašaj vsakič</sys:String>
+  <sys:String x:Key="Settings_SandboxMode">Način praznega peskovnika</sys:String>
+  <sys:String x:Key="Settings_FileMode">Način za datoteke, odprte iz kontekstnega menija</sys:String>
+  <sys:String x:Key="Settings_MemoryHint">Velja za vsako predlogo, ki nima nastavljenega lastnega pomnilnika.</sys:String>
+  <sys:String x:Key="Shell_OpenArchive">Odpri arhiv v Katveri</sys:String>
+  <sys:String x:Key="Shell_Clone">Kloniraj s Katvero</sys:String>
+  <sys:String x:Key="Shell_CloneFolder">Kloniraj aplikacijo v mapi s Katvero</sys:String>
+  <sys:String x:Key="Clone_Name">Ime klona</sys:String>
+  <sys:String x:Key="Clone_Shortcut">Ustvari bližnjico na namizju</sys:String>
+  <sys:String x:Key="Clone_OpenNow">Odpri po ustvarjanju</sys:String>
+  <sys:String x:Key="Clone_Create">Kloniraj</sys:String>
+  <sys:String x:Key="Clones_OpenSandbox">Odpri peskovnik</sys:String>
+
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">Pomoč</sys:String>
+  <sys:String x:Key="Help_Title">Pomoč in odpravljanje težav</sys:String>
+  <sys:String x:Key="Help_Subtitle">Težave aplikacije in sistema Windows, njihove posledice ter več rešitev po korakih — popolnoma brez povezave.</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">Vgrajeni vodnik brez povezave</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">Iščite težavo, kodo napake (npr. 0x8007, BIOS, DPAPI, omrežje, klon) ali simptom…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">Počisti iskanje</sys:String>
+  <sys:String x:Key="Help_ExpandAll">Razširi vse</sys:String>
+  <sys:String x:Key="Help_CollapseAll">Strni vse</sys:String>
+  <sys:String x:Key="Help_CategoryAll">Vse</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} tem</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">Nobena tema se ne ujema</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">Poskusite z drugimi ključnimi besedami (npr. sandbox, BIOS, internet, klon, Hyper-V) ali počistite filter kategorije.</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">Kaj se zgodi? (Posledica)</sys:String>
+  <sys:String x:Key="Help_CausesLabel">Možni vzroki</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">Rešitve</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">Rešitev {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">{0} rešitev</sys:String>
+  <sys:String x:Key="Help_CopyCommand">Kopiraj</sys:String>
+  <sys:String x:Key="Help_Copied">Kopirano</sys:String>
+  <sys:String x:Key="Help_FooterTitle">Vaše težave ni na seznamu?</sys:String>
+  <sys:String x:Key="Help_FooterBody">Delite kodo napake ali korake na GitHub Issues, da jo bomo lahko odpravili in dodali v vgrajeni vodnik.</sys:String>
+  <sys:String x:Key="Help_ReportIssue">Prijavi težavo</sys:String>
+
+</ResourceDictionary>

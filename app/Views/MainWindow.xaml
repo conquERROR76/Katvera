@@ -37,6 +37,9 @@
     <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
       <views:SettingsView />
     </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HelpViewModel}">
+      <views:HelpView />
+    </DataTemplate>
     <DataTemplate DataType="{x:Type vm:AboutViewModel}">
       <views:AboutView />
     </DataTemplate>
@@ -143,6 +146,19 @@
               <StackPanel Orientation="Horizontal">
                 <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="{StaticResource Glyph_Settings}" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <TextBlock Text="{DynamicResource Nav_Settings}" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+
+            <RadioButton Style="{StaticResource NavRadioButtonStyle}"
+                         GroupName="MainNav"
+                         IsChecked="{Binding IsHelpNavActive, Mode=OneWay}"
+                         Command="{Binding NavigateCommand}"
+                         CommandParameter="Help"
+                         Checked="OnNavRadioChecked"
+                         AutomationProperties.AutomationId="NavHelp" AutomationProperties.Name="{DynamicResource Nav_Help}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="{StaticResource Glyph_Help}" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <TextBlock Text="{DynamicResource Nav_Help}" VerticalAlignment="Center" />
               </StackPanel>
             </RadioButton>
 

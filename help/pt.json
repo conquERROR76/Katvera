@@ -1,0 +1,828 @@
+{
+  "categories": [
+    { "id": "sandbox", "title": "Windows Sandbox" },
+    { "id": "windows", "title": "Windows, BIOS e Segurança" },
+    { "id": "network", "title": "Rede, Partilha e Hardware" },
+    { "id": "setup", "title": "Instalação e Arranque" },
+    { "id": "profiles", "title": "Perfis e Clones" },
+    { "id": "vm", "title": "Hyper-V e Cópias de Segurança" }
+  ],
+  "articles": [
+    {
+      "id": "sandbox-not-installed",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "A Windows Sandbox não está instalada ou não consegue iniciar",
+      "summary": "O Katvera mostra a Sandbox completa como indisponível ou apresenta \"A Windows Sandbox não está instalada\".",
+      "outcome": "A Sandbox completa e os clones de sandbox persistente não conseguem arrancar. O Katvera nunca muda silenciosamente para um método de isolamento mais fraco.",
+      "causes": [
+        "A funcionalidade opcional \"Windows Sandbox\" ainda não está ativada no Windows 11.",
+        "A funcionalidade foi ativada, mas o PC ainda não foi reiniciado.",
+        "Os ficheiros do repositório de componentes do Windows podem estar em falta ou danificados."
+      ],
+      "solutions": [
+        {
+          "title": "Ativar a Windows Sandbox nas Funcionalidades do Windows",
+          "steps": [
+            "Abra o menu Iniciar, procure por \"Ativar ou desativar funcionalidades do Windows\" e abra-o.",
+            "Marque a caixa \"Windows Sandbox\" na lista.",
+            "Clique em OK e reinicie o PC quando a instalação terminar."
+          ]
+        },
+        {
+          "title": "Ativar com um único comando PowerShell (Administrador)",
+          "steps": [
+            "Abra o PowerShell como Administrador a partir do menu Iniciar.",
+            "Execute o comando abaixo e reinicie o PC assim que terminar."
+          ],
+          "command": "Enable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -All -Online"
+        },
+        {
+          "title": "Reparar os componentes de sistema do Windows com DISM e SFC",
+          "steps": [
+            "Se a ativação da funcionalidade falhar com um código de erro, abra a Linha de Comandos (CMD) como Administrador.",
+            "Execute o comando de reparação abaixo, reinicie o PC e volte a ativar a Windows Sandbox."
+          ],
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        }
+      ],
+      "keywords": ["sandbox", "não instalada", "funcionalidade", "Containers-DisposableClientVM", "Funcionalidades do Windows", "ativar"]
+    },
+    {
+      "id": "virtualization-bios-disabled",
+      "categoryId": "windows",
+      "scope": "windows",
+      "title": "A virtualização (BIOS / VT-x / AMD-V) está desativada ou o Hipervisor não está em execução",
+      "summary": "A caixa da Windows Sandbox aparece a cinzento ou o Windows indica que a virtualização está desativada.",
+      "outcome": "Nem a Windows Sandbox nem as máquinas virtuais Hyper-V conseguem correr; apenas os perfis de clone ligeiro funcionam.",
+      "causes": [
+        "Intel VT-x / Virtualization Technology ou AMD-V / SVM Mode está desativado na BIOS/UEFI.",
+        "A configuração de arranque do Windows tem hypervisorlaunchtype definido como off.",
+        "Outra ferramenta de virtualização ou emulador antigo pode estar a bloquear o hipervisor."
+      ],
+      "solutions": [
+        {
+          "title": "Verificar o estado da virtualização no Gestor de Tarefas",
+          "steps": [
+            "Prima Ctrl + Shift + Esc para abrir o Gestor de Tarefas e vá a Desempenho → CPU.",
+            "Confirme que \"Virtualização\" indica \"Ativada\" no canto inferior direito. Se indicar \"Desativada\", ative-a na BIOS/UEFI."
+          ]
+        },
+        {
+          "title": "Ativar VT-x ou AMD-V na BIOS / UEFI",
+          "steps": [
+            "Reinicie o PC e entre na BIOS/UEFI usando a tecla da placa-mãe (normalmente Del, F2, F10 ou F12).",
+            "Em Advanced / CPU Configuration / Overclocking, defina \"Intel Virtualization Technology (VT-x)\" ou \"SVM Mode (AMD-V)\" como Enabled.",
+            "Guarde e saia (F10) e tente novamente assim que o Windows arrancar."
+          ]
+        },
+        {
+          "title": "Repor a definição de arranque do Hipervisor do Windows",
+          "steps": [
+            "Se o Gestor de Tarefas mostrar a Virtualização como Ativada mas a Sandbox continuar a falhar, abra a Linha de Comandos como Administrador.",
+            "Execute o comando abaixo e reinicie o PC."
+          ],
+          "command": "bcdedit /set hypervisorlaunchtype auto",
+          "note": "Isto não altera os seus ficheiros pessoais; apenas garante que o hipervisor do Windows carrega no arranque."
+        }
+      ],
+      "keywords": ["BIOS", "UEFI", "VT-x", "AMD-V", "SVM", "virtualização", "hipervisor", "bcdedit", "cinzento"]
+    },
+    {
+      "id": "sandbox-home-edition",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "A Sandbox completa não funciona no Windows Home",
+      "summary": "O Katvera avisa que \"O Windows Home não suporta a Windows Sandbox\".",
+      "outcome": "A Microsoft inclui a Windows Sandbox e o Hyper-V apenas nas edições Windows 11 Pro, Enterprise e Education.",
+      "causes": [
+        "O seu PC está a correr Windows 11 Home ou Windows 11 Home Single Language."
+      ],
+      "solutions": [
+        {
+          "title": "Usar Clone ligeiro para várias contas no Windows Home",
+          "steps": [
+            "Abra Novo clone no Katvera e escolha a sua aplicação.",
+            "Para aplicações suportadas (Chrome, Edge, Firefox, VS Code, Cursor, etc.), escolha \"Clone ligeiro\" — funciona sem problemas no Windows Home."
+          ],
+          "note": "O clone ligeiro utiliza uma pasta de perfil separada, mas não oferece uma fronteira de segurança."
+        },
+        {
+          "title": "Verificar a edição do Windows ou atualizar para Pro",
+          "steps": [
+            "Prima Win + R, escreva \"winver\" e confirme a edição do Windows.",
+            "Se precisar de Sandbox completa ou Hyper-V, atualize para o Windows 11 Pro em Definições → Sistema → Ativação."
+          ]
+        }
+      ],
+      "keywords": ["Windows Home", "Pro", "edição", "não suportado", "winver", "licença"]
+    },
+    {
+      "id": "sandbox-freeze-timeout",
+      "categoryId": "sandbox",
+      "scope": "both",
+      "title": "A Windows Sandbox bloqueia, fica num ecrã preto ou excede o tempo limite de 20 segundos",
+      "summary": "A janela da Sandbox abre num ecrã preto/azul ou o Katvera indica \"não abriu no prazo de 20 segundos\".",
+      "outcome": "A sessão da sandbox falha ao iniciar ou bloqueia antes de chegar ao ambiente de trabalho.",
+      "causes": [
+        "A GPU virtual (vGPU) pode entrar em conflito com o controlador gráfico do anfitrião.",
+        "A memória atribuída (RAM) é demasiado baixa ou a RAM do anfitrião está quase cheia.",
+        "O cliente da Windows Sandbox ou o Container Manager Service (CmService) está bloqueado."
+      ],
+      "solutions": [
+        {
+          "title": "Desativar a GPU virtual no modelo",
+          "steps": [
+            "Abra o Criador de Ambientes no Katvera e selecione o seu modelo.",
+            "Desative \"GPU virtual (vGPU)\", guarde o modelo e inicie a Sandbox novamente — a renderização por software resolve a maioria dos problemas de ecrã preto."
+          ]
+        },
+        {
+          "title": "Reiniciar os serviços de contentores",
+          "steps": [
+            "Abra o PowerShell como Administrador e execute o comando abaixo.",
+            "Tente iniciar a Sandbox a partir do Katvera novamente."
+          ],
+          "command": "Restart-Service CmService -Force; Restart-Service vmcompute -Force"
+        },
+        {
+          "title": "Ajustar o limite de memória e atualizar os controladores da GPU",
+          "steps": [
+            "Em Katvera → Definições, defina a memória da Sandbox para 4096 MB (ou 2048 MB se o PC tiver 8 GB de RAM).",
+            "Instale o controlador mais recente da NVIDIA / AMD / Intel e as atualizações pendentes do Windows Update."
+          ]
+        }
+      ],
+      "keywords": ["ecrã preto", "bloqueia", "bloqueio", "20 segundos", "tempo limite", "vGPU", "CmService", "vmcompute"]
+    },
+    {
+      "id": "sandbox-already-running",
+      "categoryId": "sandbox",
+      "scope": "both",
+      "title": "\"Só pode estar aberta uma sandbox de cada vez\" ou sandbox bloqueada em segundo plano",
+      "summary": "O Katvera indica que já existe uma Windows Sandbox aberta mesmo não vendo nenhuma janela da Sandbox.",
+      "outcome": "Novas sandboxes, clones de sandbox persistente e aberturas de ficheiros pelo menu de contexto ficam bloqueados.",
+      "causes": [
+        "O Windows permite apenas uma instância da Windows Sandbox de cada vez.",
+        "Um processo anterior da Sandbox (WindowsSandboxClient.exe ou vmmem) pode ainda estar a encerrar ou bloqueado em segundo plano.",
+        "O Katvera pode estar a preparar aplicações prontas numa sandbox oculta logo após a instalação."
+      ],
+      "solutions": [
+        {
+          "title": "Fechar qualquer janela aberta da Sandbox e aguardar alguns segundos",
+          "steps": [
+            "Verifique na barra de tarefas se existe alguma janela aberta da Windows Sandbox e feche-a.",
+            "Aguarde 5 a 10 segundos para que o Windows conclua a limpeza da sessão e tente novamente."
+          ]
+        },
+        {
+          "title": "Terminar processos bloqueados da Sandbox",
+          "steps": [
+            "Se não houver nenhuma janela visível, abra o PowerShell como Administrador e execute o comando abaixo.",
+            "Inicie novamente a Sandbox a partir do Katvera assim que os processos terminarem."
+          ],
+          "command": "Get-Process WindowsSandbox,WindowsSandboxClient,WindowsSandboxRemoteSession -ErrorAction SilentlyContinue | Stop-Process -Force"
+        },
+        {
+          "title": "Aguardar a conclusão da preparação das aplicações prontas",
+          "steps": [
+            "Se acabou de instalar o Katvera ou ativou novas aplicações prontas nas Definições, uma sandbox oculta pode estar a instalá-las.",
+            "Aguarde até que a barra de estado do Katvera indique que a preparação terminou e tente novamente."
+          ]
+        }
+      ],
+      "keywords": ["uma sandbox", "já em execução", "vmmem", "WindowsSandboxClient", "bloqueada", "segundo plano"]
+    },
+    {
+      "id": "sandbox-error-codes",
+      "categoryId": "sandbox",
+      "scope": "windows",
+      "title": "Códigos de erro da Windows Sandbox (0x80070002, 0x80070057, 0x80072746, 0x800705b4)",
+      "summary": "A Sandbox mostra \"A ligação à sandbox foi perdida\" ou um código de erro do Windows 0x8007xxxx / 0xc037xxxx.",
+      "outcome": "A sandbox fecha imediatamente ao iniciar ou desliga-se logo após abrir.",
+      "causes": [
+        "Uma atualização do Windows pode ter deixado a imagem base da Sandbox corrompida.",
+        "O relógio do sistema ou as definições de região/idioma podem estar dessincronizados.",
+        "Uma VPN, firewall ou controlador de segurança pode estar a cortar a ligação RDP local da Sandbox."
+      ],
+      "solutions": [
+        {
+          "title": "Desativar e voltar a ativar a Windows Sandbox (reposição limpa da imagem base)",
+          "steps": [
+            "Execute o comando abaixo no PowerShell como Administrador e reinicie o PC.",
+            "Depois de reiniciar, volte a ativar a Windows Sandbox e reinicie mais uma vez para reconstruir a imagem base de forma limpa."
+          ],
+          "command": "Disable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -Online"
+        },
+        {
+          "title": "Reparar os ficheiros de sistema do Windows com DISM e SFC",
+          "steps": [
+            "Abra a Linha de Comandos (CMD) como Administrador e execute o comando de reparação.",
+            "Reinicie o PC após a conclusão."
+          ],
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        },
+        {
+          "title": "Sincronizar a hora do sistema e testar sem interferência de VPN/firewall",
+          "steps": [
+            "Vá a Definições → Hora e idioma → Data e hora e clique em \"Sincronizar agora\".",
+            "Coloque temporariamente em pausa qualquer VPN ativa ou firewall rigorosa de terceiros e teste novamente a Sandbox."
+          ]
+        }
+      ],
+      "keywords": ["0x80070002", "0x80070057", "0x80072746", "0x800705b4", "0xc037", "ligação perdida", "código de erro"]
+    },
+    {
+      "id": "sandbox-no-internet",
+      "categoryId": "network",
+      "scope": "both",
+      "title": "Sem acesso à Internet ou DNS lento dentro da Windows Sandbox",
+      "summary": "O PC anfitrião está ligado, mas os navegadores ou instaladores dentro da Sandbox não conseguem aceder à Internet.",
+      "outcome": "As páginas Web falham ao carregar e as dependências online de modelos não podem ser transferidas.",
+      "causes": [
+        "O modo selecionado é \"Totalmente isolado\", que desativa intencionalmente a rede.",
+        "Uma VPN do anfitrião, Cloudflare WARP, GoodbyeDPI ou firewall de terceiros está a bloquear o Hyper-V Default Switch.",
+        "O Windows Host Network Service (HNS) ou o vEthernet (Default Switch) precisa de ser reiniciado."
+      ],
+      "solutions": [
+        {
+          "title": "Verificar o modo e a definição de Rede do modelo",
+          "steps": [
+            "O modo \"Totalmente isolado\" desativa a rede propositadamente para máxima segurança.",
+            "Mude para \"Sandbox normal\" ou \"Sandbox com pastas partilhadas\", ou ative a Rede no Criador de Ambientes."
+          ]
+        },
+        {
+          "title": "Verificar conflitos de VPN, WARP ou firewall",
+          "steps": [
+            "Desligue temporariamente a VPN do anfitrião, o Cloudflare WARP ou o filtro DPI e volte a iniciar a Sandbox.",
+            "Se a Internet regressar, ative a rede local / split tunneling nas definições do cliente VPN."
+          ]
+        },
+        {
+          "title": "Reiniciar o Windows Host Network Service (HNS)",
+          "steps": [
+            "Abra o PowerShell como Administrador e execute o comando abaixo.",
+            "Volte a iniciar a Sandbox de seguida."
+          ],
+          "command": "Restart-Service hns -Force"
+        }
+      ],
+      "keywords": ["Internet", "rede", "DNS", "VPN", "WARP", "GoodbyeDPI", "Default Switch", "hns", "offline"]
+    },
+    {
+      "id": "ready-apps-missing-or-stuck",
+      "categoryId": "sandbox",
+      "scope": "app",
+      "title": "As aplicações prontas (Chrome, LibreOffice, VLC, etc.) estão em falta ou bloqueadas na preparação",
+      "summary": "A Sandbox abre sem as aplicações prontas selecionadas, ou a preparação fica parada numa percentagem.",
+      "outcome": "A Sandbox abre apenas com o Windows simples ou aparecem apenas algumas aplicações prontas.",
+      "causes": [
+        "Se clicou em \"Concluir sem esperar\" durante a instalação, a preparação em segundo plano pode ainda estar a decorrer.",
+        "As aplicações prontas requerem cerca de 1,3 GB de transferências e 4 GB de espaço livre em disco.",
+        "Outra Windows Sandbox aberta colocou em pausa a sandbox oculta de preparação.",
+        "Uma quebra de rede ou o antivírus bloqueou um dos instaladores transferidos."
+      ],
+      "solutions": [
+        {
+          "title": "Fechar sandboxes abertas e reiniciar a preparação nas Definições",
+          "steps": [
+            "Feche qualquer janela da Windows Sandbox em execução.",
+            "Em Katvera → Definições, desative e volte a ativar qualquer aplicação pronta — o Katvera retomará a preparação das aplicações em falta."
+          ]
+        },
+        {
+          "title": "Verificar o espaço livre em disco e o acesso direto à Internet",
+          "steps": [
+            "Garanta pelo menos 5 GB de espaço livre em C: (ou na unidade onde se encontra a pasta de dados do Katvera).",
+            "O Katvera verifica as assinaturas digitais oficiais antes de instalar; desative proxies que modifiquem ficheiros transferidos."
+          ]
+        },
+        {
+          "title": "Inspecionar a pasta de cache das aplicações prontas",
+          "steps": [
+            "Vá a Katvera → Definições → Abrir pasta de dados.",
+            "Confirme que as pastas \"ready\" e \"cache\" têm permissão de escrita e verifique a quarentena do antivírus."
+          ]
+        }
+      ],
+      "keywords": ["aplicações prontas", "Chrome", "LibreOffice", "VLC", "em falta", "bloqueada", "ready", "cache", "transferência"]
+    },
+    {
+      "id": "shared-folder-blocked",
+      "categoryId": "network",
+      "scope": "app",
+      "title": "A partilha de pastas não funciona ou \"Pasta protegida não pode ser partilhada\"",
+      "summary": "O Katvera rejeita o caminho de uma pasta partilhada ou a pasta fica só de leitura / invisível dentro da Sandbox.",
+      "outcome": "A validação do modelo bloqueia o arranque ou não é possível guardar ficheiros de volta no anfitrião.",
+      "causes": [
+        "Por segurança, raízes de unidades (C:\\), Windows, Program Files, raiz de Users e caminhos de rede (UNC \\\\servidor\\...) são bloqueados.",
+        "A pasta foi eliminada, movida ou contém um ponto de nova análise / ligação simbólica.",
+        "O modo só de leitura impede que a sandbox escreva ficheiros na pasta do anfitrião."
+      ],
+      "solutions": [
+        {
+          "title": "Criar e partilhar uma subpasta dedicada",
+          "steps": [
+            "Crie uma subpasta dedicada como C:\\SandboxShare contendo apenas os ficheiros que pretende expor.",
+            "Adicione essa subpasta nas Definições do Katvera ou em Criador de Ambientes → Pastas partilhadas."
+          ]
+        },
+        {
+          "title": "Usar a pasta de Saída para manter ficheiros após fechar",
+          "steps": [
+            "Ative \"Manter uma pasta de saída\" no seu perfil ou sessão de sandbox.",
+            "Os ficheiros guardados na pasta de saída no ambiente de trabalho da Sandbox são preservados em Documents\\Katvera no PC anfitrião."
+          ]
+        },
+        {
+          "title": "Desmarcar Só de leitura apenas se a sandbox precisar de permissão de escrita",
+          "steps": [
+            "Na lista de Pastas partilhadas, desmarque \"Só de leitura\" apenas quando confiar na sandbox para modificar ficheiros nessa pasta."
+          ],
+          "note": "Com a permissão de escrita ativada, o software dentro da sandbox pode modificar ou eliminar ficheiros do anfitrião nessa pasta."
+        }
+      ],
+      "keywords": ["pasta", "partilha", "protegida", "só de leitura", "saída", "UNC", "caminho de rede", "reparse"]
+    },
+    {
+      "id": "clipboard-camera-mic-gpu",
+      "categoryId": "network",
+      "scope": "both",
+      "title": "Área de transferência (copiar-colar), câmara, microfone ou áudio não funcionam na Sandbox",
+      "summary": "Não é possível colar texto do anfitrião para a Sandbox, ou os dispositivos de áudio/câmara/microfone estão em falta.",
+      "outcome": "As aplicações dentro da Sandbox não conseguem aceder à área de transferência nem aos dispositivos de hardware.",
+      "causes": [
+        "O modo \"Totalmente isolado\" desativa intencionalmente a área de transferência, câmara, microfone e GPU virtual.",
+        "As definições de Privacidade do Windows podem bloquear o acesso de aplicações de ambiente de trabalho à câmara ou microfone.",
+        "Dispositivos de áudio ligados após o arranque da Sandbox (como auscultadores Bluetooth) podem não ser encaminhados automaticamente."
+      ],
+      "solutions": [
+        {
+          "title": "Ativar os dispositivos necessários no modelo",
+          "steps": [
+            "Abra Katvera → Criador de Ambientes e selecione ou duplique o seu modelo.",
+            "Ative Área de transferência, Câmara, Microfone e GPU virtual conforme necessário e guarde."
+          ]
+        },
+        {
+          "title": "Verificar as permissões de Privacidade do Windows",
+          "steps": [
+            "Abra Definições do Windows → Privacidade e segurança → Câmara e Microfone.",
+            "Certifique-se de que \"Permitir que as aplicações de ambiente de trabalho acedam à câmara/microfone\" está ativado."
+          ]
+        },
+        {
+          "title": "Ligar auscultadores ou microfones antes de iniciar a Sandbox",
+          "steps": [
+            "Defina os seus auscultadores USB ou Bluetooth como dispositivo de áudio predefinido do Windows antes de abrir a Windows Sandbox."
+          ]
+        }
+      ],
+      "keywords": ["área de transferência", "copiar", "colar", "câmara", "microfone", "áudio", "auscultadores", "vGPU", "privacidade"]
+    },
+    {
+      "id": "installer-smartscreen-av",
+      "categoryId": "setup",
+      "scope": "windows",
+      "title": "Aviso do Windows SmartScreen ou do Antivírus durante a instalação",
+      "summary": "Aparece \"O Windows protegeu o seu PC\" ou o antivírus sinaliza o ficheiro Katvera-Setup.exe.",
+      "outcome": "O instalador não executa imediatamente ou é movido para a quarentena.",
+      "causes": [
+        "Os instaladores atuais do Katvera ainda não estão assinados com um certificado comercial de assinatura de código.",
+        "As versões recém-publicadas levam algum tempo a ganhar reputação no SmartScreen."
+      ],
+      "solutions": [
+        {
+          "title": "Continuar através de Mais informações no SmartScreen",
+          "steps": [
+            "Confirme que transferiu o instalador diretamente da página oficial de Releases no GitHub (github.com/conquERROR76/Katvera/releases).",
+            "Clique em \"Mais informações\" no aviso do SmartScreen e depois em \"Executar mesmo assim\"."
+          ]
+        },
+        {
+          "title": "Verificar a soma de verificação SHA-256 do instalador",
+          "steps": [
+            "Execute o comando PowerShell abaixo e compare o hash com o SHA-256 publicado nas notas de lançamento do GitHub."
+          ],
+          "command": "Get-FileHash \"$env:USERPROFILE\\Downloads\\Katvera-Setup-*.exe\" -Algorithm SHA256"
+        },
+        {
+          "title": "Verificar a quarentena da Segurança do Windows",
+          "steps": [
+            "Abra Segurança do Windows → Proteção contra vírus e ameaças → Histórico de proteção.",
+            "Restaure o Katvera se tiver sido colocado em quarentena por falso positivo, ou adicione %LOCALAPPDATA%\\Programs\\Katvera às exclusões."
+          ]
+        }
+      ],
+      "keywords": ["SmartScreen", "antivírus", "Windows Defender", "não assinado", "bloqueado", "SHA-256", "instalador"]
+    },
+    {
+      "id": "app-wont-start",
+      "categoryId": "setup",
+      "scope": "app",
+      "title": "O Katvera não abre, não mostra nenhuma janela ou fecha imediatamente",
+      "summary": "Clicar no ícone do Katvera não faz nada ou a aplicação encerra de imediato.",
+      "outcome": "Não é possível abrir a janela principal do Katvera.",
+      "causes": [
+        "O Katvera já está em execução na área de notificação (bandeja do sistema).",
+        "Os ficheiros settings.json ou profiles.json em %LOCALAPPDATA%\\Katvera podem ter ficado corrompidos após um encerramento abrupto.",
+        "A renderização de hardware WPF pode entrar em conflito com um controlador gráfico desatualizado."
+      ],
+      "solutions": [
+        {
+          "title": "Verificar a área de notificação (ícones ocultos)",
+          "steps": [
+            "Clique na seta para cima (^) junto ao relógio no canto inferior direito da barra de tarefas.",
+            "Faça duplo clique no ícone do Katvera ou prima Ctrl + Alt + K para trazer a janela para a frente."
+          ]
+        },
+        {
+          "title": "Terminar qualquer processo bloqueado do Katvera e voltar a abrir",
+          "steps": [
+            "Execute o comando abaixo ou termine Katvera.exe no Gestor de Tarefas e inicie o Katvera novamente."
+          ],
+          "command": "Get-Process Katvera -ErrorAction SilentlyContinue | Stop-Process -Force"
+        },
+        {
+          "title": "Fazer cópia de segurança e repor settings.json ou reparar a instalação",
+          "steps": [
+            "Prima Win + R e abra %LOCALAPPDATA%\\Katvera.",
+            "Mude o nome de settings.json para settings.json.bak e inicie o Katvera novamente (os seus perfis permanecem intactos em profiles.json).",
+            "Se continuar a falhar, volte a executar Katvera-Setup sobre a instalação existente."
+          ]
+        }
+      ],
+      "keywords": ["não abre", "falha", "fecha", "settings.json", "área de notificação", "WPF"]
+    },
+    {
+      "id": "context-menu-missing",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "\"Abrir no Katvera\" ou \"Clonar com o Katvera\" não aparece no menu de contexto",
+      "summary": "Clicar com o botão direito num ficheiro ou atalho no Explorador de Ficheiros não mostra as opções do Katvera.",
+      "outcome": "O arranque rápido na sandbox e a clonagem rápida a partir do Explorador ficam indisponíveis.",
+      "causes": [
+        "O Windows 11 coloca entradas de shell não assinadas em \"Mostrar mais opções\".",
+        "A opção do menu de contexto pode estar desativada nas Definições do Katvera.",
+        "Quando o Katvera é iniciado com um --data-root personalizado, o registo do menu de contexto é desativado intencionalmente."
+      ],
+      "solutions": [
+        {
+          "title": "Usar \"Mostrar mais opções\" ou Shift + Botão direito no Windows 11",
+          "steps": [
+            "Clique com o botão direito no ficheiro e selecione \"Mostrar mais opções\" na parte inferior do menu.",
+            "Para acesso mais rápido, mantenha Shift premido ao clicar com o botão direito — as entradas do Katvera aparecem de imediato."
+          ]
+        },
+        {
+          "title": "Voltar a registar o menu de contexto nas Definições do Katvera",
+          "steps": [
+            "Abra Katvera → Definições → Ambiente de trabalho e desative e volte a ativar a caixa do menu de contexto.",
+            "Teste novamente clicar com o botão direito num ficheiro no Explorador de Ficheiros."
+          ]
+        },
+        {
+          "title": "Reiniciar o Explorador do Windows",
+          "steps": [
+            "Abra o Gestor de Tarefas, clique com o botão direito em \"Explorador do Windows\" e escolha \"Reiniciar\"."
+          ]
+        }
+      ],
+      "keywords": ["botão direito", "menu de contexto", "Mostrar mais opções", "Shift", "Explorador", "em falta"]
+    },
+    {
+      "id": "light-clone-shared-session",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "O clone ligeiro abre com a mesma conta ou junta-se à janela existente",
+      "summary": "Iniciar um clone ligeiro mostra a sua conta principal em vez de um início de sessão separado.",
+      "outcome": "Não é possível separar duas contas lado a lado.",
+      "causes": [
+        "A aplicação guarda os dados de início de sessão fora da pasta de perfil (Gestor de Credenciais do Windows, registo ou caminho partilhado — ex.: Antigravity).",
+        "A aplicação impõe um bloqueio de instância única e ignora argumentos de pasta de dados personalizada.",
+        "Uma instância em segundo plano da aplicação principal ainda está em execução na área de notificação."
+      ],
+      "solutions": [
+        {
+          "title": "Encerrar totalmente o processo em segundo plano da aplicação principal primeiro",
+          "steps": [
+            "Saia completamente da aplicação principal a partir do ícone na área de notificação.",
+            "Inicie primeiro o clone ligeiro a partir do Katvera e verifique se cria a sua própria pasta de perfil."
+          ]
+        },
+        {
+          "title": "Mudar para Clone de sandbox persistente ou Sandbox completa",
+          "steps": [
+            "Se o clone ligeiro não conseguir separar contas para esta aplicação, edite o perfil ou crie um novo.",
+            "Selecione \"Clone de sandbox persistente\" ou \"Sandbox completa\" para isolamento completo."
+          ]
+        },
+        {
+          "title": "Usar uma VM persistente Hyper-V para sessões isoladas sempre com sessão iniciada",
+          "steps": [
+            "Se a aplicação escreve fora da pasta de perfil e pretende que as sessões se mantenham após reiniciar, utilize \"Máquina virtual persistente (Hyper-V)\"."
+          ]
+        }
+      ],
+      "keywords": ["clone ligeiro", "mesma conta", "sessão partilhada", "Antigravity", "instância única", "Electron"]
+    },
+    {
+      "id": "persistent-sandbox-asks-login",
+      "categoryId": "profiles",
+      "scope": "both",
+      "title": "O Clone de sandbox persistente pede para iniciar sessão novamente em cada arranque",
+      "summary": "As definições e os ficheiros da aplicação são preservados, mas as aplicações Chromium/Electron pedem início de sessão de cada vez.",
+      "outcome": "Os cookies de sessão ou tokens de início de sessão guardados não podem ser desencriptados no arranque seguinte.",
+      "causes": [
+        "As aplicações Chromium e Electron encriptam tokens de início de sessão com Windows DPAPI associado à chave de encriptação do utilizador Windows.",
+        "A Windows Sandbox cria uma chave de utilizador temporária nova (WDAGUtilityAccount) em cada arranque, pelo que os dados DPAPI anteriores não podem ser desencriptados."
+      ],
+      "solutions": [
+        {
+          "title": "Usar Clone ligeiro para aplicações Chromium e Electron",
+          "steps": [
+            "Se não precisar de uma fronteira de segurança, use \"Clone ligeiro\" para Chrome, Edge, VS Code, Cursor e aplicações semelhantes.",
+            "O clone ligeiro utiliza a chave DPAPI do seu utilizador Windows anfitrião, pelo que as sessões persistem após reiniciar."
+          ]
+        },
+        {
+          "title": "Usar uma VM persistente Hyper-V quando precisa de isolamento e sessão persistente",
+          "steps": [
+            "Crie um perfil de \"Máquina virtual persistente (Hyper-V)\" — a sua chave de utilizador Windows permanece permanente até eliminar a VM."
+          ]
+        }
+      ],
+      "keywords": ["DPAPI", "iniciar sessão", "login", "sessão", "sandbox persistente", "Chromium", "Electron", "cookies"]
+    },
+    {
+      "id": "profile-exe-not-found",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "O perfil falha ao iniciar: \"Ficheiro da aplicação não encontrado\" ou \"Feche primeiro o perfil em execução\"",
+      "summary": "Iniciar um clone indica que o .exe está em falta, ou as ações ficam bloqueadas porque o perfil parece estar em execução.",
+      "outcome": "O perfil não pode ser iniciado, copiado ou removido.",
+      "causes": [
+        "Uma atualização da aplicação alterou a pasta de instalação versionada (ex.: app-1.2.0 → app-1.3.0).",
+        "A aplicação foi desinstalada ou movida para outra unidade.",
+        "Um processo em segundo plano da aplicação continua aberto mesmo após fechar a respetiva janela."
+      ],
+      "solutions": [
+        {
+          "title": "Atualizar o caminho da aplicação após uma atualização",
+          "steps": [
+            "Abra a janela Editar do perfil ou crie um novo clone a apontar para a nova localização do .exe."
+          ]
+        },
+        {
+          "title": "Fechar processos residuais em segundo plano",
+          "steps": [
+            "Se vir \"Feche primeiro o perfil em execução\", saia da aplicação a partir da área de notificação.",
+            "Termine qualquer processo restante desse perfil no Gestor de Tarefas e tente novamente."
+          ]
+        }
+      ],
+      "keywords": ["não encontrado", "exe", "perfil em execução", "atualização", "falha ao iniciar"]
+    },
+    {
+      "id": "shortcut-issue",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "Não é possível criar atalho no ambiente de trabalho ou o atalho não abre o perfil",
+      "summary": "O botão de atalho está desativado, ou fazer duplo clique no atalho do ambiente de trabalho não faz nada.",
+      "outcome": "O arranque com um clique a partir do ambiente de trabalho não funciona.",
+      "causes": [
+        "Os atalhos no ambiente de trabalho são desativados quando o Katvera corre com uma pasta --data-root personalizada.",
+        "A cópia de segurança do Ambiente de Trabalho do OneDrive pode ter redirecionado ou bloqueado a pasta Ambiente de Trabalho.",
+        "O Katvera foi movido para outro caminho de instalação após a criação do atalho."
+      ],
+      "solutions": [
+        {
+          "title": "Iniciar o Katvera normalmente e recriar o atalho",
+          "steps": [
+            "Inicie o Katvera a partir da instalação padrão sem --data-root.",
+            "Elimine o atalho danificado do ambiente de trabalho e clique novamente em \"Criar atalho no ambiente de trabalho\" em Clones."
+          ]
+        },
+        {
+          "title": "Verificar as permissões da pasta Ambiente de Trabalho e o estado do OneDrive",
+          "steps": [
+            "Certifique-se de que a pasta Ambiente de Trabalho tem permissão de escrita e que a sincronização do OneDrive não está em pausa nem apresenta erros."
+          ]
+        }
+      ],
+      "keywords": ["atalho", "ambiente de trabalho", "OneDrive", "data-root", "não abre"]
+    },
+    {
+      "id": "template-import-validation",
+      "categoryId": "profiles",
+      "scope": "app",
+      "title": "O modelo do Criador de Ambientes não pode ser importado ou falha na validação",
+      "summary": "A importação de um modelo JSON falha com \"pode conter dados sensíveis\", \"excede 1 MB\" ou erros de esquema.",
+      "outcome": "O modelo é impedido de ser importado ou iniciado.",
+      "causes": [
+        "O ficheiro excede 1 MB ou contém sintaxe JSON inválida.",
+        "A verificação de segurança do Katvera detetou campos de palavra-passe, token, chave ou sessão dentro do modelo.",
+        "Os IDs de modelos integrados (minimal-windows, normal, paylasimli, gelistirici) não podem ser substituídos.",
+        "Foram configuradas dependências ou transferências online com a Rede desativada."
+      ],
+      "solutions": [
+        {
+          "title": "Remover dados sensíveis do ficheiro do modelo",
+          "steps": [
+            "Por conceção, o Katvera bloqueia palavras-passe, chaves de API e tokens de sessão em modelos.",
+            "Abra o ficheiro JSON num editor de texto e remova quaisquer campos de credenciais antes de importar."
+          ]
+        },
+        {
+          "title": "Verificar schemaVersion, ID e definições de Rede",
+          "steps": [
+            "Garanta que \"schemaVersion\": 1 está definido e escolha um \"id\" único que não coincida com modelos integrados.",
+            "Defina \"networking\": true se o modelo transferir dependências."
+          ]
+        }
+      ],
+      "keywords": ["modelo", "JSON", "importar", "dados sensíveis", "schemaVersion", "validação", "1 MB"]
+    },
+    {
+      "id": "backup-restore-error",
+      "categoryId": "vm",
+      "scope": "app",
+      "title": "Falha ao criar ou repor a cópia de segurança do perfil (.kvbackup)",
+      "summary": "A cópia de segurança rejeita a palavra-passe, indica \"Palavra-passe incorreta ou ficheiro de cópia de segurança danificado\" ou recusa um perfil de VM.",
+      "outcome": "Não é possível criar cópia de segurança nem repor o perfil.",
+      "causes": [
+        "A encriptação AES-256 da cópia de segurança requer uma palavra-passe com pelo menos 8 carateres.",
+        "A palavra-passe introduzida está incorreta (ou o esquema de teclado/Caps Lock é diferente), ou o ficheiro foi truncado durante a transferência.",
+        "Não é possível criar cópias de segurança de máquinas virtuais Hyper-V com este método.",
+        "O perfil está atualmente em execução."
+      ],
+      "solutions": [
+        {
+          "title": "Fechar o perfil e verificar os requisitos da palavra-passe",
+          "steps": [
+            "Certifique-se de que a aplicação de destino está completamente fechada antes de criar ou repor a cópia de segurança.",
+            "Utilize uma palavra-passe de pelo menos 8 carateres e verifique o Caps Lock / esquema de teclado ao repor."
+          ]
+        },
+        {
+          "title": "Repor uma cópia de segurança num PC diferente",
+          "steps": [
+            "Ao repor cópias de segurança de navegadores ou aplicações Electron noutro computador, as sessões encriptadas com DPAPI pedirão para iniciar sessão novamente.",
+            "Este é o comportamento esperado do Windows — os marcadores, extensões e definições continuam preservados."
+          ]
+        }
+      ],
+      "keywords": ["cópia de segurança", "repor", "kvbackup", "palavra-passe", "AES-256", "danificado"]
+    },
+    {
+      "id": "hyperv-vm-issues",
+      "categoryId": "vm",
+      "scope": "windows",
+      "title": "Falha ao criar VM persistente Hyper-V, aprovação de administrador recusada ou erro de ISO",
+      "summary": "O Hyper-V não está instalado, a aprovação UAC falhou ou os requisitos mínimos de recursos não são cumpridos.",
+      "outcome": "Não é possível concluir a criação, arranque, ponto de verificação ou reposição da VM persistente.",
+      "causes": [
+        "A funcionalidade Hyper-V não está instalada no Windows 11 Pro/Enterprise.",
+        "O pedido de elevação de administrador UAC do Windows foi recusado.",
+        "As VMs Windows 11 requerem pelo menos 4096 MB de RAM, um disco de 64 GB e 2 núcleos de CPU.",
+        "Não foi selecionada uma imagem .iso válida de instalação do Windows."
+      ],
+      "solutions": [
+        {
+          "title": "Ativar o Hyper-V e reiniciar o PC",
+          "steps": [
+            "Abra o PowerShell como Administrador e execute o comando abaixo.",
+            "Reinicie o PC quando a instalação terminar."
+          ],
+          "command": "Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All"
+        },
+        {
+          "title": "Aprovar os pedidos UAC e cumprir os requisitos mínimos da VM",
+          "steps": [
+            "As operações do Hyper-V exigem sempre aprovação de administrador; clique em \"Sim\" no aviso UAC.",
+            "Garanta pelo menos 4096 MB de RAM, 64 GB de espaço livre em disco, 2 núcleos de CPU e um ficheiro .iso oficial do Windows."
+          ]
+        }
+      ],
+      "keywords": ["Hyper-V", "máquina virtual", "VM", "ISO", "UAC", "administrador", "ponto de verificação", "4096"]
+    },
+    {
+      "id": "disk-ram-usage",
+      "categoryId": "windows",
+      "scope": "both",
+      "title": "O espaço em disco enche rapidamente ou ocorre utilização elevada de RAM / CPU",
+      "summary": "O espaço livre em C: desce rapidamente ou o PC fica lento enquanto a Sandbox está aberta.",
+      "outcome": "Lentidão do sistema ou falhas nas transferências por falta de espaço em disco.",
+      "causes": [
+        "As aplicações prontas (~4 GB), caches de instaladores e dados de clones persistentes ocupam espaço em disco.",
+        "As pastas de perfis eliminados são movidas para a Reciclagem por segurança em vez de serem apagadas permanentemente.",
+        "O limite de memória da Sandbox pode estar definido demasiado alto para a RAM total do PC."
+      ],
+      "solutions": [
+        {
+          "title": "Reduzir o limite de memória da Sandbox e desativar aplicações prontas não usadas",
+          "steps": [
+            "Em Katvera → Definições, defina a memória da Sandbox para 4096 MB ou 2048 MB.",
+            "Desmarque as aplicações prontas de que não precisa."
+          ]
+        },
+        {
+          "title": "Esvaziar a Reciclagem e rever a pasta de dados do Katvera",
+          "steps": [
+            "Se já não precisar de perfis removidos, esvazie a Reciclagem do Windows.",
+            "Clique em \"Abrir pasta de dados\" nas Definições do Katvera para inspecionar o tamanho dos perfis e da cache."
+          ]
+        }
+      ],
+      "keywords": ["disco", "RAM", "memória", "CPU", "lento", "espaço", "Reciclagem", "desempenho"]
+    },
+    {
+      "id": "hotkey-tray-issue",
+      "categoryId": "setup",
+      "scope": "app",
+      "title": "A tecla de atalho de Arranque rápido (Ctrl + Alt + K) ou o ícone na área de notificação não funciona",
+      "summary": "Premir Ctrl + Alt + K não faz nada ou o ícone do Katvera na área de notificação não está visível.",
+      "outcome": "O arranque rápido por teclado ou o acesso pela área de notificação fica indisponível.",
+      "causes": [
+        "As opções de área de notificação ou tecla de atalho estão desativadas em Katvera Definições → Ambiente de trabalho.",
+        "Outra aplicação (NVIDIA, AMD, ferramenta de captura de ecrã, etc.) já registou Ctrl + Alt + K.",
+        "O Windows 11 ocultou o ícone no menu de ícones ocultos (^)."
+      ],
+      "solutions": [
+        {
+          "title": "Ativar a área de notificação e a tecla de atalho nas Definições do Katvera",
+          "steps": [
+            "Vá a Katvera → Definições → Ambiente de trabalho.",
+            "Ative o ícone na área de notificação e a tecla de atalho de arranque rápido Ctrl + Alt + K."
+          ]
+        },
+        {
+          "title": "Resolver conflitos de atalho e afixar o ícone na barra de tarefas",
+          "steps": [
+            "Se o Katvera indicar que o atalho já está ocupado, altere ou desative esse atalho na aplicação em conflito e volte a ativar a opção no Katvera.",
+            "Arraste o ícone do Katvera do menu de ícones ocultos (^) diretamente para a barra de tarefas para o manter sempre visível."
+          ]
+        }
+      ],
+      "keywords": ["Ctrl+Alt+K", "tecla de atalho", "atalho", "área de notificação", "arranque rápido", "conflito"]
+    },
+    {
+      "id": "update-check-failed",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "A verificação de atualizações falha ou o instalador transferido não pode ser verificado",
+      "summary": "Procurar atualizações em Acerca falha ou mostra \"Não foi possível verificar a atualização transferida\".",
+      "outcome": "A atualização automática na aplicação não é concluída.",
+      "causes": [
+        "O PC está offline ou uma firewall/proxy empresarial bloqueia a API / Releases do GitHub.",
+        "A transferência foi interrompida e falhou na verificação de integridade."
+      ],
+      "solutions": [
+        {
+          "title": "Verificar o acesso à Internet e tentar novamente",
+          "steps": [
+            "Verifique se consegue abrir github.com/conquERROR76/Katvera/releases no navegador.",
+            "Clique novamente em \"Procurar atualizações\" em Katvera → Acerca."
+          ]
+        },
+        {
+          "title": "Transferir e instalar manualmente a versão mais recente",
+          "steps": [
+            "Transfira o ficheiro Katvera-Setup-*.exe mais recente diretamente a partir das Releases do GitHub.",
+            "Feche o Katvera (incluindo o ícone na área de notificação) e execute o instalador; os seus perfis e definições são mantidos."
+          ]
+        }
+      ],
+      "keywords": ["atualização", "verificar", "GitHub", "falha na transferência", "releases"]
+    },
+    {
+      "id": "language-mixed-text",
+      "categoryId": "setup",
+      "scope": "both",
+      "title": "Alterei o idioma mas alguns erros do sistema ou entradas do menu de contexto continuam no idioma antigo",
+      "summary": "O Katvera mudou de idioma, mas certas mensagens de erro ou itens do menu do Explorador mantêm-se no idioma anterior.",
+      "outcome": "Aparecem textos em idiomas misturados em alguns locais.",
+      "causes": [
+        "Mensagens de erro de baixo nível devolvidas diretamente pelo Windows ou por aplicações de terceiros usam o idioma de apresentação do Windows.",
+        "O Explorador de Ficheiros do Windows pode manter em cache as etiquetas do menu de contexto."
+      ],
+      "solutions": [
+        {
+          "title": "Atualizar as etiquetas do menu de contexto nas Definições",
+          "steps": [
+            "Confirme que o seu idioma preferido está selecionado em Katvera → Definições.",
+            "Desative e volte a ativar a caixa do menu de contexto para que o Katvera atualize as etiquetas do registo no novo idioma."
+          ]
+        },
+        {
+          "title": "Reiniciar o Katvera completamente",
+          "steps": [
+            "Saia do Katvera através da área de notificação e volte a abri-lo."
+          ]
+        }
+      ],
+      "keywords": ["idioma", "tradução", "botão direito", "misturado", "Português", "Inglês", "Turco"]
+    }
+  ]
+}

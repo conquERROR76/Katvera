@@ -367,4 +367,31 @@ Stellen Sie nur Sicherungen wieder her, denen Sie vertrauen.</sys:String>
   <sys:String x:Key="Clone_Create">Klonen</sys:String>
   <sys:String x:Key="Clones_OpenSandbox">Sandbox öffnen</sys:String>
 
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">Hilfe</sys:String>
+  <sys:String x:Key="Help_Title">Hilfe &amp; Fehlerbehebung</sys:String>
+  <sys:String x:Key="Help_Subtitle">App- und Windows-Probleme, ihre Auswirkungen und mehrere Schritt-für-Schritt-Lösungen — vollständig offline.</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">Integrierter Offline-Leitfaden</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">Nach Problem, Fehlercode (z. B. 0x8007, BIOS, DPAPI, Netzwerk, Klon) suchen…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">Suche leeren</sys:String>
+  <sys:String x:Key="Help_ExpandAll">Alle aufklappen</sys:String>
+  <sys:String x:Key="Help_CollapseAll">Alle einklappen</sys:String>
+  <sys:String x:Key="Help_CategoryAll">Alle</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} Themen</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">Keine passenden Themen gefunden</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">Versuchen Sie andere Suchbegriffe (z. B. Sandbox, BIOS, Internet, Hyper-V) oder setzen Sie den Filter zurück.</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">Was passiert? (Auswirkung)</sys:String>
+  <sys:String x:Key="Help_CausesLabel">Mögliche Ursachen</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">Lösungswege</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">Lösung {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">{0} Lösungen</sys:String>
+  <sys:String x:Key="Help_CopyCommand">Kopieren</sys:String>
+  <sys:String x:Key="Help_Copied">Kopiert</sys:String>
+  <sys:String x:Key="Help_FooterTitle">Ist Ihr Problem hier nicht aufgeführt?</sys:String>
+  <sys:String x:Key="Help_FooterBody">Melden Sie den Fehlercode oder die Schritte über GitHub Issues, damit wir es beheben und im Leitfaden ergänzen können.</sys:String>
+  <sys:String x:Key="Help_ReportIssue">Problem melden</sys:String>
+
 </ResourceDictionary>

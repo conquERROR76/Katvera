@@ -367,4 +367,31 @@ Yalnızca güvendiğiniz bir yedeği geri yükleyin.</sys:String>
   <sys:String x:Key="Clone_Create">Klonla</sys:String>
   <sys:String x:Key="Clones_OpenSandbox">Sandbox aç</sys:String>
 
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">Yardım</sys:String>
+  <sys:String x:Key="Help_Title">Yardım ve Sorun Giderme</sys:String>
+  <sys:String x:Key="Help_Subtitle">Uygulama ve Windows tarafında yaşanabilecek sorunlar, olası sonuçları ve birden fazla çözüm yolu — tamamen çevrimdışı.</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">İnternetsiz yerleşik rehber</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">Sorun, hata kodu (örn. 0x8007, BIOS, DPAPI, ağ, klon) veya belirti arayın…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">Aramayı temizle</sys:String>
+  <sys:String x:Key="Help_ExpandAll">Tümünü aç</sys:String>
+  <sys:String x:Key="Help_CollapseAll">Tümünü kapat</sys:String>
+  <sys:String x:Key="Help_CategoryAll">Tümü</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} konu</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">Eşleşen konu bulunamadı</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">Farklı anahtar kelimeler deneyin (örneğin: sandbox, BIOS, internet, klon, Hyper-V) veya kategori filtresini temizleyin.</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">Ne olur? (Sonuç)</sys:String>
+  <sys:String x:Key="Help_CausesLabel">Olası nedenler</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">Çözüm yolları</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">Çözüm {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">{0} çözüm</sys:String>
+  <sys:String x:Key="Help_CopyCommand">Kopyala</sys:String>
+  <sys:String x:Key="Help_Copied">Kopyalandı</sys:String>
+  <sys:String x:Key="Help_FooterTitle">Yaşadığınız sorun bu rehberde yok mu?</sys:String>
+  <sys:String x:Key="Help_FooterBody">Hata kodunu veya yaşadığınız adımı GitHub Issues üzerinden iletin; bir sonraki sürümde hem düzeltelim hem rehbere ekleyelim.</sys:String>
+  <sys:String x:Key="Help_ReportIssue">Sorun bildir</sys:String>
+
 </ResourceDictionary>

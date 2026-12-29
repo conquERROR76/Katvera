@@ -1,0 +1,397 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Common / App -->
+  <sys:String x:Key="App_Name">Katvera</sys:String>
+  <sys:String x:Key="App_Subtitle">Gerenciador independente de perfis e ambientes</sys:String>
+  <sys:String x:Key="Common_Cancel">Cancelar</sys:String>
+  <sys:String x:Key="Common_Save">Salvar</sys:String>
+  <sys:String x:Key="Common_Create">Criar</sys:String>
+  <sys:String x:Key="Common_Close">Fechar</sys:String>
+  <sys:String x:Key="Common_Back">Voltar</sys:String>
+  <sys:String x:Key="Common_Continue">Continuar</sys:String>
+  <sys:String x:Key="Common_Retry">Tentar novamente</sys:String>
+  <sys:String x:Key="Common_Browse">Procurar…</sys:String>
+  <sys:String x:Key="Common_Add">Adicionar</sys:String>
+  <sys:String x:Key="Common_Remove">Remover</sys:String>
+  <sys:String x:Key="Common_Delete">Excluir</sys:String>
+  <sys:String x:Key="Common_Dismiss">Dispensar</sys:String>
+  <sys:String x:Key="Common_Loading">Carregando…</sys:String>
+  <sys:String x:Key="Common_None">(Nenhum)</sys:String>
+  <sys:String x:Key="Template_UseDefault">Usar modelo padrão</sys:String>
+
+  <!-- Window Chrome Automation -->
+  <sys:String x:Key="Chrome_Minimize">Minimizar</sys:String>
+  <sys:String x:Key="Chrome_Maximize">Maximizar</sys:String>
+  <sys:String x:Key="Chrome_Restore">Restaurar</sys:String>
+  <sys:String x:Key="Chrome_Close">Fechar</sys:String>
+
+  <!-- Navigation -->
+  <sys:String x:Key="Nav_Clones">Clones</sys:String>
+  <sys:String x:Key="Nav_Designer">Designer de Ambientes</sys:String>
+  <sys:String x:Key="Nav_Settings">Configurações</sys:String>
+  <sys:String x:Key="Nav_About">Sobre</sys:String>
+
+  <!-- Methods / Compatibility / Severity / Theme -->
+  <sys:String x:Key="Method_LightProfile">Clone leve</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">Clone de sandbox persistente</sys:String>
+  <sys:String x:Key="Method_WindowsSandbox">Sandbox completa</sys:String>
+
+  <sys:String x:Key="Compat_Verified">Verificado</sys:String>
+  <sys:String x:Key="Compat_Partial">Suporte parcial</sys:String>
+  <sys:String x:Key="Compat_Unverified">Não verificado</sys:String>
+  <sys:String x:Key="Compat_Unsupported">Não suportado</sys:String>
+  <sys:String x:Key="Compat_Unknown">Desconhecido</sys:String>
+
+  <sys:String x:Key="Severity_Info">Informação</sys:String>
+  <sys:String x:Key="Severity_Warning">Aviso</sys:String>
+  <sys:String x:Key="Severity_Error">Erro</sys:String>
+
+  <sys:String x:Key="Theme_System">Sistema</sys:String>
+  <sys:String x:Key="Theme_Dark">Escuro</sys:String>
+  <sys:String x:Key="Theme_Light">Claro</sys:String>
+
+  <!-- Clones Screen -->
+  <sys:String x:Key="Clones_Title">Clones</sys:String>
+  <sys:String x:Key="Clones_Subtitle">Abra aplicativos lado a lado com perfis separados</sys:String>
+  <sys:String x:Key="Clones_NewButton">Novo clone</sys:String>
+  <sys:String x:Key="Clones_EmptyTitle">Ainda não há perfis de clone</sys:String>
+  <sys:String x:Key="Clones_EmptyBody">Crie um novo clone para abrir um aplicativo com sua própria pasta de perfil ou dentro da Windows Sandbox.</sys:String>
+  <sys:String x:Key="Clones_LoadError">Não foi possível carregar os perfis.</sys:String>
+  <sys:String x:Key="Clones_StateRunning">Em execução</sys:String>
+  <sys:String x:Key="Clones_StateStopped">Parado</sys:String>
+  <sys:String x:Key="Clones_NeverOpened">Nunca aberto</sys:String>
+  <sys:String x:Key="Clones_LastOpenedPrefix">Última abertura: {0}</sys:String>
+  <sys:String x:Key="Clones_SessionKept">Login mantido ao fechar</sys:String>
+  <sys:String x:Key="Clones_SessionReset">Redefinido ao fechar</sys:String>
+  <sys:String x:Key="Clones_SessionUnavailable">Ainda não disponível</sys:String>
+  <sys:String x:Key="Clones_ActionOpen">Abrir</sys:String>
+  <sys:String x:Key="Clones_ActionOpening">Abrindo…</sys:String>
+  <sys:String x:Key="Clones_ActionEdit">Editar</sys:String>
+  <sys:String x:Key="Clones_ActionShortcut">Criar atalho na área de trabalho</sys:String>
+  <sys:String x:Key="Clones_ShortcutDisabledDataRoot">Atalhos na área de trabalho não ficam disponíveis ao usar uma pasta de dados personalizada (--data-root).</sys:String>
+  <sys:String x:Key="Clones_ActionRemove">Remover</sys:String>
+  <sys:String x:Key="Clones_ShortcutCreated">Atalho criado na área de trabalho: {0}</sys:String>
+  <sys:String x:Key="Clones_LaunchFailedTitle">Não foi possível iniciar o perfil</sys:String>
+  <sys:String x:Key="Clones_ProfileNotFound">O perfil solicitado não foi encontrado ({0}).</sys:String>
+  <sys:String x:Key="Clones_InvalidGuid">Identificador de perfil inválido: {0}</sys:String>
+
+  <!-- Remove Profile Dialog -->
+  <sys:String x:Key="RemoveDialog_Title">Remover perfil</sys:String>
+  <sys:String x:Key="RemoveDialog_Message">"{0}" será removido da lista do Katvera. Se deixar a caixa desmarcada, a pasta do perfil permanece no disco.</sys:String>
+  <sys:String x:Key="RemoveDialog_DeleteDataCheck">Também mover a pasta de dados do perfil para a Lixeira</sys:String>
+  <sys:String x:Key="RemoveDialog_DataPathLabel">Pasta de dados: {0}</sys:String>
+  <sys:String x:Key="RemoveDialog_Confirm">Remover</sys:String>
+
+  <!-- Edit Profile Dialog -->
+  <sys:String x:Key="EditDialog_Title">Editar perfil</sys:String>
+  <sys:String x:Key="EditDialog_NameLabel">Nome do perfil</sys:String>
+  <sys:String x:Key="EditDialog_BadgeLabel">Texto do selo (até 2 caracteres)</sys:String>
+  <sys:String x:Key="EditDialog_ColorLabel">Cor</sys:String>
+  <sys:String x:Key="EditDialog_HexLabel">Cor hexadecimal (#RRGGBB)</sys:String>
+  <sys:String x:Key="EditDialog_MethodLabel">Método de isolamento</sys:String>
+  <sys:String x:Key="EditDialog_TemplateLabel">Modelo de sandbox</sys:String>
+  <sys:String x:Key="EditDialog_NameRequired">O nome do perfil não pode ficar vazio.</sys:String>
+  <sys:String x:Key="EditDialog_InvalidColor">Digite uma cor hexadecimal válida (ex.: #FFDD00).</sys:String>
+  <sys:String x:Key="EditDialog_CurrentTag">Atual</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeWarning">Este perfil está configurado como Sandbox completa. Mudar para um método mais fraco remove o limite de segurança.</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeConfirm">Confirmo que desejo sair do isolamento de Sandbox completa</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeRequired">Marque a caixa de confirmação antes de sair da Sandbox completa.</sys:String>
+
+  <!-- Unsaved Changes Dialog -->
+  <sys:String x:Key="UnsavedDialog_Title">Alterações não salvas</sys:String>
+  <sys:String x:Key="UnsavedDialog_Message">O modelo "{0}" tem alterações não salvas. Deseja salvar antes de continuar?</sys:String>
+  <sys:String x:Key="UnsavedDialog_Save">Salvar</sys:String>
+  <sys:String x:Key="UnsavedDialog_DontSave">Não salvar</sys:String>
+
+  <!-- New Clone Flow -->
+  <sys:String x:Key="NewClone_Title">Novo clone</sys:String>
+  <sys:String x:Key="NewClone_Step1">1. Escolher aplicativo</sys:String>
+  <sys:String x:Key="NewClone_Step2">2. Revisar recomendação</sys:String>
+  <sys:String x:Key="NewClone_Step3">3. Criar</sys:String>
+  <sys:String x:Key="NewClone_Step1Heading">Qual aplicativo você deseja abrir?</sys:String>
+  <sys:String x:Key="NewClone_Step1Hint">Os aplicativos detectados neste PC são listados abaixo, ou você pode procurar qualquer arquivo .exe.</sys:String>
+  <sys:String x:Key="NewClone_BrowseExe">Procurar arquivo .exe…</sys:String>
+  <sys:String x:Key="NewClone_DetectingApps">Verificando aplicativos instalados…</sys:String>
+  <sys:String x:Key="NewClone_NoDetectedApps">Nenhum aplicativo do catálogo foi encontrado neste PC. Você pode procurar um arquivo .exe manualmente.</sys:String>
+  <sys:String x:Key="NewClone_ChangeApp">Trocar aplicativo</sys:String>
+  <sys:String x:Key="NewClone_Evaluating">Preparando recomendação…</sys:String>
+  <sys:String x:Key="NewClone_CompatLabel">Status de compatibilidade:</sys:String>
+  <sys:String x:Key="NewClone_TestedVersionsLabel">Versões testadas:</sys:String>
+  <sys:String x:Key="NewClone_ReasonLabel">Motivo da recomendação</sys:String>
+  <sys:String x:Key="NewClone_UncertaintyLabel">Nota de incerteza</sys:String>
+  <sys:String x:Key="NewClone_MethodOptionsTitle">Método de isolamento</sys:String>
+  <sys:String x:Key="NewClone_RecommendedTag">Recomendado</sys:String>
+  <sys:String x:Key="NewClone_UnavailableTag">Indisponível</sys:String>
+  <sys:String x:Key="NewClone_TemplatePickerLabel">Modelo da Windows Sandbox</sys:String>
+  <sys:String x:Key="NewClone_Step3Heading">Dê um nome ao perfil e escolha o selo</sys:String>
+  <sys:String x:Key="NewClone_BeforeCreateTitle">Antes de criar</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionKept">O login é mantido ao fechar. Os dados do perfil do aplicativo são salvos em uma pasta separada.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionReset">O login não é mantido ao fechar. A Windows Sandbox redefine todas as sessões e alterações ao ser fechada.</sys:String>
+  <sys:String x:Key="NewClone_NoticeLightBoundary">Um clone leve não é um limite de segurança. Ele apenas inicia o aplicativo com uma pasta de perfil separada.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSharesSignIn">Aviso: este aplicativo pode salvar dados de login fora da pasta de perfil. As contas podem não ficar separadas.</sys:String>
+  <sys:String x:Key="NewClone_PickExeTitle">Selecionar aplicativo (.exe)</sys:String>
+
+  <!-- Environment Designer Screen -->
+  <sys:String x:Key="Designer_Title">Designer de Ambientes</sys:String>
+  <sys:String x:Key="Designer_Subtitle">Configure e valide modelos de sandbox reutilizáveis</sys:String>
+  <sys:String x:Key="Designer_TemplatesHeading">Modelos</sys:String>
+  <sys:String x:Key="Designer_NewTemplate">Novo</sys:String>
+  <sys:String x:Key="Designer_Import">Importar</sys:String>
+  <sys:String x:Key="Designer_Export">Exportar</sys:String>
+  <sys:String x:Key="Designer_MoreActions">Mais ações</sys:String>
+  <sys:String x:Key="Designer_BuiltInBadge">Integrado</sys:String>
+  <sys:String x:Key="Designer_DefaultBadge">Padrão</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">Não salvo</sys:String>
+  <sys:String x:Key="Designer_BuiltInNotice">Modelos integrados são somente leitura. Duplique para editar.</sys:String>
+  <sys:String x:Key="Designer_DuplicateToEdit">Duplicar para editar</sys:String>
+  <sys:String x:Key="Designer_SetAsDefault">Definir como padrão</sys:String>
+  <sys:String x:Key="Designer_IsDefault">Modelo padrão</sys:String>
+  <sys:String x:Key="Designer_TestInSandbox">Testar na sandbox</sys:String>
+  <sys:String x:Key="Designer_TestingSandbox">Preparando…</sys:String>
+  <sys:String x:Key="Designer_TestDisabledIssues">Corrija os erros de validação bloqueantes antes de testar na sandbox.</sys:String>
+  <sys:String x:Key="Designer_InvalidPositiveNumber">Deixe em branco ou digite um número inteiro maior que zero.</sys:String>
+  <sys:String x:Key="Designer_EmptySelection">Selecione um modelo da lista ou crie um novo.</sys:String>
+  <sys:String x:Key="Designer_SavedNotice">Modelo salvo.</sys:String>
+  <sys:String x:Key="Designer_ExportedNotice">Modelo exportado: {0}</sys:String>
+  <sys:String x:Key="Designer_ImportedNotice">Modelo importado.</sys:String>
+  <sys:String x:Key="Designer_SandboxLaunched">Windows Sandbox iniciada.</sys:String>
+  <sys:String x:Key="Designer_DeleteTitle">Excluir modelo</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirm">Excluir o modelo "{0}"?</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirmWithProfiles">Excluir o modelo "{0}"? Atualmente, {1} perfil(is) usam este modelo.</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameTr">Yeni şablon</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameEn">New template</sys:String>
+
+  <!-- Designer Editor Fields -->
+  <sys:String x:Key="Designer_SectionGeneral">Geral</sys:String>
+  <sys:String x:Key="Designer_NameTr">Nome (Turco)</sys:String>
+  <sys:String x:Key="Designer_NameEn">Nome (Inglês)</sys:String>
+  <sys:String x:Key="Designer_DescTr">Descrição (Turco)</sys:String>
+  <sys:String x:Key="Designer_DescEn">Descrição (Inglês)</sys:String>
+  <sys:String x:Key="Designer_Version">Versão</sys:String>
+  <sys:String x:Key="Designer_Method">Método</sys:String>
+
+  <sys:String x:Key="Designer_SectionSystem">Recursos e sistema</sys:String>
+  <sys:String x:Key="Designer_MemoryMB">Limite de memória (MB, opcional)</sys:String>
+  <sys:String x:Key="Designer_CpuCount">Quantidade de CPUs (opcional)</sys:String>
+  <sys:String x:Key="Designer_Theme">Tema</sys:String>
+  <sys:String x:Key="Designer_Language">Tag de idioma (ex.: pt-BR, em branco para manter)</sys:String>
+
+  <sys:String x:Key="Designer_SectionPermissions">Permissões e hardware</sys:String>
+  <sys:String x:Key="Designer_Networking">Rede</sys:String>
+  <sys:String x:Key="Designer_Clipboard">Compartilhamento da área de transferência</sys:String>
+  <sys:String x:Key="Designer_Camera">Acesso à câmera</sys:String>
+  <sys:String x:Key="Designer_Microphone">Acesso ao microfone</sys:String>
+  <sys:String x:Key="Designer_VirtualGpu">GPU virtual (vGPU)</sys:String>
+  <sys:String x:Key="Designer_Persistent">Preferência de ambiente persistente</sys:String>
+
+  <sys:String x:Key="Designer_SectionDependencies">Dependências</sys:String>
+  <sys:String x:Key="Designer_CustomDependencyHint">ID de dependência personalizada</sys:String>
+
+  <sys:String x:Key="Designer_SectionFeatures">Recursos do Windows</sys:String>
+  <sys:String x:Key="Designer_FeaturePlaceholder">Nome do recurso (ex.: Containers)</sys:String>
+
+  <sys:String x:Key="Designer_SectionApps">Aplicativos instaladores</sys:String>
+  <sys:String x:Key="Designer_AppName">Nome do aplicativo</sys:String>
+  <sys:String x:Key="Designer_InstallerPath">Caminho do instalador</sys:String>
+  <sys:String x:Key="Designer_InstallerArgs">Argumentos de instalação silenciosa</sys:String>
+  <sys:String x:Key="Designer_InstallerArgsHint">Digite um argumento por linha (caminhos com espaços são preservados).</sys:String>
+  <sys:String x:Key="Designer_AddApp">Adicionar aplicativo</sys:String>
+  <sys:String x:Key="Designer_NoApps">Nenhum aplicativo instalador adicionado.</sys:String>
+
+  <sys:String x:Key="Designer_SectionFolders">Pastas compartilhadas</sys:String>
+  <sys:String x:Key="Designer_HostFolder">Caminho da pasta no host</sys:String>
+  <sys:String x:Key="Designer_ReadOnly">Somente leitura</sys:String>
+  <sys:String x:Key="Designer_AddFolder">Adicionar pasta</sys:String>
+  <sys:String x:Key="Designer_NoFolders">Nenhuma pasta compartilhada adicionada.</sys:String>
+  <sys:String x:Key="Designer_GeneralIssuesTitle">Notas de validação</sys:String>
+  <sys:String x:Key="Designer_PickImportTitle">Selecionar arquivo de modelo (.json)</sys:String>
+  <sys:String x:Key="Designer_PickExportTitle">Exportar modelo</sys:String>
+  <sys:String x:Key="Designer_PickFolderTitle">Selecionar pasta compartilhada</sys:String>
+  <sys:String x:Key="Designer_PickInstallerTitle">Selecionar instalador</sys:String>
+
+  <!-- Import Preview Dialog -->
+  <sys:String x:Key="ImportDialog_Title">Pré-visualização da importação de modelo</sys:String>
+  <sys:String x:Key="ImportDialog_ReplacesWarning">Já existe um modelo com este ID. A importação irá substituí-lo.</sys:String>
+  <sys:String x:Key="ImportDialog_NewTemplateInfo">Será adicionado como um novo modelo do usuário.</sys:String>
+  <sys:String x:Key="ImportDialog_ChangesHeading">Alterações</sys:String>
+  <sys:String x:Key="ImportDialog_NoChanges">Nenhuma alteração de configuração listada.</sys:String>
+  <sys:String x:Key="ImportDialog_IssuesHeading">Resultados da validação</sys:String>
+  <sys:String x:Key="ImportDialog_NoIssues">Nenhum problema de validação encontrado.</sys:String>
+  <sys:String x:Key="ImportDialog_BlockedNotice">Este modelo não pode ser importado porque contém erros de validação.</sys:String>
+  <sys:String x:Key="ImportDialog_Confirm">Importar</sys:String>
+  <sys:String x:Key="ImportDialog_ColSetting">Configuração</sys:String>
+  <sys:String x:Key="ImportDialog_ColBefore">Antes</sys:String>
+  <sys:String x:Key="ImportDialog_ColAfter">Depois</sys:String>
+
+  <!-- Settings Screen -->
+  <sys:String x:Key="Settings_Title">Configurações</sys:String>
+  <sys:String x:Key="Settings_Subtitle">Idioma, modelo padrão e pasta de dados</sys:String>
+  <sys:String x:Key="Settings_LanguageLabel">Idioma do aplicativo</sys:String>
+  <sys:String x:Key="Settings_LanguageHint">Aplica-se imediatamente sem precisar reiniciar.</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateLabel">Modelo de sandbox padrão</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateHint">Pré-selecionado ao criar novos clones de sandbox completa.</sys:String>
+  <sys:String x:Key="Settings_DataFolderLabel">Localização da pasta de dados</sys:String>
+  <sys:String x:Key="Settings_DataFolderHint">Perfis, configurações e modelos do usuário são armazenados aqui.</sys:String>
+  <sys:String x:Key="Settings_OpenFolder">Abrir pasta</sys:String>
+  <sys:String x:Key="Settings_Saved">Configurações salvas.</sys:String>
+
+  <!-- About Screen -->
+  <sys:String x:Key="About_Title">Sobre</sys:String>
+  <sys:String x:Key="About_Description">O Katvera facilita abrir aplicativos do Windows lado a lado com perfis separados e criar ambientes de sandbox reutilizáveis.</sys:String>
+  <sys:String x:Key="About_VersionLabel">Versão</sys:String>
+  <sys:String x:Key="About_LinksTitle">Apoio e feedback</sys:String>
+  <sys:String x:Key="About_CoffeeTitle">Buy Me a Coffee</sys:String>
+  <sys:String x:Key="About_CoffeeDesc">Apoie o desenvolvimento pagando um café.</sys:String>
+  <sys:String x:Key="About_OpenLink">Abrir no navegador</sys:String>
+  <sys:String x:Key="About_IssuesTitle">Relatos de bugs e sugestões</sys:String>
+  <sys:String x:Key="About_IssuesDesc">Repositório do projeto para relatar bugs e sugerir recursos.</sys:String>
+  <sys:String x:Key="About_NotPublishedYet">Ainda não publicado</sys:String>
+
+  <!-- Error Dialog -->
+  <sys:String x:Key="ErrorDialog_DefaultTitle">Ocorreu um erro</sys:String>
+  <sys:String x:Key="ErrorDialog_ShowDetails">Detalhes técnicos</sys:String>
+  <sys:String x:Key="ErrorDialog_Unexpected">Ocorreu um erro inesperado.</sys:String>
+  <sys:String x:Key="Designer_Duplicate">Duplicar</sys:String>
+  <sys:String x:Key="Filter_Programs">Programas</sys:String>
+  <sys:String x:Key="Filter_AllFiles">Todos os arquivos</sys:String>
+
+  <sys:String x:Key="Method_PersistentVm">Máquina virtual persistente</sys:String>
+  <sys:String x:Key="Common_More">Mais ações</sys:String>
+  <sys:String x:Key="Clones_Restore">Restaurar backup</sys:String>
+  <sys:String x:Key="Clones_Copy">Copiar configurações</sys:String>
+  <sys:String x:Key="Clones_CopyName">{0} (cópia)</sys:String>
+  <sys:String x:Key="Clones_Backup">Fazer backup…</sys:String>
+  <sys:String x:Key="Clones_BackupDone">Backup salvo: {0}</sys:String>
+  <sys:String x:Key="Clones_RestoreDone">"{0}" foi restaurado.</sys:String>
+  <sys:String x:Key="Clones_OpenOutputs">Abrir pasta de saída</sys:String>
+  <sys:String x:Key="Clones_OutputsKept">A pasta de saída é mantida</sys:String>
+  <sys:String x:Key="Clones_OpenGroup">Abrir grupo</sys:String>
+  <sys:String x:Key="Clones_NoGroup">Sem grupo</sys:String>
+  <sys:String x:Key="Clones_GroupSandboxSkipped">{0}: ignorado, pois o Windows só permite abrir uma sandbox por vez.</sys:String>
+  <sys:String x:Key="Clones_VmCheckpoint">Criar ponto de verificação</sys:String>
+  <sys:String x:Key="Clones_VmCheckpointDone">Ponto de verificação criado.</sys:String>
+  <sys:String x:Key="Clones_VmRevert">Voltar ao último ponto de verificação…</sys:String>
+  <sys:String x:Key="Clones_VmRevertDone">A máquina virtual voltou ao último ponto de verificação.</sys:String>
+  <sys:String x:Key="Clones_VmRevertMessage">"{0}" voltará ao último ponto de verificação. Tudo o que foi alterado desde então será perdido permanentemente.</sys:String>
+  <sys:String x:Key="Clones_VmRevertConfirm">Voltar</sys:String>
+  <sys:String x:Key="Filter_Backup">Backup do Katvera</sys:String>
+  <sys:String x:Key="Filter_Iso">Imagem de instalação do Windows</sys:String>
+  <sys:String x:Key="Password_Label">Senha (pelo menos 8 caracteres)</sys:String>
+  <sys:String x:Key="Password_Repeat">Repetir senha</sys:String>
+  <sys:String x:Key="Password_Mismatch">As senhas não coincidem.</sys:String>
+  <sys:String x:Key="Password_TooShort">A senha precisa ter pelo menos 8 caracteres.</sys:String>
+  <sys:String x:Key="Backup_Title">Fazer backup do perfil</sys:String>
+  <sys:String x:Key="Backup_Message">O backup pode conter sessões conectadas, por isso é criptografado com uma senha. Sem a senha ele não pode ser aberto. Navegadores vinculam os logins à sua conta do Windows, portanto outro PC pode pedir que você entre novamente.</sys:String>
+  <sys:String x:Key="Backup_Confirm">Fazer backup</sys:String>
+  <sys:String x:Key="Restore_Title">Restaurar backup</sys:String>
+  <sys:String x:Key="Restore_Message">Digite a senha deste backup.</sys:String>
+  <sys:String x:Key="Restore_Confirm">Restaurar</sys:String>
+  <sys:String x:Key="Restore_Review" xml:space="preserve">"{0}" será adicionado como um novo perfil.
+
+Programa: {1}
+Argumentos extras: {2}
+
+Restaure apenas backups em que você confia.</sys:String>
+  <sys:String x:Key="Restore_ExeMissing">Este programa não foi encontrado neste PC. O perfil só abrirá depois que você o instalar.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmMessage">"{0}" será removido da lista do Katvera. A máquina virtual permanece no Gerenciador do Hyper-V, a menos que você marque a caixa.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmCheck">Excluir a máquina virtual e seu disco permanentemente</sys:String>
+  <sys:String x:Key="RemoveDialog_VmDetail">Tudo o que está dentro será excluído. Não vai para a Lixeira e não pode ser desfeito.</sys:String>
+  <sys:String x:Key="Field_Group">Grupo (opcional)</sys:String>
+  <sys:String x:Key="Field_GroupHint">Perfis no mesmo grupo são listados juntos e abrem com um clique.</sys:String>
+  <sys:String x:Key="Field_KeepOutput">Manter uma pasta de saída</sys:String>
+  <sys:String x:Key="Field_KeepOutputHint">A pasta "Katvera Çıktılar" na área de trabalho da sandbox permanece após fechar. Programas na sandbox podem gravar nela. Ela fica salva em Documents\Katvera.</sys:String>
+  <sys:String x:Key="Vm_Iso">Imagem de instalação do Windows (.iso)</sys:String>
+  <sys:String x:Key="Vm_Memory">Memória (MB)</sys:String>
+  <sys:String x:Key="Vm_Disk">Disco máximo (GB)</sys:String>
+  <sys:String x:Key="Vm_Network">Conectar à internet</sys:String>
+  <sys:String x:Key="Vm_Notice">Tudo é mantido ao fechar. A máquina virtual é separada do seu Windows. Você instala o Windows e o aplicativo dentro dela. Criar, abrir e pontos de verificação pedem aprovação de administrador a cada vez.</sys:String>
+  <sys:String x:Key="Vm_InvalidNumbers">Digite números para memória e disco.</sys:String>
+  <sys:String x:Key="Settings_DesktopLabel">Área de trabalho</sys:String>
+  <sys:String x:Key="Settings_Tray">Continuar em execução na área de notificação ao fechar</sys:String>
+  <sys:String x:Key="Settings_Hotkey">Ctrl+Alt+K exibe o menu de início rápido</sys:String>
+  <sys:String x:Key="Settings_HotkeyHint">Funciona apenas enquanto o Katvera estiver em execução.</sys:String>
+  <sys:String x:Key="Settings_HotkeyTaken">Outro programa já usa Ctrl+Alt+K.</sys:String>
+  <sys:String x:Key="Settings_FileMenu">Adicionar "Abrir no Katvera" e "Clonar com o Katvera" ao menu de contexto</sys:String>
+  <sys:String x:Key="Settings_FileMenuHint">Uma cópia do arquivo ou pasta abre em uma sandbox, e um programa inicia por conta própria. No Windows 11 aparece em "Mostrar mais opções".</sys:String>
+  <sys:String x:Key="Shell_OpenInSandbox">Abrir no Katvera</sys:String>
+  <sys:String x:Key="Settings_Updates">Verificar se há nova versão uma vez por dia</sys:String>
+  <sys:String x:Key="Settings_UpdatesHint">Conecta-se ao GitHub. Nada é instalado sem sua aprovação.</sys:String>
+  <sys:String x:Key="Update_Check">Verificar atualizações</sys:String>
+  <sys:String x:Key="Update_Desc">Novas versões vêm do repositório do projeto.</sys:String>
+  <sys:String x:Key="Update_None">Nenhuma nova versão encontrada.</sys:String>
+  <sys:String x:Key="Update_Available">A versão {0} está disponível.</sys:String>
+  <sys:String x:Key="Update_AvailableStatus">O Katvera {0} está disponível. Instale-o pela página Sobre.</sys:String>
+  <sys:String x:Key="Update_Install">Baixar e instalar</sys:String>
+  <sys:String x:Key="Update_Working">Processando…</sys:String>
+  <sys:String x:Key="Quick_Title">Início rápido</sys:String>
+  <sys:String x:Key="Quick_Empty">Ainda não há perfis.</sys:String>
+  <sys:String x:Key="Quick_OpenApp">Abrir Katvera</sys:String>
+  <sys:String x:Key="Quick_Exit">Sair</sys:String>
+  <sys:String x:Key="Settings_ReadyLabel">Prontos em toda sandbox</sys:String>
+  <sys:String x:Key="Settings_ReadyHint">Os aplicativos escolhidos são preparados uma vez em segundo plano. Depois disso, ficam na área de trabalho de cada sandbox sem instalação, mesmo sem rede. Eles não são instalados no seu PC e ocupam apenas espaço em disco. Logins não são mantidos.</sys:String>
+  <sys:String x:Key="Settings_ReadyDownloading">Preparando os aplicativos selecionados em segundo plano. Isso pode levar alguns minutos…</sys:String>
+  <sys:String x:Key="Settings_ReadyDone">Os aplicativos selecionados estão prontos em toda sandbox.</sys:String>
+  <sys:String x:Key="Settings_ReadyMissing">Alguns aplicativos não puderam ser preparados. Feche qualquer sandbox aberta e verifique sua conexão. O Katvera tentará novamente na próxima vez que iniciar.</sys:String>
+  <sys:String x:Key="Sandbox_AskTitle">Como a sandbox deve abrir?</sys:String>
+  <sys:String x:Key="Sandbox_AskMessage">Quais aplicativos ela deve ter?</sys:String>
+  <sys:String x:Key="Sandbox_WithApps">Com os aplicativos do Katvera</sys:String>
+  <sys:String x:Key="Sandbox_WithAppsHint">Chrome, LibreOffice, VLC, 7-Zip e os outros aplicativos selecionados em Configurações ficam prontos na área de trabalho.</sys:String>
+  <sys:String x:Key="Sandbox_Empty">Completamente vazia</sys:String>
+  <sys:String x:Key="Sandbox_EmptyHint">Apenas o Windows e o que o modelo adicionar.</sys:String>
+  <sys:String x:Key="Sandbox_ModeLabel">Modo</sys:String>
+  <sys:String x:Key="Sandbox_ModeCustom">Meu próprio modelo</sys:String>
+  <sys:String x:Key="Sandbox_Memory">Memória (RAM)</sys:String>
+  <sys:String x:Key="Sandbox_DontAsk">Não perguntar novamente</sys:String>
+  <sys:String x:Key="Sandbox_DontAskHint">Sua escolha é lembrada. Você pode alterá-la em Configurações.</sys:String>
+  <sys:String x:Key="Sandbox_Open">Abrir</sys:String>
+  <sys:String x:Key="Folders_Label">Pastas compartilhadas</sys:String>
+  <sys:String x:Key="Folders_Hint">No modo com pastas compartilhadas, a sandbox exibe essas pastas na área de trabalho.</sys:String>
+  <sys:String x:Key="Folders_Pick">Escolha uma pasta para compartilhar</sys:String>
+  <sys:String x:Key="Folders_Add">Adicionar pasta</sys:String>
+  <sys:String x:Key="Folders_Writable">Permitir alterações</sys:String>
+  <sys:String x:Key="Folders_WritableHint">Quando ativado, programas na sandbox podem alterar e excluir arquivos nesta pasta.</sys:String>
+  <sys:String x:Key="Settings_StartLabel">Quando uma sandbox abrir</sys:String>
+  <sys:String x:Key="Settings_StartHint">Cada sandbox pode abrir com os aplicativos do Katvera ou vazia.</sys:String>
+  <sys:String x:Key="Settings_StartAsk">Perguntar sempre</sys:String>
+  <sys:String x:Key="Settings_SandboxMode">Modo de uma sandbox vazia</sys:String>
+  <sys:String x:Key="Settings_FileMode">Modo para arquivos abertos pelo menu de contexto</sys:String>
+  <sys:String x:Key="Settings_MemoryHint">Aplica-se a todo modelo que não definir sua própria memória.</sys:String>
+  <sys:String x:Key="Shell_OpenArchive">Abrir arquivo compactado no Katvera</sys:String>
+  <sys:String x:Key="Shell_Clone">Clonar com o Katvera</sys:String>
+  <sys:String x:Key="Shell_CloneFolder">Clonar o aplicativo interno com o Katvera</sys:String>
+  <sys:String x:Key="Clone_Name">Nome do clone</sys:String>
+  <sys:String x:Key="Clone_Shortcut">Colocar um atalho na área de trabalho</sys:String>
+  <sys:String x:Key="Clone_OpenNow">Abrir ao criar</sys:String>
+  <sys:String x:Key="Clone_Create">Clonar</sys:String>
+  <sys:String x:Key="Clones_OpenSandbox">Abrir sandbox</sys:String>
+
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">Ajuda</sys:String>
+  <sys:String x:Key="Help_Title">Ajuda e Solução de Problemas</sys:String>
+  <sys:String x:Key="Help_Subtitle">Problemas do aplicativo e do Windows, seus efeitos e várias soluções passo a passo — totalmente offline.</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">Guia offline integrado</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">Buscar problema, código de erro (ex.: 0x8007, BIOS, DPAPI, rede, clone) ou sintoma…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">Limpar busca</sys:String>
+  <sys:String x:Key="Help_ExpandAll">Expandir tudo</sys:String>
+  <sys:String x:Key="Help_CollapseAll">Recolher tudo</sys:String>
+  <sys:String x:Key="Help_CategoryAll">Todos</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} tópicos</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">Nenhum tópico correspondente encontrado</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">Tente outras palavras-chave (ex.: sandbox, BIOS, internet, clone, Hyper-V) ou limpe o filtro de categoria.</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">O que acontece? (Resultado)</sys:String>
+  <sys:String x:Key="Help_CausesLabel">Possíveis causas</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">Soluções</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">Solução {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">{0} soluções</sys:String>
+  <sys:String x:Key="Help_CopyCommand">Copiar</sys:String>
+  <sys:String x:Key="Help_Copied">Copiado</sys:String>
+  <sys:String x:Key="Help_FooterTitle">Seu problema não está listado aqui?</sys:String>
+  <sys:String x:Key="Help_FooterBody">Compartilhe o código de erro ou os passos no GitHub Issues para corrigirmos e adicionarmos ao guia integrado.</sys:String>
+  <sys:String x:Key="Help_ReportIssue">Relatar um problema</sys:String>
+
+</ResourceDictionary>

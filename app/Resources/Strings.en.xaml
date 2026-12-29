@@ -367,4 +367,31 @@ Restore only backups you trust.</sys:String>
   <sys:String x:Key="Clone_Create">Clone</sys:String>
   <sys:String x:Key="Clones_OpenSandbox">Open sandbox</sys:String>
 
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">Help</sys:String>
+  <sys:String x:Key="Help_Title">Help &amp; Troubleshooting</sys:String>
+  <sys:String x:Key="Help_Subtitle">App and Windows issues, their outcomes, and multiple step-by-step solutions — completely offline.</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">Built-in offline guide</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">Search issue, error code (e.g. 0x8007, BIOS, DPAPI, network, clone), or symptom…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">Clear search</sys:String>
+  <sys:String x:Key="Help_ExpandAll">Expand all</sys:String>
+  <sys:String x:Key="Help_CollapseAll">Collapse all</sys:String>
+  <sys:String x:Key="Help_CategoryAll">All</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} topics</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">No matching topics found</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">Try different keywords (e.g. sandbox, BIOS, internet, clone, Hyper-V) or clear the category filter.</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">What happens? (Outcome)</sys:String>
+  <sys:String x:Key="Help_CausesLabel">Possible causes</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">Solutions</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">Solution {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">{0} solutions</sys:String>
+  <sys:String x:Key="Help_CopyCommand">Copy</sys:String>
+  <sys:String x:Key="Help_Copied">Copied</sys:String>
+  <sys:String x:Key="Help_FooterTitle">Is your issue not listed here?</sys:String>
+  <sys:String x:Key="Help_FooterBody">Share the error code or steps on GitHub Issues so we can fix it and add it to the built-in guide.</sys:String>
+  <sys:String x:Key="Help_ReportIssue">Report an issue</sys:String>
+
 </ResourceDictionary>

@@ -414,6 +414,7 @@ public partial class App : Application
             "new" => AppPage.NewClone,
             "designer" => AppPage.Designer,
             "settings" => AppPage.Settings,
+            "help" => AppPage.Help,
             "about" => AppPage.About,
             _ => AppPage.Clones
         };

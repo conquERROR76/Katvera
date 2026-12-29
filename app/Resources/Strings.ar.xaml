@@ -367,4 +367,31 @@
   <sys:String x:Key="Clone_Create">استنساخ</sys:String>
   <sys:String x:Key="Clones_OpenSandbox">فتح بيئة معزولة</sys:String>
 
+  <!-- Help & Troubleshooting -->
+  <sys:String x:Key="Nav_Help">المساعدة</sys:String>
+  <sys:String x:Key="Help_Title">المساعدة واستكشاف الأخطاء</sys:String>
+  <sys:String x:Key="Help_Subtitle">مشكلات التطبيق ونظام Windows ونتائجها وحلول متعددة خطوة بخطوة — دون اتصال بالإنترنت.</sys:String>
+  <sys:String x:Key="Help_OfflineBadge">دليل مدمج دون إنترنت</sys:String>
+  <sys:String x:Key="Help_SearchPlaceholder">ابحث عن مشكلة أو رمز خطأ (مثل 0x8007 أو BIOS أو DPAPI أو الشبكة)…</sys:String>
+  <sys:String x:Key="Help_ClearSearch">مسح البحث</sys:String>
+  <sys:String x:Key="Help_ExpandAll">توسيع الكل</sys:String>
+  <sys:String x:Key="Help_CollapseAll">طي الكل</sys:String>
+  <sys:String x:Key="Help_CategoryAll">الكل</sys:String>
+  <sys:String x:Key="Help_ResultCount">{0} / {1} موضوع</sys:String>
+  <sys:String x:Key="Help_NoResultsTitle">لم يتم العثور على موضوعات مطابقة</sys:String>
+  <sys:String x:Key="Help_NoResultsBody">جرّب كلمات بحث أخرى (مثل sandbox أو BIOS أو internet أو Hyper-V) أو امسح التصفية.</sys:String>
+  <sys:String x:Key="Help_ScopeApp">Katvera</sys:String>
+  <sys:String x:Key="Help_ScopeWindows">Windows</sys:String>
+  <sys:String x:Key="Help_ScopeBoth">Katvera + Windows</sys:String>
+  <sys:String x:Key="Help_OutcomeLabel">ماذا يحدث؟ (النتيجة)</sys:String>
+  <sys:String x:Key="Help_CausesLabel">الأسباب المحتملة</sys:String>
+  <sys:String x:Key="Help_SolutionsLabel">طرق الحل</sys:String>
+  <sys:String x:Key="Help_SolutionNumber">الحل {0}</sys:String>
+  <sys:String x:Key="Help_SolutionCount">{0} حلول</sys:String>
+  <sys:String x:Key="Help_CopyCommand">نسخ</sys:String>
+  <sys:String x:Key="Help_Copied">تم النسخ</sys:String>
+  <sys:String x:Key="Help_FooterTitle">هل مشكلتك غير مدرجة هنا؟</sys:String>
+  <sys:String x:Key="Help_FooterBody">شارك رمز الخطأ أو الخطوات عبر GitHub Issues لنتمكن من إصلاحها وإضافتها إلى الدليل المدمج.</sys:String>
+  <sys:String x:Key="Help_ReportIssue">الإبلاغ عن مشكلة</sys:String>
+
 </ResourceDictionary>
