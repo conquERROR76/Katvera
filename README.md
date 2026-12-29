@@ -193,3 +193,9 @@ dotnet test tests --filter "Category!=RecycleBin"
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-bykyo-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=FFDD00&labelColor=0D0D0F)](https://buymeacoffee.com/bykyo)
 
 </div>
+
+---
+
+## Marka ve Logo Hakları
+
+**`Katvera`** ve **`bykyo.`** marka adları, logoları, resmi uygulama ikonları ve görsel kimlik varlıkları yazılım lisanslarından bağımsızdır ve tüm hakları saklıdır (bykyo.). Değiştirilmiş dağıtımlarda resmi marka varlıkları kullanılmamalıdır. Ayrıntılar için [BRAND_NOTICE.md](BRAND_NOTICE.md) ve [TRADEMARKS.md](TRADEMARKS.md) dosyalarına bakın.
