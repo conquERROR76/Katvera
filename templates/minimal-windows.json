@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "minimal-windows",
   "name": {
-    "tr": "Minimal Windows",
-    "en": "Minimal Windows"
+    "tr": "Tam izole",
+    "en": "Fully isolated"
   },
   "description": {
     "tr": "Ağ, pano, kamera, mikrofon ve sanal GPU kapalı temiz bir Windows Sandbox ortamı. Kapatıldığında tüm değişiklikler silinir.",
@@ -16,7 +16,7 @@
   "windowsFeatures": [],
   "theme": "dark",
   "language": null,
-  "memoryInMB": 4096,
+  "memoryInMB": null,
   "cpuCount": null,
   "networking": false,
   "clipboard": false,

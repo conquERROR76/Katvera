@@ -31,7 +31,8 @@ internal static class JsonStore
         if (!File.Exists(file)) return null;
         try
         {
-            using var stream = File.OpenRead(file);
+            // Sharing delete lets another Katvera process replace the file while it is being read.
+            using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             var value = JsonSerializer.Deserialize<T>(stream, Options);
             if (value is null || valid?.Invoke(value) == false) throw new JsonException();
             return value;
@@ -48,12 +49,20 @@ internal static class JsonStore
         file = Path.GetFullPath(file);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         string temp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        using (var stream = File.Open(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+        try
         {
-            JsonSerializer.Serialize(stream, value, Options);
-            stream.Flush(true);
+            using (var stream = File.Open(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                JsonSerializer.Serialize(stream, value, Options);
+                stream.Flush(true);
+            }
+            File.Move(temp, file, true);
         }
-        File.Move(temp, file, true);
+        catch
+        {
+            File.Delete(temp);
+            throw;
+        }
     }
 }
 

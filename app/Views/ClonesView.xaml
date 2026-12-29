@@ -20,12 +20,22 @@
         <TextBlock Text="{DynamicResource Clones_Title}" Style="{StaticResource PageTitleStyle}" />
         <TextBlock Text="{DynamicResource Clones_Subtitle}" Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
       </StackPanel>
-      <Button Grid.Column="1"
-              Style="{StaticResource PrimaryButtonStyle}"
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button Command="{Binding OpenSandboxCommand}"
+              Content="{DynamicResource Clones_OpenSandbox}"
+              AutomationProperties.AutomationId="OpenSandboxButton"
+              Padding="14,8"
+              Margin="0,0,10,0" />
+      <Button Command="{Binding RestoreBackupCommand}"
+              Content="{DynamicResource Clones_Restore}"
+              Padding="14,8"
+              Margin="0,0,10,0" />
+      <Button Style="{StaticResource PrimaryButtonStyle}"
               VerticalAlignment="Center"
               Command="{Binding NewCloneCommand}"
               Visibility="{Binding IsEmpty, Converter={StaticResource InverseBoolToVis}}"
               AutomationProperties.AutomationId="NewCloneHeaderButton"
+              AutomationProperties.Name="{DynamicResource Clones_NewButton}"
               Padding="16,8">
         <StackPanel Orientation="Horizontal">
           <TextBlock FontFamily="{StaticResource IconFontFamily}"
@@ -40,6 +50,7 @@
                      VerticalAlignment="Center" />
         </StackPanel>
       </Button>
+      </StackPanel>
     </Grid>
 
     <!-- Inline Error Banner -->
@@ -188,6 +199,35 @@
                     HorizontalScrollBarVisibility="Disabled"
                     Visibility="{Binding ShowList, Converter={StaticResource BoolToVis}}">
         <ItemsControl ItemsSource="{Binding Profiles}">
+          <ItemsControl.GroupStyle>
+            <GroupStyle>
+              <GroupStyle.HeaderTemplate>
+                <DataTemplate>
+                  <DockPanel Margin="2,6,0,10">
+                    <DockPanel.Style>
+                      <Style TargetType="DockPanel">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Name.Title}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </DockPanel.Style>
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource GhostButtonStyle}"
+                            Content="{DynamicResource Clones_OpenGroup}"
+                            Command="{Binding DataContext.OpenGroupCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding Name}"
+                            Visibility="{Binding Name.CanOpen, Converter={StaticResource BoolToVis}}" />
+                    <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14">
+                      <Run Text="{Binding Name.Title, Mode=OneWay}" />
+                      <Run Text="{Binding ItemCount, Mode=OneWay}" Foreground="{StaticResource TextMutedBrush}" FontWeight="Normal" />
+                    </TextBlock>
+                  </DockPanel>
+                </DataTemplate>
+              </GroupStyle.HeaderTemplate>
+            </GroupStyle>
+          </ItemsControl.GroupStyle>
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <Border Background="{StaticResource SurfaceBgBrush}"
@@ -327,7 +367,44 @@
                             Command="{Binding DataContext.RemoveProfileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                             CommandParameter="{Binding}"
                             ToolTip="{DynamicResource Clones_ActionRemove}"
-                            AutomationProperties.Name="{DynamicResource Clones_ActionRemove}" />
+                            AutomationProperties.Name="{DynamicResource Clones_ActionRemove}"
+                            Margin="0,0,4,0" />
+
+                    <Button Style="{StaticResource IconButtonStyle}"
+                            Content="{StaticResource Glyph_More}"
+                            Click="OnMoreClick"
+                            ToolTip="{DynamicResource Common_More}"
+                            AutomationProperties.Name="{DynamicResource Common_More}">
+                      <Button.ContextMenu>
+                        <ContextMenu>
+                          <!-- Screen readers cannot reach the button in the group title. -->
+                          <MenuItem Header="{DynamicResource Clones_OpenGroup}"
+                                    Command="{Binding Tag.OpenGroupCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding GroupHeader}"
+                                    Visibility="{Binding GroupHeader.CanOpen, Converter={StaticResource BoolToVis}}" />
+                          <MenuItem Header="{DynamicResource Clones_OpenOutputs}"
+                                    Command="{Binding Tag.OpenOutputsCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding KeepsOutput, Converter={StaticResource BoolToVis}}" />
+                          <MenuItem Header="{DynamicResource Clones_Copy}"
+                                    Command="{Binding Tag.CopyProfileCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsNotVm, Converter={StaticResource BoolToVis}}" />
+                          <MenuItem Header="{DynamicResource Clones_Backup}"
+                                    Command="{Binding Tag.BackupProfileCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsNotVm, Converter={StaticResource BoolToVis}}" />
+                          <MenuItem Header="{DynamicResource Clones_VmCheckpoint}"
+                                    Command="{Binding Tag.VmCheckpointCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsVm, Converter={StaticResource BoolToVis}}" />
+                          <MenuItem Header="{DynamicResource Clones_VmRevert}"
+                                    Command="{Binding Tag.VmRevertCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsVm, Converter={StaticResource BoolToVis}}" />
+                        </ContextMenu>
+                      </Button.ContextMenu>
+                    </Button>
                   </StackPanel>
                 </Grid>
               </Border>

@@ -35,7 +35,7 @@
 
   <!-- Methods / Compatibility / Severity / Theme -->
   <sys:String x:Key="Method_LightProfile">Light clone</sys:String>
-  <sys:String x:Key="Method_IsolatedClone">Isolated clone</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">Persistent sandbox clone</sys:String>
   <sys:String x:Key="Method_WindowsSandbox">Full sandbox</sys:String>
 
   <sys:String x:Key="Compat_Verified">Verified</sys:String>
@@ -143,7 +143,7 @@
   <sys:String x:Key="Designer_MoreActions">More actions</sys:String>
   <sys:String x:Key="Designer_BuiltInBadge">Built-in</sys:String>
   <sys:String x:Key="Designer_DefaultBadge">Default</sys:String>
-  <sys:String x:Key="Designer_UnsavedChanges">Unsaved changes</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">Unsaved</sys:String>
   <sys:String x:Key="Designer_BuiltInNotice">Built-in templates are read-only. Duplicate to edit.</sys:String>
   <sys:String x:Key="Designer_DuplicateToEdit">Duplicate to edit</sys:String>
   <sys:String x:Key="Designer_SetAsDefault">Set as default</sys:String>
@@ -253,5 +253,118 @@
   <sys:String x:Key="ErrorDialog_DefaultTitle">An error occurred</sys:String>
   <sys:String x:Key="ErrorDialog_ShowDetails">Technical details</sys:String>
   <sys:String x:Key="ErrorDialog_Unexpected">An unexpected error occurred.</sys:String>
+  <sys:String x:Key="Designer_Duplicate">Duplicate</sys:String>
+  <sys:String x:Key="Filter_Programs">Programs</sys:String>
+  <sys:String x:Key="Filter_AllFiles">All files</sys:String>
+
+  <sys:String x:Key="Method_PersistentVm">Persistent virtual machine</sys:String>
+  <sys:String x:Key="Common_More">More actions</sys:String>
+  <sys:String x:Key="Clones_Restore">Restore backup</sys:String>
+  <sys:String x:Key="Clones_Copy">Copy settings</sys:String>
+  <sys:String x:Key="Clones_CopyName">{0} (copy)</sys:String>
+  <sys:String x:Key="Clones_Backup">Back up…</sys:String>
+  <sys:String x:Key="Clones_BackupDone">Backup saved: {0}</sys:String>
+  <sys:String x:Key="Clones_RestoreDone">"{0}" was restored.</sys:String>
+  <sys:String x:Key="Clones_OpenOutputs">Open output folder</sys:String>
+  <sys:String x:Key="Clones_OutputsKept">Output folder is kept</sys:String>
+  <sys:String x:Key="Clones_OpenGroup">Open group</sys:String>
+  <sys:String x:Key="Clones_NoGroup">No group</sys:String>
+  <sys:String x:Key="Clones_GroupSandboxSkipped">{0}: skipped, because Windows can open only one sandbox at a time.</sys:String>
+  <sys:String x:Key="Clones_VmCheckpoint">Take checkpoint</sys:String>
+  <sys:String x:Key="Clones_VmCheckpointDone">Checkpoint taken.</sys:String>
+  <sys:String x:Key="Clones_VmRevert">Go back to last checkpoint…</sys:String>
+  <sys:String x:Key="Clones_VmRevertDone">The virtual machine is back at the last checkpoint.</sys:String>
+  <sys:String x:Key="Clones_VmRevertMessage">"{0}" will go back to its last checkpoint. Everything changed since then is lost for good.</sys:String>
+  <sys:String x:Key="Clones_VmRevertConfirm">Go back</sys:String>
+  <sys:String x:Key="Filter_Backup">Katvera backup</sys:String>
+  <sys:String x:Key="Filter_Iso">Windows setup image</sys:String>
+  <sys:String x:Key="Password_Label">Password (at least 8 characters)</sys:String>
+  <sys:String x:Key="Password_Repeat">Repeat password</sys:String>
+  <sys:String x:Key="Password_Mismatch">The passwords do not match.</sys:String>
+  <sys:String x:Key="Password_TooShort">The password needs at least 8 characters.</sys:String>
+  <sys:String x:Key="Backup_Title">Back up profile</sys:String>
+  <sys:String x:Key="Backup_Message">The backup can contain signed-in sessions, so it is encrypted with a password. Without the password it cannot be opened. Browsers tie sign-ins to your Windows account, so another PC may ask you to sign in again.</sys:String>
+  <sys:String x:Key="Backup_Confirm">Back up</sys:String>
+  <sys:String x:Key="Restore_Title">Restore backup</sys:String>
+  <sys:String x:Key="Restore_Message">Enter the password of this backup.</sys:String>
+  <sys:String x:Key="Restore_Confirm">Restore</sys:String>
+  <sys:String x:Key="Restore_Review" xml:space="preserve">"{0}" will be added as a new profile.
+
+Program: {1}
+Extra arguments: {2}
+
+Restore only backups you trust.</sys:String>
+  <sys:String x:Key="Restore_ExeMissing">This program was not found on this PC. The profile will not open until you install it.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmMessage">"{0}" will be removed from the Katvera list. The virtual machine stays in Hyper-V Manager unless you tick the box.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmCheck">Delete the virtual machine and its disk for good</sys:String>
+  <sys:String x:Key="RemoveDialog_VmDetail">Everything inside is deleted. It does not go to the Recycle Bin and cannot be undone.</sys:String>
+  <sys:String x:Key="Field_Group">Group (optional)</sys:String>
+  <sys:String x:Key="Field_GroupHint">Profiles in the same group are listed together and open with one click.</sys:String>
+  <sys:String x:Key="Field_KeepOutput">Keep an output folder</sys:String>
+  <sys:String x:Key="Field_KeepOutputHint">The "Katvera Çıktılar" folder on the sandbox desktop survives closing. Programs in the sandbox can write to it. It is stored under Documents\Katvera.</sys:String>
+  <sys:String x:Key="Vm_Iso">Windows setup image (.iso)</sys:String>
+  <sys:String x:Key="Vm_Memory">Memory (MB)</sys:String>
+  <sys:String x:Key="Vm_Disk">Maximum disk (GB)</sys:String>
+  <sys:String x:Key="Vm_Network">Connect to the internet</sys:String>
+  <sys:String x:Key="Vm_Notice">Everything is kept on close. The virtual machine is separate from your Windows. You install Windows and the app inside it. Creating, opening and checkpoints ask for administrator approval each time.</sys:String>
+  <sys:String x:Key="Vm_InvalidNumbers">Enter numbers for memory and disk.</sys:String>
+  <sys:String x:Key="Settings_DesktopLabel">Desktop</sys:String>
+  <sys:String x:Key="Settings_Tray">Keep running in the notification area when closed</sys:String>
+  <sys:String x:Key="Settings_Hotkey">Ctrl+Alt+K shows the quick launch menu</sys:String>
+  <sys:String x:Key="Settings_HotkeyHint">Works only while Katvera is running.</sys:String>
+  <sys:String x:Key="Settings_HotkeyTaken">Another program already uses Ctrl+Alt+K.</sys:String>
+  <sys:String x:Key="Settings_FileMenu">Add "Open in Katvera" and "Clone with Katvera" to the right-click menu</sys:String>
+  <sys:String x:Key="Settings_FileMenuHint">A copy of the file or folder opens in a sandbox, and a program starts by itself. On Windows 11 it is under "Show more options".</sys:String>
+  <sys:String x:Key="Shell_OpenInSandbox">Open in Katvera</sys:String>
+  <sys:String x:Key="Settings_Updates">Check for a new version once a day</sys:String>
+  <sys:String x:Key="Settings_UpdatesHint">Connects to GitHub. Nothing installs without your approval.</sys:String>
+  <sys:String x:Key="Update_Check">Check for updates</sys:String>
+  <sys:String x:Key="Update_Desc">New versions come from the project repository.</sys:String>
+  <sys:String x:Key="Update_None">No new release found.</sys:String>
+  <sys:String x:Key="Update_Available">Version {0} is available.</sys:String>
+  <sys:String x:Key="Update_AvailableStatus">Katvera {0} is available. Install it from the About page.</sys:String>
+  <sys:String x:Key="Update_Install">Download and install</sys:String>
+  <sys:String x:Key="Update_Working">Working…</sys:String>
+  <sys:String x:Key="Quick_Title">Quick launch</sys:String>
+  <sys:String x:Key="Quick_Empty">No profiles yet.</sys:String>
+  <sys:String x:Key="Quick_OpenApp">Open Katvera</sys:String>
+  <sys:String x:Key="Quick_Exit">Exit</sys:String>
+  <sys:String x:Key="Settings_ReadyLabel">Ready in every sandbox</sys:String>
+  <sys:String x:Key="Settings_ReadyHint">The apps you pick are prepared once in the background. After that they are on the desktop of every sandbox with no installation, even without network. They are not installed on your PC and only use disk space. Sign-ins are not kept.</sys:String>
+  <sys:String x:Key="Settings_ReadyDownloading">Preparing the selected apps in the background. This can take a few minutes…</sys:String>
+  <sys:String x:Key="Settings_ReadyDone">The selected apps are ready in every sandbox.</sys:String>
+  <sys:String x:Key="Settings_ReadyMissing">Some apps could not be prepared. Close any open sandbox and check your connection. Katvera tries again the next time it starts.</sys:String>
+  <sys:String x:Key="Sandbox_AskTitle">How should the sandbox open?</sys:String>
+  <sys:String x:Key="Sandbox_AskMessage">Which apps should it have?</sys:String>
+  <sys:String x:Key="Sandbox_WithApps">With Katvera's apps</sys:String>
+  <sys:String x:Key="Sandbox_WithAppsHint">Chrome, LibreOffice, VLC, 7-Zip and the other apps selected in Settings are ready on the desktop.</sys:String>
+  <sys:String x:Key="Sandbox_Empty">Completely empty</sys:String>
+  <sys:String x:Key="Sandbox_EmptyHint">Only Windows and what the template adds.</sys:String>
+  <sys:String x:Key="Sandbox_ModeLabel">Mode</sys:String>
+  <sys:String x:Key="Sandbox_ModeCustom">My own template</sys:String>
+  <sys:String x:Key="Sandbox_Memory">Memory (RAM)</sys:String>
+  <sys:String x:Key="Sandbox_DontAsk">Don't ask me again</sys:String>
+  <sys:String x:Key="Sandbox_DontAskHint">Your choice is remembered. You can change it in Settings.</sys:String>
+  <sys:String x:Key="Sandbox_Open">Open</sys:String>
+  <sys:String x:Key="Folders_Label">Shared folders</sys:String>
+  <sys:String x:Key="Folders_Hint">In the mode with shared folders, the sandbox shows these folders on its desktop.</sys:String>
+  <sys:String x:Key="Folders_Pick">Choose a folder to share</sys:String>
+  <sys:String x:Key="Folders_Add">Add folder</sys:String>
+  <sys:String x:Key="Folders_Writable">Allow changes</sys:String>
+  <sys:String x:Key="Folders_WritableHint">When on, programs in the sandbox can change and delete files in this folder.</sys:String>
+  <sys:String x:Key="Settings_StartLabel">When a sandbox opens</sys:String>
+  <sys:String x:Key="Settings_StartHint">Every sandbox can come with Katvera's apps, or open empty.</sys:String>
+  <sys:String x:Key="Settings_StartAsk">Ask every time</sys:String>
+  <sys:String x:Key="Settings_SandboxMode">Mode of an empty sandbox</sys:String>
+  <sys:String x:Key="Settings_FileMode">Mode for files opened from the right-click menu</sys:String>
+  <sys:String x:Key="Settings_MemoryHint">Applies to every template that does not set its own memory.</sys:String>
+  <sys:String x:Key="Shell_OpenArchive">Open archive in Katvera</sys:String>
+  <sys:String x:Key="Shell_Clone">Clone with Katvera</sys:String>
+  <sys:String x:Key="Shell_CloneFolder">Clone the app inside with Katvera</sys:String>
+  <sys:String x:Key="Clone_Name">Clone name</sys:String>
+  <sys:String x:Key="Clone_Shortcut">Put a shortcut on the desktop</sys:String>
+  <sys:String x:Key="Clone_OpenNow">Open it when created</sys:String>
+  <sys:String x:Key="Clone_Create">Clone</sys:String>
+  <sys:String x:Key="Clones_OpenSandbox">Open sandbox</sys:String>
 
 </ResourceDictionary>

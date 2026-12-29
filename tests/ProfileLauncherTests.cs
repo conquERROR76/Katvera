@@ -122,32 +122,6 @@ public sealed class ProfileLauncherTests
         Assert.Empty(ws.Services.Profiles.GetAll());
     }
 
-    [Fact]
-    public void Launch_UnavailableMethod_IsolatedClone_ReturnsFailure_AndStartsNothing()
-    {
-        using var ws = new TestWorkspace();
-        using var env = new EnvScope();
-        var helperExe = ws.CopyHelperExecutable("iso-helper", "Cursor.exe");
-        var reportPath = Path.Combine(ws.CreateSiblingDir("iso-report"), "should-not-start.json");
-        env.Set("KATVERA_TEST_REPORT_FILE", reportPath);
-
-        var profile = new CloneProfile
-        {
-            Name = "Isolated",
-            AppName = "Cursor",
-            ExecutablePath = helperExe,
-            Method = IsolationMethod.IsolatedClone
-        };
-
-        var result = ws.Services.Launcher.Launch(profile);
-
-        Assert.False(result.Success);
-        Assert.NotNull(result.Error);
-        Assert.False(File.Exists(reportPath));
-        Assert.False(Directory.Exists(ws.Services.Paths.ProfileData(profile.Id)));
-        Assert.Empty(ws.Services.Profiles.GetAll());
-    }
-
     [Theory]
     [InlineData("UnknownApp.exe")]
     [InlineData("Discord.exe")]

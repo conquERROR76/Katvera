@@ -4,6 +4,13 @@ using Katvera.Core;
 
 namespace Katvera.App.ViewModels;
 
+/// <summary>Title of a list section. Null title means that no profile has a group.</summary>
+public sealed record ProfileGroupHeader(string? Title, bool CanOpen)
+{
+    // Screen readers read this.
+    public override string ToString() => Title ?? string.Empty;
+}
+
 public sealed class ProfileItemViewModel : ObservableObject
 {
     private readonly LocalizationService _localization;
@@ -27,10 +34,16 @@ public sealed class ProfileItemViewModel : ObservableObject
     public CloneProfile Profile { get; }
     public Guid Id => Profile.Id;
     public string Name => Profile.Name;
+    public override string ToString() => Name;
     public string AppName => Profile.AppName;
     public string ExecutablePath => Profile.ExecutablePath;
     public IsolationMethod Method => Profile.Method;
-    public bool ShowRunningState => Profile.Method == IsolationMethod.LightProfile;
+    public bool ShowRunningState => Profile.Method != IsolationMethod.PersistentVm;
+    public bool IsVm => Profile.Method == IsolationMethod.PersistentVm;
+    public bool IsNotVm => !IsVm;
+    public bool UsesSandbox => Method is IsolationMethod.WindowsSandbox or IsolationMethod.IsolatedClone;
+    public bool KeepsOutput => UsesSandbox && Profile.KeepOutput;
+    public ProfileGroupHeader? GroupHeader { get; set; }
     public string DisplayBadge { get; }
     public SolidColorBrush BadgeBackground { get; }
     public SolidColorBrush BadgeForeground { get; }
@@ -71,7 +84,8 @@ public sealed class ProfileItemViewModel : ObservableObject
 
     public string SessionPolicyText => Profile.Method switch
     {
-        IsolationMethod.LightProfile => _localization.GetString("Clones_SessionKept"),
+        IsolationMethod.WindowsSandbox when Profile.KeepOutput => _localization.GetString("Clones_OutputsKept"),
+        IsolationMethod.LightProfile or IsolationMethod.IsolatedClone or IsolationMethod.PersistentVm => _localization.GetString("Clones_SessionKept"),
         IsolationMethod.WindowsSandbox => _localization.GetString("Clones_SessionReset"),
         _ => _localization.GetString("Clones_SessionUnavailable")
     };

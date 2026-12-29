@@ -1,0 +1,25 @@
+{
+  "id": "telegram",
+  "name": "Telegram Desktop",
+  "executables": [
+    "Telegram.exe"
+  ],
+  "knownPaths": [
+    "%APPDATA%\\Telegram Desktop\\Telegram.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "-many",
+    "-workdir",
+    "{profileDir}"
+  ],
+  "testedVersions": [
+    "7.5.3"
+  ],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "İki profil ayrı klasörlerle yan yana açıldı. İki hesapla oturum ayrımı henüz ölçülmedi.",
+    "en": "Two profiles ran side by side with separate folders. Separation of two signed-in accounts has not been measured yet."
+  },
+  "sourceUrl": null
+}

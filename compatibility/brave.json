@@ -1,0 +1,23 @@
+{
+  "id": "brave",
+  "name": "Brave",
+  "executables": [
+    "brave.exe"
+  ],
+  "knownPaths": [
+    "%ProgramFiles%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+    "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "--user-data-dir={profileDir}",
+    "--no-first-run"
+  ],
+  "testedVersions": [],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "Chromium tabanlıdır ve ayrı veri klasörüyle başlatılır. Çoklu profil davranışı henüz ölçülmedi.",
+    "en": "Chromium-based and launched with a separate data folder. Multi-profile behaviour has not been measured yet."
+  },
+  "sourceUrl": "https://chromium.googlesource.com/chromium/src/+/main/docs/user_data_dir.md"
+}

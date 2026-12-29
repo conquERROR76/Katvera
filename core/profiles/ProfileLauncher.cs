@@ -1,16 +1,24 @@
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 
 namespace Katvera.Core;
 
 internal sealed class ProfileLauncher(KatveraPaths paths, ISettingsStore settings, ProfileStore profiles,
-    IMethodAdvisor advisor, ISandboxService sandbox, ITemplateStore templates) : IProfileLauncher
+    IMethodAdvisor advisor, ISandboxService sandbox, ITemplateStore templates, IVmService vm) : IProfileLauncher
 {
-    public LaunchResult Launch(CloneProfile profile)
+    public LaunchResult Launch(CloneProfile profile, bool? withApps = null)
     {
         try
         {
+            if (profile.Method == IsolationMethod.PersistentVm)
+            {
+                var opened = vm.Open(profile);
+                if (opened.Success) profiles.MarkLaunched(profile);
+                return opened;
+            }
+            // Updates move some apps to a new folder.
+            var current = AppProbe.Current(profile.ExecutablePath);
+            if (current != profile.ExecutablePath) profile = profiles.MarkMoved(profile, current);
             var recommendation = advisor.Recommend(profile.ExecutablePath);
             var option = recommendation.Options.FirstOrDefault(o => o.Method == profile.Method);
             if (option == null || !option.Available)
@@ -38,63 +46,40 @@ internal sealed class ProfileLauncher(KatveraPaths paths, ISettingsStore setting
                     using (var process = Process.Start(info))
                         if (process == null) return new(false, new("Uygulama başlatılamadı.", "Could not start the app."));
                     break;
-                case IsolationMethod.WindowsSandbox:
-                    var id = profile.TemplateId ?? settings.Load().DefaultTemplateId;
+                case IsolationMethod.WindowsSandbox or IsolationMethod.IsolatedClone:
+                    // A clone that keeps its data is for daily use, and most apps need the network for that.
+                    var id = profile.TemplateId ?? settings.Load().DefaultTemplateId ?? (profile.Method == IsolationMethod.IsolatedClone ? SandboxModes.Normal : null);
                     var template = id == null ? new EnvironmentTemplate { Id = "minimal", Name = new("Asgari", "Minimal") }
                         : templates.GetAll().FirstOrDefault(t => t.Id == id);
                     if (template == null) return new(false, new("Seçilen şablon bulunamadı.", "Selected template not found."));
-                    var result = sandbox.Launch(sandbox.Prepare(profile, template));
+                    if (profile.Method == IsolationMethod.IsolatedClone)
+                    {
+                        profiles.EnsureSafe(paths.ProfileData(profile.Id));
+                        Directory.CreateDirectory(paths.ProfileData(profile.Id));
+                    }
+                    sandbox.InterruptPreparation();
+                    if (sandbox.IsRunning()) return new(false, SandboxService.AlreadyRunning);
+                    sandbox.RefreshCache(template, withApps);
+                    var result = sandbox.Launch(sandbox.Prepare(profile, template, withApps));
                     if (!result.Success) return result;
                     break;
                 default:
                     return new(false, option.Reason);
             }
-            profiles.Save(profile with { LastLaunchedAt = DateTimeOffset.Now });
+            profiles.MarkLaunched(profile);
             return new(true);
         }
         catch (Exception ex)
         {
-            return new(false, new($"Başlatma işlemi tamamlanamadı. {ex.Message}", $"Launch could not be completed. {ex.Message}"));
+            var text = ex.GetLocalizedText() ?? new(ex.Message, ex.Message);
+            return new(false, new($"Başlatma işlemi tamamlanamadı. {text.Tr}", $"Launch could not be completed. {text.En}"));
         }
     }
 
     private static bool OverridesProfile(string arg) => Regex.IsMatch(arg.TrimStart(),
-        @"^[-/]+(?:user[-_]?data[-_]?dir(?:ectory)?|profile(?:[-_]?directory)?|extensions-dir|data-dir)(?:[=:\s]|$)",
+        @"^[-/]+(?:user[-_]?data[-_]?dir(?:ectory)?|profile(?:[-_]?directory)?|extensions-dir|data-dir|workdir)(?:[=:\s]|$)",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     public Task<IReadOnlySet<Guid>> GetRunningAsync(CancellationToken cancellationToken = default) =>
-        Task.Run(() => profiles.Running(profiles.GetAll().Where(p => p.Method == IsolationMethod.LightProfile)
-            .Select(p => p.Id), cancellationToken), cancellationToken);
-
-    public string CreateShortcut(CloneProfile profile, string katveraExecutable)
-    {
-        var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-        if (!Directory.Exists(desktop)) throw new DirectoryNotFoundException("Masaüstü bulunamadı.").WithText("Masaüstü bulunamadı.", "Desktop not found.");
-        var name = string.Join("_", profile.Name.Split(Path.GetInvalidFileNameChars())).Trim().TrimEnd('.');
-        if (name.Length > 100) name = name[..100];
-        string temp = Path.Combine(desktop, Guid.NewGuid().ToString("N") + ".lnk");
-        dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell", true)!)!;
-        try
-        {
-            dynamic shortcut = shell.CreateShortcut(temp);
-            try
-            {
-                shortcut.TargetPath = Path.GetFullPath(katveraExecutable);
-                shortcut.Arguments = $"--launch {profile.Id:D}";
-                shortcut.WorkingDirectory = Path.GetDirectoryName(Path.GetFullPath(katveraExecutable));
-                shortcut.IconLocation = profile.ExecutablePath + ",0";
-                shortcut.Save();
-            }
-            finally { Marshal.FinalReleaseComObject(shortcut); }
-        }
-        finally { Marshal.FinalReleaseComObject(shell); }
-        for (int i = 1; ; i++)
-        {
-            string suffix = i == 1 ? "" : $" ({i})";
-            string path = Path.Combine(desktop, $"Katvera - {name}{suffix}.lnk");
-            if (File.Exists(path) || Directory.Exists(path)) continue;
-            File.Move(temp, path);
-            return path;
-        }
-    }
+        Task.Run(() => profiles.Running(profiles.GetAll().Select(p => p.Id), cancellationToken), cancellationToken);
 }

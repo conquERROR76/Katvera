@@ -3,11 +3,19 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WPF reads its DPI mode from the manifest. The warning is for Windows Forms apps. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
     <AssemblyName>Katvera</AssemblyName>
     <RootNamespace>Katvera.App</RootNamespace>
     <ApplicationIcon>Assets\katvera.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Only the notification area icon uses Windows Forms. Its names clash with WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\core\Katvera.Core.csproj" />
   </ItemGroup>

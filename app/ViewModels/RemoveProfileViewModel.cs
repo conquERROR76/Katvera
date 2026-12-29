@@ -9,11 +9,14 @@ public sealed class RemoveProfileViewModel : ObservableObject
 
     public RemoveProfileViewModel(CloneProfile profile, string dataPath, LocalizationService localization)
     {
-        MessageText = localization.Format("RemoveDialog_Message", profile.Name);
-        DataPathText = localization.Format("RemoveDialog_DataPathLabel", dataPath);
+        var isVm = profile.Method == IsolationMethod.PersistentVm;
+        MessageText = localization.Format(isVm ? "RemoveDialog_VmMessage" : "RemoveDialog_Message", profile.Name);
+        CheckText = localization.GetString(isVm ? "RemoveDialog_VmCheck" : "RemoveDialog_DeleteDataCheck");
+        DataPathText = isVm ? localization.GetString("RemoveDialog_VmDetail") : localization.Format("RemoveDialog_DataPathLabel", dataPath);
     }
 
     public string MessageText { get; }
+    public string CheckText { get; }
     public string DataPathText { get; }
 
     public bool DeleteData

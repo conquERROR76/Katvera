@@ -7,32 +7,18 @@ namespace Katvera.App.Infrastructure;
 public sealed class LocalizationService : ObservableObject
 {
     private const string StringsPathPrefix = "Resources/Strings.";
-    private readonly List<WeakReference<Action<string>>> _listeners = [];
+    // Arabic numbers and dates would follow the region. Plain "ar" keeps both simple.
+    private static readonly Dictionary<string, string> Cultures = new(StringComparer.OrdinalIgnoreCase)
+        { ["tr"] = "tr-TR", ["en"] = "en-US", ["ar"] = "ar", ["ru"] = "ru-RU", ["de"] = "de-DE" };
+
+    /// <summary>Codes with the name that speakers of the language use.</summary>
+    public static IReadOnlyList<(string Code, string Name)> Languages { get; } =
+        [("tr", "Türkçe"), ("en", "English"), ("ar", "العربية"), ("ru", "Русский"), ("de", "Deutsch")];
+
     private ResourceDictionary? _currentStringsDictionary;
     private string _language = "tr";
 
-    public event Action<string>? LanguageChanged
-    {
-        add
-        {
-            if (value is null)
-            {
-                return;
-            }
-
-            PruneDeadListeners();
-            _listeners.Add(new WeakReference<Action<string>>(value));
-        }
-        remove
-        {
-            if (value is null)
-            {
-                return;
-            }
-
-            _listeners.RemoveAll(wr => !wr.TryGetTarget(out var target) || target == value);
-        }
-    }
+    public event Action<string>? LanguageChanged;
 
     public string Language
     {
@@ -40,11 +26,11 @@ public sealed class LocalizationService : ObservableObject
         private set => SetProperty(ref _language, value);
     }
 
-    public CultureInfo CurrentCulture => CultureInfo.GetCultureInfo(Language == "en" ? "en-US" : "tr-TR");
+    public CultureInfo CurrentCulture => CultureInfo.GetCultureInfo(Cultures[Language]);
 
     public void SetLanguage(string language)
     {
-        var normalized = string.Equals(language, "en", StringComparison.OrdinalIgnoreCase) ? "en" : "tr";
+        var normalized = Cultures.ContainsKey(language) ? language.ToLowerInvariant() : "tr";
         var sourceUri = new Uri($"{StringsPathPrefix}{normalized}.xaml", UriKind.Relative);
         var newDictionary = new ResourceDictionary { Source = sourceUri };
 
@@ -67,6 +53,7 @@ public sealed class LocalizationService : ObservableObject
             }
 
             merged.Add(newDictionary);
+            app.Resources["AppFlowDirection"] = normalized == "ar" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         }
 
         _currentStringsDictionary = newDictionary;
@@ -75,7 +62,7 @@ public sealed class LocalizationService : ObservableObject
 
         if (changed)
         {
-            NotifyListeners(normalized);
+            LanguageChanged?.Invoke(normalized);
         }
     }
 
@@ -120,6 +107,7 @@ public sealed class LocalizationService : ObservableObject
         IsolationMethod.LightProfile => GetString("Method_LightProfile"),
         IsolationMethod.IsolatedClone => GetString("Method_IsolatedClone"),
         IsolationMethod.WindowsSandbox => GetString("Method_WindowsSandbox"),
+        IsolationMethod.PersistentVm => GetString("Method_PersistentVm"),
         _ => method.ToString()
     };
 
@@ -146,18 +134,4 @@ public sealed class LocalizationService : ObservableObject
         _ => GetString("Theme_System")
     };
 
-    private void NotifyListeners(string language)
-    {
-        PruneDeadListeners();
-        var snapshot = _listeners.ToArray();
-        foreach (var wr in snapshot)
-        {
-            if (wr.TryGetTarget(out var handler))
-            {
-                handler(language);
-            }
-        }
-    }
-
-    private void PruneDeadListeners() => _listeners.RemoveAll(wr => !wr.TryGetTarget(out _));
 }

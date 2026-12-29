@@ -11,6 +11,7 @@ public partial class ConfirmDialog : Window
         TitleText.Text = title;
         MessageText.Text = message;
         ConfirmButton.Content = confirmLabel;
+        ConfirmButton.IsDefault = !isDestructive;
         ConfirmButton.Style = (Style)FindResource(isDestructive ? "DangerButtonStyle" : "PrimaryButtonStyle");
     }
 

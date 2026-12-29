@@ -1,0 +1,370 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Common / App -->
+  <sys:String x:Key="App_Name">Katvera</sys:String>
+  <sys:String x:Key="App_Subtitle">مدير مستقل لملفات التعريف والبيئات</sys:String>
+  <sys:String x:Key="Common_Cancel">إلغاء</sys:String>
+  <sys:String x:Key="Common_Save">حفظ</sys:String>
+  <sys:String x:Key="Common_Create">إنشاء</sys:String>
+  <sys:String x:Key="Common_Close">إغلاق</sys:String>
+  <sys:String x:Key="Common_Back">رجوع</sys:String>
+  <sys:String x:Key="Common_Continue">متابعة</sys:String>
+  <sys:String x:Key="Common_Retry">إعادة المحاولة</sys:String>
+  <sys:String x:Key="Common_Browse">استعراض…</sys:String>
+  <sys:String x:Key="Common_Add">إضافة</sys:String>
+  <sys:String x:Key="Common_Remove">إزالة</sys:String>
+  <sys:String x:Key="Common_Delete">حذف</sys:String>
+  <sys:String x:Key="Common_Dismiss">تجاهل</sys:String>
+  <sys:String x:Key="Common_Loading">جارٍ التحميل…</sys:String>
+  <sys:String x:Key="Common_None">(بلا)</sys:String>
+  <sys:String x:Key="Template_UseDefault">استخدام القالب الافتراضي</sys:String>
+
+  <!-- Window Chrome Automation -->
+  <sys:String x:Key="Chrome_Minimize">تصغير</sys:String>
+  <sys:String x:Key="Chrome_Maximize">تكبير</sys:String>
+  <sys:String x:Key="Chrome_Restore">استعادة</sys:String>
+  <sys:String x:Key="Chrome_Close">إغلاق</sys:String>
+
+  <!-- Navigation -->
+  <sys:String x:Key="Nav_Clones">النسخ</sys:String>
+  <sys:String x:Key="Nav_Designer">مصمم البيئات</sys:String>
+  <sys:String x:Key="Nav_Settings">الإعدادات</sys:String>
+  <sys:String x:Key="Nav_About">حول</sys:String>
+
+  <!-- Methods / Compatibility / Severity / Theme -->
+  <sys:String x:Key="Method_LightProfile">نسخة خفيفة</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">نسخة دائمة في بيئة معزولة</sys:String>
+  <sys:String x:Key="Method_WindowsSandbox">بيئة معزولة كاملة</sys:String>
+
+  <sys:String x:Key="Compat_Verified">متحقق منه</sys:String>
+  <sys:String x:Key="Compat_Partial">دعم جزئي</sys:String>
+  <sys:String x:Key="Compat_Unverified">غير متحقق منه</sys:String>
+  <sys:String x:Key="Compat_Unsupported">غير مدعوم</sys:String>
+  <sys:String x:Key="Compat_Unknown">غير معروف</sys:String>
+
+  <sys:String x:Key="Severity_Info">معلومات</sys:String>
+  <sys:String x:Key="Severity_Warning">تحذير</sys:String>
+  <sys:String x:Key="Severity_Error">خطأ</sys:String>
+
+  <sys:String x:Key="Theme_System">النظام</sys:String>
+  <sys:String x:Key="Theme_Dark">داكن</sys:String>
+  <sys:String x:Key="Theme_Light">فاتح</sys:String>
+
+  <!-- Clones Screen -->
+  <sys:String x:Key="Clones_Title">النسخ</sys:String>
+  <sys:String x:Key="Clones_Subtitle">افتح التطبيقات جنبا إلى جنب بملفات تعريف منفصلة</sys:String>
+  <sys:String x:Key="Clones_NewButton">نسخة جديدة</sys:String>
+  <sys:String x:Key="Clones_EmptyTitle">لا توجد ملفات تعريف للنسخ بعد</sys:String>
+  <sys:String x:Key="Clones_EmptyBody">أنشئ نسخة جديدة لتشغيل تطبيق بمجلد ملف تعريف خاص به أو داخل Windows Sandbox.</sys:String>
+  <sys:String x:Key="Clones_LoadError">تعذر تحميل ملفات التعريف.</sys:String>
+  <sys:String x:Key="Clones_StateRunning">قيد التشغيل</sys:String>
+  <sys:String x:Key="Clones_StateStopped">متوقفة</sys:String>
+  <sys:String x:Key="Clones_NeverOpened">لم تُفتح بعد</sys:String>
+  <sys:String x:Key="Clones_LastOpenedPrefix">آخر فتح: {0}</sys:String>
+  <sys:String x:Key="Clones_SessionKept">يبقى تسجيل الدخول عند الإغلاق</sys:String>
+  <sys:String x:Key="Clones_SessionReset">إعادة التعيين عند الإغلاق</sys:String>
+  <sys:String x:Key="Clones_SessionUnavailable">غير متاح بعد</sys:String>
+  <sys:String x:Key="Clones_ActionOpen">فتح</sys:String>
+  <sys:String x:Key="Clones_ActionOpening">جارٍ الفتح…</sys:String>
+  <sys:String x:Key="Clones_ActionEdit">تعديل</sys:String>
+  <sys:String x:Key="Clones_ActionShortcut">إنشاء اختصار على سطح المكتب</sys:String>
+  <sys:String x:Key="Clones_ShortcutDisabledDataRoot">اختصارات سطح المكتب غير متاحة عند استخدام مجلد بيانات مخصص (--data-root).</sys:String>
+  <sys:String x:Key="Clones_ActionRemove">إزالة</sys:String>
+  <sys:String x:Key="Clones_ShortcutCreated">تم إنشاء اختصار سطح المكتب: {0}</sys:String>
+  <sys:String x:Key="Clones_LaunchFailedTitle">تعذر تشغيل ملف التعريف</sys:String>
+  <sys:String x:Key="Clones_ProfileNotFound">لم يتم العثور على ملف التعريف المطلوب ({0}).</sys:String>
+  <sys:String x:Key="Clones_InvalidGuid">معرف ملف تعريف غير صالح: {0}</sys:String>
+
+  <!-- Remove Profile Dialog -->
+  <sys:String x:Key="RemoveDialog_Title">إزالة ملف التعريف</sys:String>
+  <sys:String x:Key="RemoveDialog_Message">ستتم إزالة "{0}" من قائمة Katvera. إذا تركت المربع غير محدد، فسيبقى مجلد ملف التعريف على القرص.</sys:String>
+  <sys:String x:Key="RemoveDialog_DeleteDataCheck">نقل مجلد بيانات ملف التعريف إلى سلة المحذوفات أيضا</sys:String>
+  <sys:String x:Key="RemoveDialog_DataPathLabel">مجلد البيانات: {0}</sys:String>
+  <sys:String x:Key="RemoveDialog_Confirm">إزالة</sys:String>
+
+  <!-- Edit Profile Dialog -->
+  <sys:String x:Key="EditDialog_Title">تعديل ملف التعريف</sys:String>
+  <sys:String x:Key="EditDialog_NameLabel">اسم ملف التعريف</sys:String>
+  <sys:String x:Key="EditDialog_BadgeLabel">نص الشارة (حتى حرفين)</sys:String>
+  <sys:String x:Key="EditDialog_ColorLabel">اللون</sys:String>
+  <sys:String x:Key="EditDialog_HexLabel">رمز اللون (#RRGGBB)</sys:String>
+  <sys:String x:Key="EditDialog_MethodLabel">طريقة العزل</sys:String>
+  <sys:String x:Key="EditDialog_TemplateLabel">قالب البيئة المعزولة</sys:String>
+  <sys:String x:Key="EditDialog_NameRequired">لا يمكن ترك اسم ملف التعريف فارغا.</sys:String>
+  <sys:String x:Key="EditDialog_InvalidColor">أدخل رمز لون صالحا (مثل #FFDD00).</sys:String>
+  <sys:String x:Key="EditDialog_CurrentTag">الحالي</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeWarning">ملف التعريف هذا مضبوط حاليا على بيئة معزولة كاملة. الانتقال إلى طريقة أضعف يزيل الحد الأمني.</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeConfirm">أؤكد الخروج من عزل البيئة المعزولة الكاملة</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeRequired">حدد مربع التأكيد قبل مغادرة البيئة المعزولة الكاملة.</sys:String>
+
+  <!-- Unsaved Changes Dialog -->
+  <sys:String x:Key="UnsavedDialog_Title">تغييرات غير محفوظة</sys:String>
+  <sys:String x:Key="UnsavedDialog_Message">يحتوي القالب "{0}" على تغييرات غير محفوظة. هل تريد الحفظ قبل المتابعة؟</sys:String>
+  <sys:String x:Key="UnsavedDialog_Save">حفظ</sys:String>
+  <sys:String x:Key="UnsavedDialog_DontSave">عدم الحفظ</sys:String>
+
+  <!-- New Clone Flow -->
+  <sys:String x:Key="NewClone_Title">نسخة جديدة</sys:String>
+  <sys:String x:Key="NewClone_Step1">1. اختيار التطبيق</sys:String>
+  <sys:String x:Key="NewClone_Step2">2. مراجعة التوصية</sys:String>
+  <sys:String x:Key="NewClone_Step3">3. إنشاء</sys:String>
+  <sys:String x:Key="NewClone_Step1Heading">أي تطبيق تريد فتحه؟</sys:String>
+  <sys:String x:Key="NewClone_Step1Hint">تظهر التطبيقات المكتشفة على هذا الجهاز أدناه، أو يمكنك استعراض أي ملف .exe.</sys:String>
+  <sys:String x:Key="NewClone_BrowseExe">اختيار ملف .exe…</sys:String>
+  <sys:String x:Key="NewClone_DetectingApps">جارٍ فحص التطبيقات المثبتة…</sys:String>
+  <sys:String x:Key="NewClone_NoDetectedApps">لم يتم العثور على تطبيقات من الدليل على هذا الجهاز. يمكنك اختيار ملف .exe بدلا من ذلك.</sys:String>
+  <sys:String x:Key="NewClone_ChangeApp">تغيير التطبيق</sys:String>
+  <sys:String x:Key="NewClone_Evaluating">جارٍ إعداد التوصية…</sys:String>
+  <sys:String x:Key="NewClone_CompatLabel">حالة التوافق:</sys:String>
+  <sys:String x:Key="NewClone_TestedVersionsLabel">الإصدارات المختبرة:</sys:String>
+  <sys:String x:Key="NewClone_ReasonLabel">سبب التوصية</sys:String>
+  <sys:String x:Key="NewClone_UncertaintyLabel">ملاحظة عدم اليقين</sys:String>
+  <sys:String x:Key="NewClone_MethodOptionsTitle">طريقة العزل</sys:String>
+  <sys:String x:Key="NewClone_RecommendedTag">موصى به</sys:String>
+  <sys:String x:Key="NewClone_UnavailableTag">غير متاح</sys:String>
+  <sys:String x:Key="NewClone_TemplatePickerLabel">قالب Windows Sandbox</sys:String>
+  <sys:String x:Key="NewClone_Step3Heading">اختر اسم ملف التعريف وشارته</sys:String>
+  <sys:String x:Key="NewClone_BeforeCreateTitle">قبل الإنشاء</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionKept">يبقى تسجيل الدخول محفوظا عند الإغلاق. تخزن بيانات ملف تعريف التطبيق في مجلد منفصل.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionReset">لا يبقى تسجيل الدخول عند الإغلاق. يعيد Windows Sandbox تعيين جميع الجلسات والتغييرات عند إغلاقه.</sys:String>
+  <sys:String x:Key="NewClone_NoticeLightBoundary">النسخة الخفيفة ليست حدا أمنيا. إنها تشغل التطبيق بمجلد ملف تعريف منفصل فحسب.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSharesSignIn">تحذير: قد يخزن هذا التطبيق بيانات تسجيل الدخول خارج مجلد ملف التعريف. قد لا تكون الحسابات منفصلة.</sys:String>
+  <sys:String x:Key="NewClone_PickExeTitle">اختيار تطبيق (.exe)</sys:String>
+
+  <!-- Environment Designer Screen -->
+  <sys:String x:Key="Designer_Title">مصمم البيئات</sys:String>
+  <sys:String x:Key="Designer_Subtitle">إعداد قوالب البيئات المعزولة القابلة لإعادة الاستخدام والتحقق منها</sys:String>
+  <sys:String x:Key="Designer_TemplatesHeading">القوالب</sys:String>
+  <sys:String x:Key="Designer_NewTemplate">جديد</sys:String>
+  <sys:String x:Key="Designer_Import">استيراد</sys:String>
+  <sys:String x:Key="Designer_Export">تصدير</sys:String>
+  <sys:String x:Key="Designer_MoreActions">مزيد من الإجراءات</sys:String>
+  <sys:String x:Key="Designer_BuiltInBadge">مضمن</sys:String>
+  <sys:String x:Key="Designer_DefaultBadge">افتراضي</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">غير محفوظ</sys:String>
+  <sys:String x:Key="Designer_BuiltInNotice">القوالب المضمنة للقراءة فقط. أنشئ نسخة من القالب لتعديله.</sys:String>
+  <sys:String x:Key="Designer_DuplicateToEdit">إنشاء نسخة للتعديل</sys:String>
+  <sys:String x:Key="Designer_SetAsDefault">تعيين كافتراضي</sys:String>
+  <sys:String x:Key="Designer_IsDefault">القالب الافتراضي</sys:String>
+  <sys:String x:Key="Designer_TestInSandbox">تجربة في بيئة معزولة</sys:String>
+  <sys:String x:Key="Designer_TestingSandbox">جارٍ التحضير…</sys:String>
+  <sys:String x:Key="Designer_TestDisabledIssues">أصلح أخطاء التحقق المانعة قبل التجربة في البيئة المعزولة.</sys:String>
+  <sys:String x:Key="Designer_InvalidPositiveNumber">اتركه فارغا أو أدخل عددا صحيحا أكبر من الصفر.</sys:String>
+  <sys:String x:Key="Designer_EmptySelection">اختر قالبا من القائمة أو أنشئ قالبا جديدا.</sys:String>
+  <sys:String x:Key="Designer_SavedNotice">تم حفظ القالب.</sys:String>
+  <sys:String x:Key="Designer_ExportedNotice">تم تصدير القالب: {0}</sys:String>
+  <sys:String x:Key="Designer_ImportedNotice">تم استيراد القالب.</sys:String>
+  <sys:String x:Key="Designer_SandboxLaunched">تم تشغيل Windows Sandbox.</sys:String>
+  <sys:String x:Key="Designer_DeleteTitle">حذف القالب</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirm">هل تريد حذف القالب "{0}"؟</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirmWithProfiles">هل تريد حذف القالب "{0}"؟ يستخدم {1} من ملفات التعريف هذا القالب حاليا.</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameTr">Yeni şablon</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameEn">New template</sys:String>
+
+  <!-- Designer Editor Fields -->
+  <sys:String x:Key="Designer_SectionGeneral">عام</sys:String>
+  <sys:String x:Key="Designer_NameTr">الاسم (بالتركية)</sys:String>
+  <sys:String x:Key="Designer_NameEn">الاسم (بالإنجليزية)</sys:String>
+  <sys:String x:Key="Designer_DescTr">الوصف (بالتركية)</sys:String>
+  <sys:String x:Key="Designer_DescEn">الوصف (بالإنجليزية)</sys:String>
+  <sys:String x:Key="Designer_Version">الإصدار</sys:String>
+  <sys:String x:Key="Designer_Method">الطريقة</sys:String>
+
+  <sys:String x:Key="Designer_SectionSystem">الموارد والنظام</sys:String>
+  <sys:String x:Key="Designer_MemoryMB">حد الذاكرة (ميجابايت، اختياري)</sys:String>
+  <sys:String x:Key="Designer_CpuCount">عدد أنوية المعالج (اختياري)</sys:String>
+  <sys:String x:Key="Designer_Theme">السمة</sys:String>
+  <sys:String x:Key="Designer_Language">رمز اللغة (مثل ar-SA، اتركه فارغا لعدم التغيير)</sys:String>
+
+  <sys:String x:Key="Designer_SectionPermissions">الأذونات والأجهزة</sys:String>
+  <sys:String x:Key="Designer_Networking">الوصول إلى الشبكة</sys:String>
+  <sys:String x:Key="Designer_Clipboard">مشاركة الحافظة</sys:String>
+  <sys:String x:Key="Designer_Camera">الوصول إلى الكاميرا</sys:String>
+  <sys:String x:Key="Designer_Microphone">الوصول إلى الميكروفون</sys:String>
+  <sys:String x:Key="Designer_VirtualGpu">معالج رسوميات ظاهري (vGPU)</sys:String>
+  <sys:String x:Key="Designer_Persistent">تفضيل البيئة الدائمة</sys:String>
+
+  <sys:String x:Key="Designer_SectionDependencies">التبعيات</sys:String>
+  <sys:String x:Key="Designer_CustomDependencyHint">معرف تبعية مخصص</sys:String>
+
+  <sys:String x:Key="Designer_SectionFeatures">ميزات Windows</sys:String>
+  <sys:String x:Key="Designer_FeaturePlaceholder">اسم الميزة (مثل Containers)</sys:String>
+
+  <sys:String x:Key="Designer_SectionApps">التطبيقات المراد تثبيتها</sys:String>
+  <sys:String x:Key="Designer_AppName">اسم التطبيق</sys:String>
+  <sys:String x:Key="Designer_InstallerPath">مسار ملف التثبيت</sys:String>
+  <sys:String x:Key="Designer_InstallerArgs">وسائط التثبيت الصامت</sys:String>
+  <sys:String x:Key="Designer_InstallerArgsHint">أدخل وسيطة واحدة في كل سطر (يتم الحفاظ على المسارات التي تحتوي على مسافات).</sys:String>
+  <sys:String x:Key="Designer_AddApp">إضافة تطبيق</sys:String>
+  <sys:String x:Key="Designer_NoApps">لم تتم إضافة تطبيقات للتثبيت.</sys:String>
+
+  <sys:String x:Key="Designer_SectionFolders">المجلدات المشتركة</sys:String>
+  <sys:String x:Key="Designer_HostFolder">مسار مجلد النظام المضيف</sys:String>
+  <sys:String x:Key="Designer_ReadOnly">للقراءة فقط</sys:String>
+  <sys:String x:Key="Designer_AddFolder">إضافة مجلد</sys:String>
+  <sys:String x:Key="Designer_NoFolders">لم تتم إضافة مجلدات مشتركة.</sys:String>
+  <sys:String x:Key="Designer_GeneralIssuesTitle">ملاحظات التحقق</sys:String>
+  <sys:String x:Key="Designer_PickImportTitle">اختيار ملف قالب (.json)</sys:String>
+  <sys:String x:Key="Designer_PickExportTitle">تصدير القالب</sys:String>
+  <sys:String x:Key="Designer_PickFolderTitle">اختيار مجلد مشترك</sys:String>
+  <sys:String x:Key="Designer_PickInstallerTitle">اختيار ملف التثبيت</sys:String>
+
+  <!-- Import Preview Dialog -->
+  <sys:String x:Key="ImportDialog_Title">معاينة استيراد القالب</sys:String>
+  <sys:String x:Key="ImportDialog_ReplacesWarning">يوجد قالب بهذا المعرف بالفعل. سيؤدي الاستيراد إلى استبداله.</sys:String>
+  <sys:String x:Key="ImportDialog_NewTemplateInfo">ستتم إضافته كقالب مستخدم جديد.</sys:String>
+  <sys:String x:Key="ImportDialog_ChangesHeading">التغييرات</sys:String>
+  <sys:String x:Key="ImportDialog_NoChanges">لا توجد تغييرات مسجلة في الإعدادات.</sys:String>
+  <sys:String x:Key="ImportDialog_IssuesHeading">نتائج التحقق</sys:String>
+  <sys:String x:Key="ImportDialog_NoIssues">لم يتم العثور على مشكلات في التحقق.</sys:String>
+  <sys:String x:Key="ImportDialog_BlockedNotice">لا يمكن استيراد هذا القالب لوجود مشكلات تحقق بمستوى خطأ.</sys:String>
+  <sys:String x:Key="ImportDialog_Confirm">استيراد</sys:String>
+  <sys:String x:Key="ImportDialog_ColSetting">الإعداد</sys:String>
+  <sys:String x:Key="ImportDialog_ColBefore">قبل</sys:String>
+  <sys:String x:Key="ImportDialog_ColAfter">بعد</sys:String>
+
+  <!-- Settings Screen -->
+  <sys:String x:Key="Settings_Title">الإعدادات</sys:String>
+  <sys:String x:Key="Settings_Subtitle">اللغة والقالب الافتراضي ومجلد البيانات</sys:String>
+  <sys:String x:Key="Settings_LanguageLabel">لغة التطبيق</sys:String>
+  <sys:String x:Key="Settings_LanguageHint">يتم التطبيق فورا دون الحاجة لإعادة التشغيل.</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateLabel">قالب البيئة المعزولة الافتراضي</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateHint">يُحدَّد هذا القالب مسبقًا عند إنشاء نسخ جديدة في بيئة معزولة كاملة.</sys:String>
+  <sys:String x:Key="Settings_DataFolderLabel">موقع مجلد البيانات</sys:String>
+  <sys:String x:Key="Settings_DataFolderHint">تحفظ ملفات التعريف والإعدادات وقوالب المستخدم في هذا المجلد.</sys:String>
+  <sys:String x:Key="Settings_OpenFolder">فتح المجلد</sys:String>
+  <sys:String x:Key="Settings_Saved">تم حفظ الإعدادات.</sys:String>
+
+  <!-- About Screen -->
+  <sys:String x:Key="About_Title">حول</sys:String>
+  <sys:String x:Key="About_Description">يسهل Katvera فتح تطبيقات Windows جنبا إلى جنب بملفات تعريف منفصلة وبناء بيئات معزولة قابلة لإعادة الاستخدام.</sys:String>
+  <sys:String x:Key="About_VersionLabel">الإصدار</sys:String>
+  <sys:String x:Key="About_LinksTitle">الدعم والملاحظات</sys:String>
+  <sys:String x:Key="About_CoffeeTitle">Buy Me a Coffee</sys:String>
+  <sys:String x:Key="About_CoffeeDesc">يمكنك دعم تطوير المشروع بدعوتنا لكوب قهوة.</sys:String>
+  <sys:String x:Key="About_OpenLink">فتح في المتصفح</sys:String>
+  <sys:String x:Key="About_IssuesTitle">الإبلاغ عن الأخطاء والاقتراحات</sys:String>
+  <sys:String x:Key="About_IssuesDesc">مستودع المشروع للإبلاغ عن الأخطاء واقتراح الميزات.</sys:String>
+  <sys:String x:Key="About_NotPublishedYet">لم ينشر بعد</sys:String>
+
+  <!-- Error Dialog -->
+  <sys:String x:Key="ErrorDialog_DefaultTitle">حدث خطأ</sys:String>
+  <sys:String x:Key="ErrorDialog_ShowDetails">التفاصيل التقنية</sys:String>
+  <sys:String x:Key="ErrorDialog_Unexpected">حدث خطأ غير متوقع.</sys:String>
+  <sys:String x:Key="Designer_Duplicate">إنشاء نسخة</sys:String>
+  <sys:String x:Key="Filter_Programs">البرامج</sys:String>
+  <sys:String x:Key="Filter_AllFiles">جميع الملفات</sys:String>
+
+  <sys:String x:Key="Method_PersistentVm">جهاز ظاهري دائم</sys:String>
+  <sys:String x:Key="Common_More">مزيد من الإجراءات</sys:String>
+  <sys:String x:Key="Clones_Restore">استعادة نسخة احتياطية</sys:String>
+  <sys:String x:Key="Clones_Copy">نسخ ملف التعريف مع إعداداته</sys:String>
+  <sys:String x:Key="Clones_CopyName">{0} (نسخة)</sys:String>
+  <sys:String x:Key="Clones_Backup">نسخ احتياطي…</sys:String>
+  <sys:String x:Key="Clones_BackupDone">تم حفظ النسخة الاحتياطية: {0}</sys:String>
+  <sys:String x:Key="Clones_RestoreDone">تمت استعادة "{0}".</sys:String>
+  <sys:String x:Key="Clones_OpenOutputs">فتح مجلد المخرجات</sys:String>
+  <sys:String x:Key="Clones_OutputsKept">يتم الحفاظ على مجلد المخرجات</sys:String>
+  <sys:String x:Key="Clones_OpenGroup">فتح المجموعة</sys:String>
+  <sys:String x:Key="Clones_NoGroup">بلا مجموعة</sys:String>
+  <sys:String x:Key="Clones_GroupSandboxSkipped">{0}: تم التخطي لأن Windows لا يسمح إلا بفتح بيئة معزولة واحدة في كل مرة.</sys:String>
+  <sys:String x:Key="Clones_VmCheckpoint">إنشاء نقطة تحقق</sys:String>
+  <sys:String x:Key="Clones_VmCheckpointDone">تم إنشاء نقطة التحقق.</sys:String>
+  <sys:String x:Key="Clones_VmRevert">الرجوع إلى آخر نقطة تحقق…</sys:String>
+  <sys:String x:Key="Clones_VmRevertDone">عاد الجهاز الظاهري إلى آخر نقطة تحقق.</sys:String>
+  <sys:String x:Key="Clones_VmRevertMessage">سيعود "{0}" إلى آخر نقطة تحقق. ستفقد جميع التغييرات التي حدثت منذ ذلك الحين نهائيا.</sys:String>
+  <sys:String x:Key="Clones_VmRevertConfirm">رجوع</sys:String>
+  <sys:String x:Key="Filter_Backup">نسخة احتياطية لـ Katvera</sys:String>
+  <sys:String x:Key="Filter_Iso">صورة تثبيت Windows</sys:String>
+  <sys:String x:Key="Password_Label">كلمة المرور (8 أحرف على الأقل)</sys:String>
+  <sys:String x:Key="Password_Repeat">تأكيد كلمة المرور</sys:String>
+  <sys:String x:Key="Password_Mismatch">كلمتا المرور غير متطابقتين.</sys:String>
+  <sys:String x:Key="Password_TooShort">يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.</sys:String>
+  <sys:String x:Key="Backup_Title">نسخ ملف التعريف احتياطيا</sys:String>
+  <sys:String x:Key="Backup_Message">قد تحتوي النسخة الاحتياطية على جلسات تسجيل دخول نشطة، لذا تشفر بكلمة مرور. بدون كلمة المرور لا يمكن فتحها. تربط المتصفحات تسجيل الدخول بحساب Windows الخاص بك، لذا قد يطلب منك جهاز آخر تسجيل الدخول مجددا.</sys:String>
+  <sys:String x:Key="Backup_Confirm">نسخ احتياطي</sys:String>
+  <sys:String x:Key="Restore_Title">استعادة نسخة احتياطية</sys:String>
+  <sys:String x:Key="Restore_Message">أدخل كلمة مرور هذه النسخة الاحتياطية.</sys:String>
+  <sys:String x:Key="Restore_Confirm">استعادة</sys:String>
+  <sys:String x:Key="Restore_Review" xml:space="preserve">ستتم إضافة "{0}" كملف تعريف جديد.
+
+البرنامج: {1}
+الوسائط الإضافية: {2}
+
+قم باستعادة النسخ الاحتياطية التي تثق بها فقط.</sys:String>
+  <sys:String x:Key="Restore_ExeMissing">لم يتم العثور على هذا البرنامج على هذا الجهاز. لن تتمكن من فتح ملف التعريف حتى تثبّت البرنامج.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmMessage">ستتم إزالة "{0}" من قائمة Katvera. سيبقى الجهاز الظاهري في إدارة Hyper-V ما لم تحدد المربع.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmCheck">حذف الجهاز الظاهري وقرصه نهائيا</sys:String>
+  <sys:String x:Key="RemoveDialog_VmDetail">يحذف كل ما بداخله. لا ينقل إلى سلة المحذوفات ولا يمكن التراجع عنه.</sys:String>
+  <sys:String x:Key="Field_Group">المجموعة (اختياري)</sys:String>
+  <sys:String x:Key="Field_GroupHint">تسرد ملفات التعريف في المجموعة نفسها معا وتفتح بنقرة واحدة.</sys:String>
+  <sys:String x:Key="Field_KeepOutput">الاحتفاظ بمجلد للمخرجات</sys:String>
+  <sys:String x:Key="Field_KeepOutputHint">يبقى مجلد "Katvera Çıktılar" على سطح مكتب البيئة المعزولة بعد الإغلاق. يمكن للبرامج داخل البيئة المعزولة الكتابة فيه. يحفظ ضمن Documents\Katvera.</sys:String>
+  <sys:String x:Key="Vm_Iso">صورة تثبيت Windows (.iso)</sys:String>
+  <sys:String x:Key="Vm_Memory">الذاكرة (ميجابايت)</sys:String>
+  <sys:String x:Key="Vm_Disk">الحد الأقصى لحجم القرص (جيجابايت)</sys:String>
+  <sys:String x:Key="Vm_Network">الاتصال بالإنترنت</sys:String>
+  <sys:String x:Key="Vm_Notice">يتم الحفاظ على كل شيء عند الإغلاق. الجهاز الظاهري منفصل عن نظام Windows لديك. تقوم بتثبيت Windows والتطبيق بداخله بنفسك. يتطلب الإنشاء والفتح ونقاط التحقق موافقة المسؤول في كل مرة.</sys:String>
+  <sys:String x:Key="Vm_InvalidNumbers">أدخل قيمًا رقمية لسعة الذاكرة وحجم القرص.</sys:String>
+  <sys:String x:Key="Settings_DesktopLabel">سطح المكتب</sys:String>
+  <sys:String x:Key="Settings_Tray">استمرار التشغيل في منطقة الإعلام عند إغلاق النافذة</sys:String>
+  <sys:String x:Key="Settings_Hotkey">إظهار قائمة التشغيل السريع عبر Ctrl+Alt+K</sys:String>
+  <sys:String x:Key="Settings_HotkeyHint">يعمل فقط أثناء تشغيل Katvera.</sys:String>
+  <sys:String x:Key="Settings_HotkeyTaken">يستخدم برنامج آخر الاختصار Ctrl+Alt+K بالفعل.</sys:String>
+  <sys:String x:Key="Settings_FileMenu">إضافة "فتح في Katvera" و"استنساخ باستخدام Katvera" إلى قائمة النقر بزر الفأرة الأيمن</sys:String>
+  <sys:String x:Key="Settings_FileMenuHint">تفتح نسخة من الملف أو المجلد في بيئة معزولة، ويبدأ البرنامج تلقائيا. في Windows 11 يوجد ضمن "إظهار مزيد من الخيارات".</sys:String>
+  <sys:String x:Key="Shell_OpenInSandbox">فتح في Katvera</sys:String>
+  <sys:String x:Key="Settings_Updates">التحقق من وجود إصدار جديد مرة يوميا</sys:String>
+  <sys:String x:Key="Settings_UpdatesHint">يتصل بـ GitHub. لا يتم تثبيت أي شيء دون موافقتك.</sys:String>
+  <sys:String x:Key="Update_Check">التحقق من التحديثات</sys:String>
+  <sys:String x:Key="Update_Desc">تأتي الإصدارات الجديدة من مستودع المشروع.</sys:String>
+  <sys:String x:Key="Update_None">لم يتم العثور على إصدار جديد.</sys:String>
+  <sys:String x:Key="Update_Available">الإصدار {0} متاح.</sys:String>
+  <sys:String x:Key="Update_AvailableStatus">Katvera {0} متاح. يمكنك تثبيته من صفحة حول.</sys:String>
+  <sys:String x:Key="Update_Install">تنزيل وتثبيت</sys:String>
+  <sys:String x:Key="Update_Working">جارٍ العمل…</sys:String>
+  <sys:String x:Key="Quick_Title">تشغيل سريع</sys:String>
+  <sys:String x:Key="Quick_Empty">لا توجد ملفات تعريف بعد.</sys:String>
+  <sys:String x:Key="Quick_OpenApp">فتح Katvera</sys:String>
+  <sys:String x:Key="Quick_Exit">إنهاء</sys:String>
+  <sys:String x:Key="Settings_ReadyLabel">جاهزة في كل بيئة معزولة</sys:String>
+  <sys:String x:Key="Settings_ReadyHint">تجهز التطبيقات التي تختارها مرة واحدة في الخلفية. بعد ذلك تكون جاهزة على سطح مكتب كل بيئة معزولة دون تثبيت، حتى بدون شبكة. لا تثبت على جهازك وتستخدم مساحة قرص فقط. لا يتم حفظ تسجيلات الدخول.</sys:String>
+  <sys:String x:Key="Settings_ReadyDownloading">جارٍ تجهيز التطبيقات المحددة في الخلفية. قد يستغرق هذا بضع دقائق…</sys:String>
+  <sys:String x:Key="Settings_ReadyDone">التطبيقات المحددة جاهزة في كل بيئة معزولة.</sys:String>
+  <sys:String x:Key="Settings_ReadyMissing">تعذر تجهيز بعض التطبيقات. أغلق أي بيئة معزولة مفتوحة وتحقق من اتصالك بالإنترنت. سيعيد Katvera المحاولة عند تشغيله في المرة القادمة.</sys:String>
+  <sys:String x:Key="Sandbox_AskTitle">كيف تريد فتح البيئة المعزولة؟</sys:String>
+  <sys:String x:Key="Sandbox_AskMessage">ما التطبيقات التي يجب تضمينها؟</sys:String>
+  <sys:String x:Key="Sandbox_WithApps">مع تطبيقات Katvera</sys:String>
+  <sys:String x:Key="Sandbox_WithAppsHint">تكون تطبيقات Chrome وLibreOffice وVLC و7-Zip والتطبيقات الأخرى المحددة في الإعدادات جاهزة على سطح المكتب.</sys:String>
+  <sys:String x:Key="Sandbox_Empty">فارغة تماما</sys:String>
+  <sys:String x:Key="Sandbox_EmptyHint">نظام Windows فقط وما يضيفه القالب.</sys:String>
+  <sys:String x:Key="Sandbox_ModeLabel">الوضع</sys:String>
+  <sys:String x:Key="Sandbox_ModeCustom">قالبي الخاص</sys:String>
+  <sys:String x:Key="Sandbox_Memory">الذاكرة (RAM)</sys:String>
+  <sys:String x:Key="Sandbox_DontAsk">عدم سؤالي مجددا</sys:String>
+  <sys:String x:Key="Sandbox_DontAskHint">يتم حفظ اختيارك. يمكنك تغييره من الإعدادات.</sys:String>
+  <sys:String x:Key="Sandbox_Open">فتح</sys:String>
+  <sys:String x:Key="Folders_Label">المجلدات المشتركة</sys:String>
+  <sys:String x:Key="Folders_Hint">في الوضع ذي المجلدات المشتركة، تعرض البيئة المعزولة هذه المجلدات على سطح مكتبها.</sys:String>
+  <sys:String x:Key="Folders_Pick">اختر مجلدا لمشاركته</sys:String>
+  <sys:String x:Key="Folders_Add">إضافة مجلد</sys:String>
+  <sys:String x:Key="Folders_Writable">السماح بالتعديل</sys:String>
+  <sys:String x:Key="Folders_WritableHint">عند التفعيل، يمكن للبرامج داخل البيئة المعزولة تعديل الملفات وحذفها في هذا المجلد.</sys:String>
+  <sys:String x:Key="Settings_StartLabel">عند فتح بيئة معزولة</sys:String>
+  <sys:String x:Key="Settings_StartHint">يمكن فتح كل بيئة معزولة مع تطبيقات Katvera، أو فتحها فارغة.</sys:String>
+  <sys:String x:Key="Settings_StartAsk">السؤال في كل مرة</sys:String>
+  <sys:String x:Key="Settings_SandboxMode">وضع البيئة المعزولة الفارغة</sys:String>
+  <sys:String x:Key="Settings_FileMode">وضع الملفات المفتوحة من قائمة النقر بزر الفأرة الأيمن</sys:String>
+  <sys:String x:Key="Settings_MemoryHint">ينطبق على كل قالب لم تُحدَّد فيه سعة الذاكرة.</sys:String>
+  <sys:String x:Key="Shell_OpenArchive">فتح الأرشيف في Katvera</sys:String>
+  <sys:String x:Key="Shell_Clone">استنساخ باستخدام Katvera</sys:String>
+  <sys:String x:Key="Shell_CloneFolder">استنساخ التطبيق الموجود في المجلد باستخدام Katvera</sys:String>
+  <sys:String x:Key="Clone_Name">اسم النسخة</sys:String>
+  <sys:String x:Key="Clone_Shortcut">وضع اختصار على سطح المكتب</sys:String>
+  <sys:String x:Key="Clone_OpenNow">فتحها عند الإنشاء</sys:String>
+  <sys:String x:Key="Clone_Create">استنساخ</sys:String>
+  <sys:String x:Key="Clones_OpenSandbox">فتح بيئة معزولة</sys:String>
+
+</ResourceDictionary>

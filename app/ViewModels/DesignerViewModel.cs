@@ -1323,6 +1323,13 @@ public sealed class DesignerViewModel : ObservableObject, IDisposable
                 {
                     return;
                 }
+
+                // The list still holds the version from before the save.
+                await LoadAsync(SelectedTemplateItem.Id);
+                if (SelectedTemplateItem is null)
+                {
+                    return;
+                }
             }
         }
 
@@ -1356,10 +1363,12 @@ public sealed class DesignerViewModel : ObservableObject, IDisposable
 
         try
         {
+            if (await SandboxQuestion.AskAsync(_services, _localization, _dialogs, SandboxPurpose.Profile) is not { } answer) return;
             var draft = BuildDraft();
             var result = await Task.Run(() =>
             {
-                var wsbPath = _services.Sandbox.Prepare(null, draft);
+                _services.Sandbox.RefreshCache(draft, answer.WithApps);
+                var wsbPath = _services.Sandbox.Prepare(null, draft, answer.WithApps);
                 return _services.Sandbox.Launch(wsbPath);
             });
 

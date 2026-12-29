@@ -1,0 +1,25 @@
+{
+  "id": "firefox",
+  "name": "Mozilla Firefox",
+  "executables": [
+    "firefox.exe"
+  ],
+  "knownPaths": [
+    "%ProgramFiles%\\Mozilla Firefox\\firefox.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "-no-remote",
+    "-profile",
+    "{profileDir}"
+  ],
+  "testedVersions": [
+    "162.0.2"
+  ],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "İki profil ayrı klasörlerle yan yana açıldı. İki hesapla oturum ayrımı henüz ölçülmedi.",
+    "en": "Two profiles ran side by side with separate folders. Separation of two signed-in accounts has not been measured yet."
+  },
+  "sourceUrl": "https://wiki.mozilla.org/Firefox/CommandLineOptions"
+}

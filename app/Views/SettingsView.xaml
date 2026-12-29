@@ -1,6 +1,7 @@
 <UserControl x:Class="Katvera.App.Views.SettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Katvera.App.Views"
              Background="{StaticResource WindowBgBrush}">
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <Grid Margin="28,22,28,24">
@@ -32,7 +33,7 @@
         <StackPanel>
           <TextBlock Text="{DynamicResource Settings_LanguageLabel}" FontWeight="SemiBold" FontSize="14" />
           <TextBlock Text="{DynamicResource Settings_LanguageHint}" Style="{StaticResource SecondaryTextStyle}" Margin="0,3,0,12" />
-          <ComboBox ItemsSource="{Binding Languages}"
+          <ComboBox AutomationProperties.Name="{DynamicResource Settings_LanguageLabel}" ItemsSource="{Binding Languages}"
                     SelectedItem="{Binding SelectedLanguage}"
                     DisplayMemberPath="DisplayName"
                     AutomationProperties.AutomationId="SettingsLanguageCombo"
@@ -51,11 +52,77 @@
         <StackPanel>
           <TextBlock Text="{DynamicResource Settings_DefaultTemplateLabel}" FontWeight="SemiBold" FontSize="14" />
           <TextBlock Text="{DynamicResource Settings_DefaultTemplateHint}" Style="{StaticResource SecondaryTextStyle}" Margin="0,3,0,12" />
-          <ComboBox ItemsSource="{Binding TemplateOptions}"
+          <ComboBox AutomationProperties.Name="{DynamicResource Settings_DefaultTemplateLabel}" ItemsSource="{Binding TemplateOptions}"
                     SelectedItem="{Binding SelectedDefaultTemplate}"
                     DisplayMemberPath="DisplayName"
                     Width="340"
                     HorizontalAlignment="Left" />
+        </StackPanel>
+      </Border>
+
+      <!-- Ready apps -->
+      <Border Background="{StaticResource SurfaceBgBrush}"
+              BorderBrush="{StaticResource BorderSubtleBrush}"
+              BorderThickness="1"
+              CornerRadius="7"
+              Padding="18,16"
+              Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock Text="{DynamicResource Settings_StartLabel}" FontWeight="SemiBold" FontSize="14" />
+          <TextBlock Text="{DynamicResource Settings_StartHint}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,3,0,12" />
+          <ComboBox AutomationProperties.Name="{DynamicResource Settings_StartLabel}" ItemsSource="{Binding StartOptions}"
+                    SelectedItem="{Binding SelectedStart}"
+                    DisplayMemberPath="DisplayName"
+                    AutomationProperties.AutomationId="SettingsStartCombo"
+                    Width="340"
+                    HorizontalAlignment="Left"
+                    Margin="0,0,0,16" />
+          <TextBlock Text="{DynamicResource Settings_SandboxMode}" Style="{StaticResource FieldLabelStyle}" />
+          <ComboBox AutomationProperties.Name="{DynamicResource Settings_SandboxMode}" ItemsSource="{Binding ModeOptions}" SelectedItem="{Binding SandboxTemplate}"
+                    DisplayMemberPath="DisplayName" Width="340" HorizontalAlignment="Left" Margin="0,0,0,12" />
+          <TextBlock Text="{DynamicResource Settings_FileMode}" Style="{StaticResource FieldLabelStyle}" />
+          <ComboBox AutomationProperties.Name="{DynamicResource Settings_FileMode}" ItemsSource="{Binding ModeOptions}" SelectedItem="{Binding FileTemplate}"
+                    DisplayMemberPath="DisplayName" Width="340" HorizontalAlignment="Left" Margin="0,0,0,12" />
+          <TextBlock Text="{DynamicResource Sandbox_Memory}" Style="{StaticResource FieldLabelStyle}" />
+          <ComboBox AutomationProperties.Name="{DynamicResource Sandbox_Memory}" ItemsSource="{Binding MemoryOptions}" SelectedItem="{Binding Memory}"
+                    DisplayMemberPath="DisplayName" Width="130" HorizontalAlignment="Left" />
+          <TextBlock Text="{DynamicResource Settings_MemoryHint}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="0,4,0,16" />
+          <TextBlock Text="{DynamicResource Folders_Label}" FontWeight="SemiBold" FontSize="14" />
+          <TextBlock Text="{DynamicResource Folders_Hint}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,3,0,12" />
+          <local:SharedFoldersEditor DataContext="{Binding SharedFolders}" Margin="0,0,0,20" />
+          <TextBlock Text="{DynamicResource Settings_ReadyLabel}" FontWeight="SemiBold" FontSize="14" />
+          <TextBlock Text="{DynamicResource Settings_ReadyHint}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,3,0,10" />
+          <ItemsControl ItemsSource="{Binding ReadyApps}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="2" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" Margin="0,4,0,4" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- Desktop -->
+      <Border Background="{StaticResource SurfaceBgBrush}"
+              BorderBrush="{StaticResource BorderSubtleBrush}"
+              BorderThickness="1"
+              CornerRadius="7"
+              Padding="18,16"
+              Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock Text="{DynamicResource Settings_DesktopLabel}" FontWeight="SemiBold" FontSize="14" />
+          <CheckBox Content="{DynamicResource Settings_Tray}" IsChecked="{Binding Tray}" Margin="0,12,0,0" />
+          <CheckBox Content="{DynamicResource Settings_Hotkey}" IsChecked="{Binding Hotkey}" Margin="0,12,0,0" />
+          <TextBlock Text="{DynamicResource Settings_HotkeyHint}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="28,4,0,0" />
+          <CheckBox Content="{DynamicResource Settings_FileMenu}" IsChecked="{Binding FileMenu}" IsEnabled="{Binding CanUseFileMenu}" Margin="0,12,0,0" />
+          <TextBlock Text="{DynamicResource Settings_FileMenuHint}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="28,4,0,0" />
+          <CheckBox Content="{DynamicResource Settings_Updates}" IsChecked="{Binding CheckUpdates}" Margin="0,12,0,0" />
+          <TextBlock Text="{DynamicResource Settings_UpdatesHint}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="28,4,0,0" />
         </StackPanel>
       </Border>
 
@@ -74,7 +141,7 @@
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBox Grid.Column="0"
+            <TextBox AutomationProperties.Name="{DynamicResource Settings_DataFolderLabel}" Grid.Column="0"
                      Text="{Binding DataFolderPath, Mode=OneWay}"
                      IsReadOnly="True"
                      Margin="0,0,10,0" />

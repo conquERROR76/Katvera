@@ -26,7 +26,7 @@ public partial class DesignerView : UserControl
 
     private void OnDesignerSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        var compact = e.NewSize.Width < 820;
+        var compact = e.NewSize.Width < 980;
         if (IsCompactLayout != compact)
         {
             IsCompactLayout = compact;

@@ -309,6 +309,14 @@
                               Padding="12,6"
                               MinHeight="32"
                               Margin="0,0,8,0" />
+
+                      <Button Content="{DynamicResource Designer_Duplicate}"
+                              Command="{Binding DuplicateTemplateCommand}"
+                              AutomationProperties.AutomationId="CopyTemplateButton"
+                              Visibility="{Binding IsEditable, Converter={StaticResource BoolToVis}}"
+                              Padding="12,6"
+                              MinHeight="32"
+                              Margin="0,0,8,0" />
                     </StackPanel>
 
                     <Button Content="{Binding TestButtonText}"
@@ -352,7 +360,7 @@
                         <ContextMenu>
                           <MenuItem Header="{DynamicResource Designer_SetAsDefault}" Command="{Binding SetAsDefaultCommand}" />
                           <MenuItem Header="{DynamicResource Designer_Export}" Command="{Binding ExportTemplateCommand}" />
-                          <MenuItem Header="{DynamicResource Designer_DuplicateToEdit}"
+                          <MenuItem Header="{DynamicResource Designer_Duplicate}"
                                     Command="{Binding DuplicateTemplateCommand}"
                                     Visibility="{Binding IsEditable, Converter={StaticResource BoolToVis}}" />
                           <MenuItem Header="{DynamicResource Common_Delete}"
@@ -408,13 +416,13 @@
                 <UniformGrid Style="{StaticResource ResponsivePairGridStyle}" Margin="0,0,0,4">
                   <StackPanel Style="{StaticResource PairLeftFieldStyle}">
                     <TextBlock Text="{DynamicResource Designer_NameTr}" Style="{StaticResource FieldLabelStyle}" />
-                    <TextBox Text="{Binding NameTr, UpdateSourceTrigger=PropertyChanged}"
+                    <TextBox AutomationProperties.Name="{DynamicResource Designer_NameTr}" Text="{Binding NameTr, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.AutomationId="DesignerNameTrTextBox"
                              IsReadOnly="{Binding IsSelectedBuiltIn}" />
                   </StackPanel>
                   <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="{DynamicResource Designer_NameEn}" Style="{StaticResource FieldLabelStyle}" />
-                    <TextBox Text="{Binding NameEn, UpdateSourceTrigger=PropertyChanged}"
+                    <TextBox AutomationProperties.Name="{DynamicResource Designer_NameEn}" Text="{Binding NameEn, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.AutomationId="DesignerNameEnTextBox"
                              IsReadOnly="{Binding IsSelectedBuiltIn}" />
                   </StackPanel>
@@ -423,7 +431,7 @@
                 <UniformGrid Style="{StaticResource ResponsivePairGridStyle}" Margin="0,0,0,4">
                   <StackPanel Style="{StaticResource PairLeftFieldStyle}">
                     <TextBlock Text="{DynamicResource Designer_DescTr}" Style="{StaticResource FieldLabelStyle}" />
-                    <TextBox Text="{Binding DescTr, UpdateSourceTrigger=PropertyChanged}"
+                    <TextBox AutomationProperties.Name="{DynamicResource Designer_DescTr}" Text="{Binding DescTr, UpdateSourceTrigger=PropertyChanged}"
                              IsReadOnly="{Binding IsSelectedBuiltIn}"
                              TextWrapping="Wrap"
                              VerticalContentAlignment="Top"
@@ -432,7 +440,7 @@
                   </StackPanel>
                   <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="{DynamicResource Designer_DescEn}" Style="{StaticResource FieldLabelStyle}" />
-                    <TextBox Text="{Binding DescEn, UpdateSourceTrigger=PropertyChanged}"
+                    <TextBox AutomationProperties.Name="{DynamicResource Designer_DescEn}" Text="{Binding DescEn, UpdateSourceTrigger=PropertyChanged}"
                              IsReadOnly="{Binding IsSelectedBuiltIn}"
                              TextWrapping="Wrap"
                              VerticalContentAlignment="Top"
@@ -444,11 +452,11 @@
                 <UniformGrid Style="{StaticResource ResponsivePairGridStyle}">
                   <StackPanel Style="{StaticResource PairLeftFieldStyle}">
                     <TextBlock Text="{DynamicResource Designer_Version}" Style="{StaticResource FieldLabelStyle}" />
-                    <TextBox Text="{Binding Version, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsSelectedBuiltIn}" />
+                    <TextBox AutomationProperties.Name="{DynamicResource Designer_Version}" Text="{Binding Version, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsSelectedBuiltIn}" />
                   </StackPanel>
                   <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="{DynamicResource Designer_Method}" Style="{StaticResource FieldLabelStyle}" />
-                    <ComboBox ItemsSource="{Binding MethodChoices}"
+                    <ComboBox AutomationProperties.Name="{DynamicResource Designer_Method}" ItemsSource="{Binding MethodChoices}"
                               SelectedItem="{Binding SelectedMethodChoice}"
                               DisplayMemberPath="Label"
                               IsEnabled="{Binding IsEditable}" />
@@ -464,7 +472,7 @@
                 <UniformGrid Style="{StaticResource ResponsivePairGridStyle}" Margin="0,0,0,4">
                   <StackPanel Style="{StaticResource PairLeftFieldStyle}">
                     <TextBlock Text="{DynamicResource Designer_MemoryMB}" Style="{StaticResource FieldLabelStyle}" />
-                    <TextBox Text="{Binding MemoryInMBText, UpdateSourceTrigger=PropertyChanged}"
+                    <TextBox AutomationProperties.Name="{DynamicResource Designer_MemoryMB}" Text="{Binding MemoryInMBText, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.AutomationId="DesignerMemoryTextBox"
                              IsReadOnly="{Binding IsSelectedBuiltIn}" />
                     <Border Background="{StaticResource ErrorBgBrush}"
@@ -480,7 +488,7 @@
                   </StackPanel>
                   <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="{DynamicResource Designer_CpuCount}" Style="{StaticResource FieldLabelStyle}" />
-                    <TextBox Text="{Binding CpuCountText, UpdateSourceTrigger=PropertyChanged}"
+                    <TextBox AutomationProperties.Name="{DynamicResource Designer_CpuCount}" Text="{Binding CpuCountText, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.AutomationId="DesignerCpuTextBox"
                              IsReadOnly="{Binding IsSelectedBuiltIn}" />
                     <Border Background="{StaticResource ErrorBgBrush}"
@@ -499,7 +507,7 @@
                 <UniformGrid Style="{StaticResource ResponsivePairGridStyle}">
                   <StackPanel Style="{StaticResource PairLeftFieldStyle}">
                     <TextBlock Text="{DynamicResource Designer_Theme}" Style="{StaticResource FieldLabelStyle}" />
-                    <ComboBox ItemsSource="{Binding ThemeChoices}"
+                    <ComboBox AutomationProperties.Name="{DynamicResource Designer_Theme}" ItemsSource="{Binding ThemeChoices}"
                               SelectedItem="{Binding SelectedThemeChoice}"
                               DisplayMemberPath="Label"
                               IsEnabled="{Binding IsEditable}" />
@@ -507,7 +515,7 @@
                   </StackPanel>
                   <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="{DynamicResource Designer_Language}" Style="{StaticResource FieldLabelStyle}" />
-                    <TextBox Text="{Binding LanguageTag, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsSelectedBuiltIn}" />
+                    <TextBox AutomationProperties.Name="{DynamicResource Designer_Language}" Text="{Binding LanguageTag, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsSelectedBuiltIn}" />
                     <ItemsControl ItemsSource="{Binding IssuesLanguage}" ItemTemplate="{StaticResource InlineIssueItemTemplate}" />
                   </StackPanel>
                 </UniformGrid>
@@ -574,7 +582,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <TextBox Grid.Column="0" Text="{Binding NewCustomDependency, UpdateSourceTrigger=PropertyChanged}" ToolTip="{DynamicResource Designer_CustomDependencyHint}" Margin="0,0,8,0" />
+                  <TextBox Grid.Column="0" AutomationProperties.Name="{DynamicResource Designer_CustomDependencyHint}" Text="{Binding NewCustomDependency, UpdateSourceTrigger=PropertyChanged}" ToolTip="{DynamicResource Designer_CustomDependencyHint}" Margin="0,0,8,0" />
                   <Button Grid.Column="1" Content="{DynamicResource Common_Add}" Command="{Binding AddCustomDependencyCommand}" MinWidth="76" />
                 </Grid>
                 <ItemsControl ItemsSource="{Binding IssuesDependencies}" ItemTemplate="{StaticResource InlineIssueItemTemplate}" />
@@ -609,7 +617,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <TextBox Grid.Column="0" Text="{Binding NewFeatureText, UpdateSourceTrigger=PropertyChanged}" ToolTip="{DynamicResource Designer_FeaturePlaceholder}" Margin="0,0,8,0" />
+                  <TextBox Grid.Column="0" AutomationProperties.Name="{DynamicResource Designer_FeaturePlaceholder}" Text="{Binding NewFeatureText, UpdateSourceTrigger=PropertyChanged}" ToolTip="{DynamicResource Designer_FeaturePlaceholder}" Margin="0,0,8,0" />
                   <Button Grid.Column="1" Content="{DynamicResource Common_Add}" Command="{Binding AddFeatureCommand}" MinWidth="76" />
                 </Grid>
                 <ItemsControl ItemsSource="{Binding IssuesWindowsFeatures}" ItemTemplate="{StaticResource InlineIssueItemTemplate}" />
@@ -648,7 +656,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Margin="0,0,8,0">
                               <TextBlock Text="{DynamicResource Designer_AppName}" Style="{StaticResource FieldLabelStyle}" />
-                              <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                              <TextBox AutomationProperties.Name="{DynamicResource Designer_AppName}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
                                        IsReadOnly="{Binding DataContext.IsSelectedBuiltIn, RelativeSource={RelativeSource AncestorType=UserControl}}" />
                             </StackPanel>
                             <Button Grid.Column="1"
@@ -667,7 +675,7 @@
                               <ColumnDefinition Width="*" />
                               <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox Grid.Column="0"
+                            <TextBox AutomationProperties.Name="{DynamicResource Designer_InstallerPath}" Grid.Column="0"
                                      Text="{Binding InstallerPath, UpdateSourceTrigger=PropertyChanged}"
                                      IsReadOnly="{Binding DataContext.IsSelectedBuiltIn, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                      Margin="0,0,8,0" />
@@ -680,7 +688,7 @@
 
                           <TextBlock Text="{DynamicResource Designer_InstallerArgs}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,2" />
                           <TextBlock Text="{DynamicResource Designer_InstallerArgsHint}" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6" />
-                          <TextBox Text="{Binding ArgumentsText, UpdateSourceTrigger=PropertyChanged}"
+                          <TextBox AutomationProperties.Name="{DynamicResource Designer_InstallerArgs}" Text="{Binding ArgumentsText, UpdateSourceTrigger=PropertyChanged}"
                                    IsReadOnly="{Binding DataContext.IsSelectedBuiltIn, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                    AcceptsReturn="True"
                                    TextWrapping="NoWrap"

@@ -35,7 +35,7 @@
 
   <!-- Methods / Compatibility / Severity / Theme -->
   <sys:String x:Key="Method_LightProfile">Hafif klon</sys:String>
-  <sys:String x:Key="Method_IsolatedClone">İzole klon</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">Kalıcı sandbox klonu</sys:String>
   <sys:String x:Key="Method_WindowsSandbox">Tam sandbox</sys:String>
 
   <sys:String x:Key="Compat_Verified">Doğrulandı</sys:String>
@@ -143,7 +143,7 @@
   <sys:String x:Key="Designer_MoreActions">Diğer işlemler</sys:String>
   <sys:String x:Key="Designer_BuiltInBadge">Yerleşik</sys:String>
   <sys:String x:Key="Designer_DefaultBadge">Varsayılan</sys:String>
-  <sys:String x:Key="Designer_UnsavedChanges">Kaydedilmemiş değişiklikler</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">Kaydedilmedi</sys:String>
   <sys:String x:Key="Designer_BuiltInNotice">Yerleşik şablonlar salt okunurdur. Değişiklik yapmak için kopyalayın.</sys:String>
   <sys:String x:Key="Designer_DuplicateToEdit">Düzenlemek için kopyala</sys:String>
   <sys:String x:Key="Designer_SetAsDefault">Varsayılan yap</sys:String>
@@ -253,5 +253,118 @@
   <sys:String x:Key="ErrorDialog_DefaultTitle">Bir hata oluştu</sys:String>
   <sys:String x:Key="ErrorDialog_ShowDetails">Teknik ayrıntılar</sys:String>
   <sys:String x:Key="ErrorDialog_Unexpected">Beklenmeyen bir hata oluştu.</sys:String>
+  <sys:String x:Key="Designer_Duplicate">Kopyala</sys:String>
+  <sys:String x:Key="Filter_Programs">Programlar</sys:String>
+  <sys:String x:Key="Filter_AllFiles">Tüm dosyalar</sys:String>
+
+  <sys:String x:Key="Method_PersistentVm">Kalıcı sanal makine</sys:String>
+  <sys:String x:Key="Common_More">Diğer işlemler</sys:String>
+  <sys:String x:Key="Clones_Restore">Yedekten geri yükle</sys:String>
+  <sys:String x:Key="Clones_Copy">Ayarlarıyla kopyala</sys:String>
+  <sys:String x:Key="Clones_CopyName">{0} (kopya)</sys:String>
+  <sys:String x:Key="Clones_Backup">Yedekle…</sys:String>
+  <sys:String x:Key="Clones_BackupDone">Yedek kaydedildi: {0}</sys:String>
+  <sys:String x:Key="Clones_RestoreDone">"{0}" geri yüklendi.</sys:String>
+  <sys:String x:Key="Clones_OpenOutputs">Çıktılar klasörünü aç</sys:String>
+  <sys:String x:Key="Clones_OutputsKept">Çıktılar klasörü korunur</sys:String>
+  <sys:String x:Key="Clones_OpenGroup">Grubu aç</sys:String>
+  <sys:String x:Key="Clones_NoGroup">Grupsuz</sys:String>
+  <sys:String x:Key="Clones_GroupSandboxSkipped">{0}: Windows aynı anda tek sandbox açabildiği için atlandı.</sys:String>
+  <sys:String x:Key="Clones_VmCheckpoint">Anlık görüntü al</sys:String>
+  <sys:String x:Key="Clones_VmCheckpointDone">Anlık görüntü alındı.</sys:String>
+  <sys:String x:Key="Clones_VmRevert">Son anlık görüntüye dön…</sys:String>
+  <sys:String x:Key="Clones_VmRevertDone">Sanal makine son anlık görüntüye döndü.</sys:String>
+  <sys:String x:Key="Clones_VmRevertMessage">"{0}" son anlık görüntüye dönecek. O andan sonraki tüm değişiklikler kalıcı olarak silinir.</sys:String>
+  <sys:String x:Key="Clones_VmRevertConfirm">Geri dön</sys:String>
+  <sys:String x:Key="Filter_Backup">Katvera yedeği</sys:String>
+  <sys:String x:Key="Filter_Iso">Windows kurulum dosyası</sys:String>
+  <sys:String x:Key="Password_Label">Parola (en az 8 karakter)</sys:String>
+  <sys:String x:Key="Password_Repeat">Parolayı yineleyin</sys:String>
+  <sys:String x:Key="Password_Mismatch">Parolalar aynı değil.</sys:String>
+  <sys:String x:Key="Password_TooShort">Parola en az 8 karakter olmalı.</sys:String>
+  <sys:String x:Key="Backup_Title">Profili yedekle</sys:String>
+  <sys:String x:Key="Backup_Message">Yedek, açık oturumlarınızı içerebilir. Bu yüzden parolayla şifrelenir. Parolayı unutursanız yedek açılamaz. Tarayıcılar oturumları Windows hesabınıza bağlar, bu yüzden başka bir bilgisayarda yeniden giriş gerekebilir.</sys:String>
+  <sys:String x:Key="Backup_Confirm">Yedekle</sys:String>
+  <sys:String x:Key="Restore_Title">Yedeği geri yükle</sys:String>
+  <sys:String x:Key="Restore_Message">Bu yedeğin parolasını girin.</sys:String>
+  <sys:String x:Key="Restore_Confirm">Geri yükle</sys:String>
+  <sys:String x:Key="Restore_Review" xml:space="preserve">"{0}" yeni profil olarak eklenecek.
+
+Program: {1}
+Ek bağımsız değişkenler: {2}
+
+Yalnızca güvendiğiniz bir yedeği geri yükleyin.</sys:String>
+  <sys:String x:Key="Restore_ExeMissing">Bu program bu bilgisayarda bulunamadı. Kurana kadar profil açılmaz.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmMessage">"{0}" profili Katvera listesinden kaldırılacak. Kutuyu işaretlemezseniz sanal makine Hyper-V Yöneticisi'nde kalır.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmCheck">Sanal makineyi ve diskini kalıcı olarak sil</sys:String>
+  <sys:String x:Key="RemoveDialog_VmDetail">İçindeki her şey silinir. Geri Dönüşüm Kutusu'na gitmez, geri alınamaz.</sys:String>
+  <sys:String x:Key="Field_Group">Grup (isteğe bağlı)</sys:String>
+  <sys:String x:Key="Field_GroupHint">Aynı gruptaki profiller birlikte listelenir ve tek tıkla açılır.</sys:String>
+  <sys:String x:Key="Field_KeepOutput">Çıktılar klasörünü koru</sys:String>
+  <sys:String x:Key="Field_KeepOutputHint">Sandbox masaüstündeki "Katvera Çıktılar" klasörü kapanınca silinmez. Sandbox içindeki programlar bu klasöre yazabilir. Belgeler\Katvera altında durur.</sys:String>
+  <sys:String x:Key="Vm_Iso">Windows kurulum dosyası (.iso)</sys:String>
+  <sys:String x:Key="Vm_Memory">Bellek (MB)</sys:String>
+  <sys:String x:Key="Vm_Disk">En fazla disk (GB)</sys:String>
+  <sys:String x:Key="Vm_Network">İnternete bağlansın</sys:String>
+  <sys:String x:Key="Vm_Notice">Kapatınca her şey korunur. Sanal makine sizin Windows'unuzdan ayrıdır. Windows'u ve uygulamayı içine siz kurarsınız. Oluşturma, açma ve anlık görüntü için her seferinde yönetici onayı istenir.</sys:String>
+  <sys:String x:Key="Vm_InvalidNumbers">Bellek ve disk için sayı girin.</sys:String>
+  <sys:String x:Key="Settings_DesktopLabel">Masaüstü</sys:String>
+  <sys:String x:Key="Settings_Tray">Pencereyi kapatınca bildirim alanında çalışsın</sys:String>
+  <sys:String x:Key="Settings_Hotkey">Ctrl+Alt+K hızlı açma menüsünü göstersin</sys:String>
+  <sys:String x:Key="Settings_HotkeyHint">Yalnızca Katvera çalışırken geçerlidir.</sys:String>
+  <sys:String x:Key="Settings_HotkeyTaken">Ctrl+Alt+K başka bir program tarafından kullanılıyor.</sys:String>
+  <sys:String x:Key="Settings_FileMenu">Sağ tık menüsüne "Katvera ortamında aç" ve "Katvera ile klonla" ekle</sys:String>
+  <sys:String x:Key="Settings_FileMenuHint">Dosyanın veya klasörün kopyası sandbox'ta açılır, program ise kendiliğinden başlar. Windows 11'de "Daha fazla seçenek göster" altındadır.</sys:String>
+  <sys:String x:Key="Shell_OpenInSandbox">Katvera ortamında aç</sys:String>
+  <sys:String x:Key="Settings_Updates">Günde bir kez yeni sürüm denetle</sys:String>
+  <sys:String x:Key="Settings_UpdatesHint">GitHub'a bağlanır. Kurulum siz onaylamadan başlamaz.</sys:String>
+  <sys:String x:Key="Update_Check">Güncellemeleri denetle</sys:String>
+  <sys:String x:Key="Update_Desc">Yeni sürümler proje deposundan gelir.</sys:String>
+  <sys:String x:Key="Update_None">Yeni yayın bulunamadı.</sys:String>
+  <sys:String x:Key="Update_Available">{0} sürümü hazır.</sys:String>
+  <sys:String x:Key="Update_AvailableStatus">Katvera {0} hazır. Hakkında ekranından kurabilirsiniz.</sys:String>
+  <sys:String x:Key="Update_Install">İndir ve kur</sys:String>
+  <sys:String x:Key="Update_Working">Çalışıyor…</sys:String>
+  <sys:String x:Key="Quick_Title">Hızlı aç</sys:String>
+  <sys:String x:Key="Quick_Empty">Henüz profil yok.</sys:String>
+  <sys:String x:Key="Quick_OpenApp">Katvera'yı aç</sys:String>
+  <sys:String x:Key="Quick_Exit">Çık</sys:String>
+  <sys:String x:Key="Settings_ReadyLabel">Her sandbox'ta hazır gelsin</sys:String>
+  <sys:String x:Key="Settings_ReadyHint">Seçtiğiniz uygulamalar arka planda bir kez hazırlanır. Sonra her sandbox'ta kurulum beklemeden masaüstünde hazır gelir, ağ kapalı olsa bile. Bilgisayarınıza kurulmazlar, yalnızca disk alanı kullanırlar. Oturumlar korunmaz.</sys:String>
+  <sys:String x:Key="Settings_ReadyDownloading">Seçilen uygulamalar arka planda hazırlanıyor. Birkaç dakika sürebilir…</sys:String>
+  <sys:String x:Key="Settings_ReadyDone">Seçilen uygulamalar her sandbox'ta hazır.</sys:String>
+  <sys:String x:Key="Settings_ReadyMissing">Bazı uygulamalar hazırlanamadı. Açık sandbox varsa kapatın ve internet bağlantısını denetleyin. Katvera sonraki açılışta yeniden dener.</sys:String>
+  <sys:String x:Key="Sandbox_AskTitle">Sandbox nasıl açılsın?</sys:String>
+  <sys:String x:Key="Sandbox_AskMessage">Hangi uygulamalar olsun?</sys:String>
+  <sys:String x:Key="Sandbox_WithApps">Katvera uygulamalarıyla</sys:String>
+  <sys:String x:Key="Sandbox_WithAppsHint">Chrome, LibreOffice, VLC, 7-Zip ve ayarlarda seçili diğer uygulamalar masaüstünde hazır gelir.</sys:String>
+  <sys:String x:Key="Sandbox_Empty">Bomboş</sys:String>
+  <sys:String x:Key="Sandbox_EmptyHint">Yalnızca Windows ve şablonun kendi eklentileri olur.</sys:String>
+  <sys:String x:Key="Sandbox_ModeLabel">Mod</sys:String>
+  <sys:String x:Key="Sandbox_ModeCustom">Kendi şablonum</sys:String>
+  <sys:String x:Key="Sandbox_Memory">Bellek (RAM)</sys:String>
+  <sys:String x:Key="Sandbox_DontAsk">Bu soruyu bir daha sorma</sys:String>
+  <sys:String x:Key="Sandbox_DontAskHint">Seçiminiz hatırlanır. Ayarlar ekranından değiştirebilirsiniz.</sys:String>
+  <sys:String x:Key="Sandbox_Open">Aç</sys:String>
+  <sys:String x:Key="Folders_Label">Ortak klasörler</sys:String>
+  <sys:String x:Key="Folders_Hint">Klasör paylaşımlı modda sandbox bu klasörleri masaüstünde gösterir.</sys:String>
+  <sys:String x:Key="Folders_Pick">Paylaşılacak klasörü seçin</sys:String>
+  <sys:String x:Key="Folders_Add">Klasör ekle</sys:String>
+  <sys:String x:Key="Folders_Writable">Değiştirebilsin</sys:String>
+  <sys:String x:Key="Folders_WritableHint">Açıkken sandbox içindeki programlar bu klasördeki dosyaları değiştirebilir ve silebilir.</sys:String>
+  <sys:String x:Key="Settings_StartLabel">Sandbox açılırken</sys:String>
+  <sys:String x:Key="Settings_StartHint">Katvera uygulamaları her sandbox'a eklenebilir veya sandbox boş açılabilir.</sys:String>
+  <sys:String x:Key="Settings_StartAsk">Her seferinde sor</sys:String>
+  <sys:String x:Key="Settings_SandboxMode">Boş sandbox modu</sys:String>
+  <sys:String x:Key="Settings_FileMode">Sağ tıkla açılan dosyaların modu</sys:String>
+  <sys:String x:Key="Settings_MemoryHint">Kendi belleğini belirlemeyen tüm şablonlarda geçerlidir.</sys:String>
+  <sys:String x:Key="Shell_OpenArchive">Arşivi Katvera ortamında aç</sys:String>
+  <sys:String x:Key="Shell_Clone">Katvera ile klonla</sys:String>
+  <sys:String x:Key="Shell_CloneFolder">İçindeki uygulamayı Katvera ile klonla</sys:String>
+  <sys:String x:Key="Clone_Name">Klon adı</sys:String>
+  <sys:String x:Key="Clone_Shortcut">Masaüstüne kısayol koy</sys:String>
+  <sys:String x:Key="Clone_OpenNow">Oluşturunca aç</sys:String>
+  <sys:String x:Key="Clone_Create">Klonla</sys:String>
+  <sys:String x:Key="Clones_OpenSandbox">Sandbox aç</sys:String>
 
 </ResourceDictionary>

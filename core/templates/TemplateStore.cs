@@ -12,8 +12,13 @@ internal sealed class TemplateStore(KatveraPaths paths, ISandboxService sandbox)
     {
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
     };
-    private static readonly Regex Secret = new(
-        @"password|passwd|(?:^|\W)pwd\b|token|secret|api[\s_-]*key|cookie|authorization\s*:|bearer\s+|://[^/\s]+:[^/\s]+@|sk-[a-z0-9_-]{16,}|gh[pousr]_[a-z0-9]+|eyJ[\w-]+\.[\w-]+\.",
+    // Names and paths may say "1Password" or "task-scheduler". Only real values count there.
+    private static readonly Regex SecretValue = new(
+        @"(?:password|passwd|pwd|token|secret|api[\s_-]*key|cookie|authorization)\s*[:=]\s*\S|bearer\s+\S|://[^/\s]+:[^/\s]+@|(?:^|[^a-z0-9])(?:sk-[a-z0-9_-]{16,}|gh[pousr]_[a-z0-9]{16,})|eyJ[\w-]+\.[\w-]+\.",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    // Free text and arguments are where a secret is likely to be pasted.
+    private static readonly Regex SecretHint = new(
+        @"password|passwd|(?:^|\W)pwd\b|token|secret|api[\s_-]*key|cookie|authorization\s*:|bearer\s+|://[^/\s]+:[^/\s]+@",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
 
     public bool IsBuiltIn(string id) => builtIns.Any(t => t.Id == id);
@@ -45,12 +50,20 @@ internal sealed class TemplateStore(KatveraPaths paths, ISandboxService sandbox)
         return result;
     }
 
-    private static bool Sensitive(EnvironmentTemplate template) =>
-        ContainsSecret(JsonSerializer.SerializeToElement(template, Strict));
+    private static bool Sensitive(EnvironmentTemplate template) => SensitiveSetting(template) != null;
+
+    /// <summary>Name of the first property that seems to hold a secret, or null.</summary>
+    private static string? SensitiveSetting(EnvironmentTemplate template)
+    {
+        if (SecretHint.IsMatch(template.Description.Tr) || SecretHint.IsMatch(template.Description.En)) return nameof(template.Description);
+        if (template.Apps.Any(a => a.Arguments.Any(SecretHint.IsMatch))) return nameof(template.Apps);
+        return typeof(EnvironmentTemplate).GetProperties()
+            .FirstOrDefault(p => ContainsSecret(JsonSerializer.SerializeToElement(p.GetValue(template), Strict)))?.Name;
+    }
 
     private static bool ContainsSecret(JsonElement value) => value.ValueKind switch
     {
-        JsonValueKind.String => Secret.IsMatch(value.GetString()!),
+        JsonValueKind.String => SecretValue.IsMatch(value.GetString()!),
         JsonValueKind.Array => value.EnumerateArray().Any(ContainsSecret),
         JsonValueKind.Object => value.EnumerateObject().Any(p => ContainsSecret(p.Value)),
         _ => false
@@ -99,8 +112,8 @@ internal sealed class TemplateStore(KatveraPaths paths, ISandboxService sandbox)
         var issues = sandbox.Validate(template).ToList();
         if (IsBuiltIn(template.Id))
             issues.Add(new(IssueSeverity.Error, nameof(template.Id), new("Yerleşik şablon değiştirilemez.", "Built-in templates cannot be replaced.")));
-        if (Sensitive(template))
-            issues.Add(new(IssueSeverity.Error, nameof(template.Apps), new("Şablonda parola, anahtar veya oturum bilgisi olabilir.", "The template may contain a password, key or session data.")));
+        if (SensitiveSetting(template) is { } setting)
+            issues.Add(new(IssueSeverity.Error, setting, new("Şablonda parola, anahtar veya oturum bilgisi olabilir.", "The template may contain a password, key or session data.")));
         return issues;
     }
 
@@ -108,7 +121,10 @@ internal sealed class TemplateStore(KatveraPaths paths, ISandboxService sandbox)
     {
         var template = Read(filePath);
         var previous = builtIns.FirstOrDefault(t => t.Id == template.Id);
-        if (previous == null && File.Exists(UserFile(template.Id))) previous = Read(UserFile(template.Id));
+        bool replaces = previous != null || File.Exists(UserFile(template.Id));
+        if (previous == null && replaces)
+            try { previous = Read(UserFile(template.Id)); }
+            catch (InvalidDataException) { } // A damaged old copy must not block the good file. Save sets it aside.
         var changes = new List<TemplateChange>();
         foreach (var property in typeof(EnvironmentTemplate).GetProperties())
         {
@@ -121,7 +137,7 @@ internal sealed class TemplateStore(KatveraPaths paths, ISandboxService sandbox)
             string after = Format(template);
             if (before != after) changes.Add(new(property.Name, before, after));
         }
-        return new(template, previous != null, changes, Issues(template));
+        return new(template, replaces, changes, Issues(template));
     }
 
     public void Import(TemplateImportPreview preview)

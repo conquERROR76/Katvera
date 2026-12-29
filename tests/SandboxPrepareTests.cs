@@ -174,7 +174,7 @@ public sealed class SandboxPrepareTests
         var parsedAppArgs = appEl.GetProperty("arguments").GetString()!;
         Assert.Contains("a & b < c 'd' ğüşöçı İĞÜŞÖÇ", parsedAppArgs);
         Assert.Contains("\"with spaces\"", parsedAppArgs);
-        Assert.Contains(@"C:\dir\\", parsedAppArgs);
+        Assert.EndsWith(@" C:\dir\", parsedAppArgs);
 
         var profileEl = root.GetProperty("profile");
         Assert.Equal(@"C:\Katvera\App\app.exe", profileEl.GetProperty("file").GetString());
@@ -227,11 +227,11 @@ public sealed class SandboxPrepareTests
         var app = Assert.Single(root.GetProperty("apps").EnumerateArray());
         Assert.Equal("Tool", app.GetProperty("name").GetString());
         Assert.Equal(@"C:\Katvera\Installers\0\tool.msi", app.GetProperty("file").GetString());
-        Assert.Equal("\"/qn\"", app.GetProperty("arguments").GetString());
+        Assert.Equal("/qn", app.GetProperty("arguments").GetString());
 
         var prof = root.GetProperty("profile");
         Assert.Equal(@"C:\Katvera\App\MyTool.exe", prof.GetProperty("file").GetString());
-        Assert.Equal("\"--flag\"", prof.GetProperty("arguments").GetString());
+        Assert.Equal("--flag", prof.GetProperty("arguments").GetString());
 
         // When profile is null, setup.json profile property is null.
         var wsbNoProfile = ws.Services.Sandbox.Prepare(null, template);

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "normal",
+  "name": { "tr": "Normal sandbox", "en": "Normal sandbox" },
+  "description": {
+    "tr": "İnternet ve pano açıktır. Bilgisayarınızdaki klasörler görünmez. Kapatıldığında tüm değişiklikler silinir.",
+    "en": "Internet and clipboard are on. Folders on your PC stay hidden. Everything inside is discarded when closed."
+  },
+  "version": "1.0.0",
+  "method": "windowsSandbox",
+  "theme": "dark",
+  "networking": true,
+  "clipboard": true
+}

@@ -6,7 +6,10 @@ internal sealed partial class SandboxService
 
     private bool SafeFolder(string folder)
     {
-        if (!Path.IsPathFullyQualified(folder) || !Directory.Exists(folder) || folder.StartsWith(@"\\", StringComparison.Ordinal))
+        if (!Path.IsPathFullyQualified(folder)) return false;
+        // Normalize first. "//server/share" is a network path too.
+        folder = Normalize(folder);
+        if (!Directory.Exists(folder) || folder.StartsWith(@"\\", StringComparison.Ordinal))
             return false;
         var directory = new DirectoryInfo(folder);
         if (directory.Parent == null) return false;
@@ -81,6 +84,10 @@ internal sealed partial class SandboxService
         if (template.Apps.Count > 0)
             Warn(nameof(template.Apps), "Yükleyicinin bulunduğu klasörün tamamı sandbox içinden okunabilir. Yükleyiciyi ayrı bir klasörde tutun.",
                 "The sandbox can read the installer's entire folder. Keep the installer in a folder of its own.");
+        if (template.Dependencies.Count + template.Apps.Count > 0)
+            issues.Add(new(IssueSeverity.Info, template.Dependencies.Count > 0 ? nameof(template.Dependencies) : nameof(template.Apps), new(
+                "Kurulumlar takılmasın diye sandbox içindeki Akıllı Uygulama Denetimi kapatılır. Bilgisayarınızdaki ayar değişmez.",
+                "Smart App Control is turned off inside the sandbox so installs do not stall. The setting on your PC stays unchanged.")));
         foreach (var feature in template.WindowsFeatures.GroupBy(f => f, IgnoreCase).Where(g => g.Count() > 1))
             Duplicate(nameof(template.WindowsFeatures), feature.Key);
 

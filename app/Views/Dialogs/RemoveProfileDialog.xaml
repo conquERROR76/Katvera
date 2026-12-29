@@ -1,4 +1,4 @@
-<Window x:Class="Katvera.App.Views.Dialogs.RemoveProfileDialog"
+<Window FlowDirection="{DynamicResource AppFlowDirection}" x:Class="Katvera.App.Views.Dialogs.RemoveProfileDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource RemoveDialog_Title}"
@@ -47,7 +47,7 @@
                    Margin="0,0,0,16" />
 
         <CheckBox IsChecked="{Binding DeleteData}"
-                  Content="{DynamicResource RemoveDialog_DeleteDataCheck}" />
+                  Content="{Binding CheckText}" />
 
         <TextBlock Text="{Binding DataPathText}"
                    Style="{StaticResource MutedTextStyle}"
@@ -66,7 +66,6 @@
           <Button Content="{DynamicResource RemoveDialog_Confirm}"
                   Style="{StaticResource DangerButtonStyle}"
                   MinWidth="96"
-                  IsDefault="True"
                   Click="OnConfirmClick" />
         </StackPanel>
       </Border>

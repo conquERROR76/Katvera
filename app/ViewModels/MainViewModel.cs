@@ -41,8 +41,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             onCancelled: () => _ = NavigateAsync(AppPage.Clones));
 
         Designer = new DesignerViewModel(services, localization, dialogs);
-        Settings = new SettingsViewModel(services, localization);
-        About = new AboutViewModel(localization);
+        Settings = new SettingsViewModel(services, localization, dialogs, isCustomDataRoot);
+        About = new AboutViewModel(services, localization);
+        localization.LanguageChanged += OnLanguageChanged;
 
         NavigateCommand = new RelayCommand<string>(pageName =>
         {
@@ -151,8 +152,11 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(IsAboutNavActive));
     }
 
+    private void OnLanguageChanged(string _) => About.RefreshLocalizedText();
+
     public void Dispose()
     {
+        Localization.LanguageChanged -= OnLanguageChanged;
         Clones.Dispose();
         NewClone.Dispose();
         Designer.Dispose();

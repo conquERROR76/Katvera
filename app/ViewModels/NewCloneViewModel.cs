@@ -99,6 +99,7 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
     private const string MinimalWindowsTemplateId = "minimal-windows";
 
     private readonly KatveraServices _services;
+    private int _evaluation;
     private readonly LocalizationService _localization;
     private readonly IDialogService _dialogs;
     private readonly Func<Task> _onCompleted;
@@ -120,6 +121,12 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
     private string _badge = string.Empty;
     private string _colorHex = "#FFDD00";
     private string? _validationError;
+    private string _group = string.Empty;
+    private bool _keepOutput;
+    private string _vmIsoPath = string.Empty;
+    private string _vmMemory = "4096";
+    private string _vmDisk = "80";
+    private bool _vmNetworking = true;
 
     public NewCloneViewModel(
         KatveraServices services,
@@ -138,10 +145,17 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
             ColorContrastHelper.Presets.Select(p =>
                 new ColorSwatchItem(p, localization, string.Equals(p.Hex, _colorHex, StringComparison.OrdinalIgnoreCase))));
 
+        BrowseIsoCommand = new RelayCommand(() =>
+            VmIsoPath = _dialogs.PickFile(_localization.GetString("Vm_Iso"), _localization.GetString("Filter_Iso"), ".iso") ?? VmIsoPath);
         CancelCommand = new RelayCommand(_onCancelled);
         BrowseExeCommand = new AsyncRelayCommand(BrowseExecutableAsync, onError: HandleError);
         ContinueFromStep1Command = new AsyncRelayCommand(ContinueFromStep1Async, () => SelectedDetectedApp is not null, HandleError);
-        BackToStep1Command = new RelayCommand(() => CurrentStep = 1);
+        BackToStep1Command = new RelayCommand(() =>
+        {
+            _evaluation++;
+            IsEvaluating = false;
+            CurrentStep = 1;
+        });
         SelectMethodCommand = new RelayCommand<MethodOptionItem>(SelectMethodOption, o => o is not null && o.Available);
         ContinueFromStep2Command = new RelayCommand(ContinueFromStep2, CanContinueFromStep2);
         BackToStep2Command = new RelayCommand(() => CurrentStep = 2);
@@ -188,9 +202,12 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
             if (SetProperty(ref _isDetecting, value))
             {
                 OnPropertyChanged(nameof(HasNoDetectedApps));
+                OnPropertyChanged(nameof(ShowDetectedApps));
             }
         }
     }
+
+    public bool ShowDetectedApps => !IsDetecting && DetectedApps.Count > 0;
 
     public bool HasNoDetectedApps => !IsDetecting && DetectedApps.Count == 0;
 
@@ -256,6 +273,9 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
             if (SetProperty(ref _selectedMethodOption, value))
             {
                 OnPropertyChanged(nameof(IsSandboxSelected));
+                OnPropertyChanged(nameof(IsVmSelected));
+                OnPropertyChanged(nameof(IsLightSelected));
+                OnPropertyChanged(nameof(ShowSharesSignInWarning));
                 OnPropertyChanged(nameof(SelectedMethodName));
                 OnPropertyChanged(nameof(SessionNoticeText));
                 ContinueFromStep2Command.RaiseCanExecuteChanged();
@@ -276,7 +296,19 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
         }
     }
 
-    public bool IsSandboxSelected => SelectedMethodOption?.Method == IsolationMethod.WindowsSandbox;
+    public bool IsLightSelected => SelectedMethodOption?.Method == IsolationMethod.LightProfile;
+
+    public bool IsSandboxSelected => SelectedMethodOption?.Method is IsolationMethod.WindowsSandbox or IsolationMethod.IsolatedClone;
+
+    public bool IsVmSelected => SelectedMethodOption?.Method == IsolationMethod.PersistentVm;
+
+    public string Group { get => _group; set => SetProperty(ref _group, value); }
+    public bool KeepOutput { get => _keepOutput; set => SetProperty(ref _keepOutput, value); }
+    public string VmIsoPath { get => _vmIsoPath; set => SetProperty(ref _vmIsoPath, value); }
+    public string VmMemory { get => _vmMemory; set => SetProperty(ref _vmMemory, value); }
+    public string VmDisk { get => _vmDisk; set => SetProperty(ref _vmDisk, value); }
+    public bool VmNetworking { get => _vmNetworking; set => SetProperty(ref _vmNetworking, value); }
+    public RelayCommand BrowseIsoCommand { get; }
 
     public string CompatibilityStatusText => Recommendation?.Compatibility is { } c
         ? _localization.CompatibilityStatusName(c.LightProfileStatus)
@@ -330,13 +362,13 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
         }
     }
 
-    public bool ShowSharesSignInWarning => Recommendation?.Compatibility?.SharesSignIn == true;
+    public bool ShowSharesSignInWarning => IsLightSelected && Recommendation?.Compatibility?.SharesSignIn == true;
 
     public string SelectedMethodName => SelectedMethodOption is not null
         ? _localization.MethodName(SelectedMethodOption.Method)
         : string.Empty;
 
-    public string SessionNoticeText => SelectedMethodOption?.KeepsSession == true
+    public string SessionNoticeText => IsVmSelected ? _localization.GetString("Vm_Notice") : SelectedMethodOption?.KeepsSession == true
         ? _localization.GetString("NewClone_NoticeSessionKept")
         : _localization.GetString("NewClone_NoticeSessionReset");
 
@@ -409,6 +441,8 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
 
     public async Task InitializeAsync()
     {
+        _evaluation++;
+        IsEvaluating = false;
         CurrentStep = 1;
         ErrorMessage = null;
         ValidationError = null;
@@ -440,6 +474,7 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
         {
             IsDetecting = false;
             OnPropertyChanged(nameof(HasNoDetectedApps));
+            OnPropertyChanged(nameof(ShowDetectedApps));
         }
     }
 
@@ -476,6 +511,8 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
 
     private async Task EvaluateExecutableAsync(string executablePath, string? preferredAppName, ImageSource? knownIcon = null)
     {
+        // Going back or picking another app makes this result stale.
+        var evaluation = ++_evaluation;
         ErrorMessage = null;
         IsEvaluating = true;
         CurrentStep = 2;
@@ -490,6 +527,11 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
                 var extracted = knownIcon ?? ExeIconExtractor.ExtractIcon(executablePath);
                 return (rec, tmpls, appSettings, extracted);
             });
+
+            if (evaluation != _evaluation)
+            {
+                return;
+            }
 
             SelectedExecutablePath = executablePath;
             SelectedAppName = recommendation.Compatibility?.Name
@@ -530,15 +572,24 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
             ProfileName = SelectedAppName;
             Badge = ColorContrastHelper.BuildDefaultBadge(SelectedAppName);
             ColorHex = "#FFDD00";
+            Group = string.Empty;
+            KeepOutput = false;
         }
-        catch (Exception ex)
+        catch (Exception ex) when (evaluation == _evaluation)
         {
             ErrorMessage = _localization.FormatError(ex);
             CurrentStep = 1;
         }
+        catch
+        {
+            // The user already moved on.
+        }
         finally
         {
-            IsEvaluating = false;
+            if (evaluation == _evaluation)
+            {
+                IsEvaluating = false;
+            }
         }
     }
 
@@ -555,6 +606,9 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
         }
 
         SelectedMethodOption = option;
+        // Without network most apps that should remember a sign-in are useless.
+        if (option?.Method == IsolationMethod.IsolatedClone && SelectedTemplate?.Id == MinimalWindowsTemplateId)
+            SelectedTemplate = Templates.FirstOrDefault(t => t.Id == SandboxModes.Normal) ?? SelectedTemplate;
     }
 
     private bool CanContinueFromStep2()
@@ -647,10 +701,35 @@ public sealed class NewCloneViewModel : ObservableObject, IDisposable
                 Badge = badge,
                 CompatibilityId = Recommendation?.Compatibility?.Id,
                 TemplateId = IsSandboxSelected ? SelectedTemplate?.Id : null,
+                Group = string.IsNullOrWhiteSpace(Group) ? null : Group.Trim(),
+                KeepOutput = IsSandboxSelected && KeepOutput,
                 CreatedAt = DateTimeOffset.Now
             };
 
+            VmOptions? vm = null;
+            if (IsVmSelected)
+            {
+                if (!int.TryParse(VmMemory, out var memory) || !int.TryParse(VmDisk, out var disk))
+                {
+                    ErrorMessage = _localization.GetString("Vm_InvalidNumbers");
+                    return;
+                }
+
+                vm = new VmOptions(VmIsoPath.Trim(), memory, disk, Math.Min(4, Environment.ProcessorCount), VmNetworking);
+            }
+
             await Task.Run(() => _services.Profiles.Save(profile));
+            if (vm is not null)
+            {
+                var result = await Task.Run(() => _services.Vm.Create(profile, vm));
+                if (!result.Success)
+                {
+                    await Task.Run(() => _services.Profiles.Remove(profile.Id, false));
+                    ErrorMessage = result.Error is null ? _localization.GetString("Clones_LaunchFailedTitle") : _localization.For(result.Error);
+                    return;
+                }
+            }
+
             await _onCompleted();
         }
         catch (Exception ex)

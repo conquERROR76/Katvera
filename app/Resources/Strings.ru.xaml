@@ -1,0 +1,370 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Common / App -->
+  <sys:String x:Key="App_Name">Katvera</sys:String>
+  <sys:String x:Key="App_Subtitle">Независимый менеджер профилей и сред</sys:String>
+  <sys:String x:Key="Common_Cancel">Отмена</sys:String>
+  <sys:String x:Key="Common_Save">Сохранить</sys:String>
+  <sys:String x:Key="Common_Create">Создать</sys:String>
+  <sys:String x:Key="Common_Close">Закрыть</sys:String>
+  <sys:String x:Key="Common_Back">Назад</sys:String>
+  <sys:String x:Key="Common_Continue">Продолжить</sys:String>
+  <sys:String x:Key="Common_Retry">Повторить</sys:String>
+  <sys:String x:Key="Common_Browse">Обзор…</sys:String>
+  <sys:String x:Key="Common_Add">Добавить</sys:String>
+  <sys:String x:Key="Common_Remove">Убрать</sys:String>
+  <sys:String x:Key="Common_Delete">Удалить</sys:String>
+  <sys:String x:Key="Common_Dismiss">Закрыть</sys:String>
+  <sys:String x:Key="Common_Loading">Загрузка…</sys:String>
+  <sys:String x:Key="Common_None">(Нет)</sys:String>
+  <sys:String x:Key="Template_UseDefault">Использовать шаблон по умолчанию</sys:String>
+
+  <!-- Window Chrome Automation -->
+  <sys:String x:Key="Chrome_Minimize">Свернуть</sys:String>
+  <sys:String x:Key="Chrome_Maximize">Развернуть</sys:String>
+  <sys:String x:Key="Chrome_Restore">Восстановить</sys:String>
+  <sys:String x:Key="Chrome_Close">Закрыть</sys:String>
+
+  <!-- Navigation -->
+  <sys:String x:Key="Nav_Clones">Клоны</sys:String>
+  <sys:String x:Key="Nav_Designer">Конструктор сред</sys:String>
+  <sys:String x:Key="Nav_Settings">Настройки</sys:String>
+  <sys:String x:Key="Nav_About">О программе</sys:String>
+
+  <!-- Methods / Compatibility / Severity / Theme -->
+  <sys:String x:Key="Method_LightProfile">Лёгкий клон</sys:String>
+  <sys:String x:Key="Method_IsolatedClone">Постоянный клон в песочнице</sys:String>
+  <sys:String x:Key="Method_WindowsSandbox">Полная песочница</sys:String>
+
+  <sys:String x:Key="Compat_Verified">Проверено</sys:String>
+  <sys:String x:Key="Compat_Partial">Частичная поддержка</sys:String>
+  <sys:String x:Key="Compat_Unverified">Не проверено</sys:String>
+  <sys:String x:Key="Compat_Unsupported">Не поддерживается</sys:String>
+  <sys:String x:Key="Compat_Unknown">Неизвестно</sys:String>
+
+  <sys:String x:Key="Severity_Info">Сведения</sys:String>
+  <sys:String x:Key="Severity_Warning">Предупреждение</sys:String>
+  <sys:String x:Key="Severity_Error">Ошибка</sys:String>
+
+  <sys:String x:Key="Theme_System">Системная</sys:String>
+  <sys:String x:Key="Theme_Dark">Тёмная</sys:String>
+  <sys:String x:Key="Theme_Light">Светлая</sys:String>
+
+  <!-- Clones Screen -->
+  <sys:String x:Key="Clones_Title">Клоны</sys:String>
+  <sys:String x:Key="Clones_Subtitle">Запускайте приложения рядом друг с другом с отдельными профилями</sys:String>
+  <sys:String x:Key="Clones_NewButton">Новый клон</sys:String>
+  <sys:String x:Key="Clones_EmptyTitle">Профилей клонов пока нет</sys:String>
+  <sys:String x:Key="Clones_EmptyBody">Создайте клон, чтобы запускать приложение с отдельной папкой профиля или в Windows Sandbox.</sys:String>
+  <sys:String x:Key="Clones_LoadError">Не удалось загрузить профили.</sys:String>
+  <sys:String x:Key="Clones_StateRunning">Запущен</sys:String>
+  <sys:String x:Key="Clones_StateStopped">Остановлен</sys:String>
+  <sys:String x:Key="Clones_NeverOpened">Ещё не открывался</sys:String>
+  <sys:String x:Key="Clones_LastOpenedPrefix">Последний запуск: {0}</sys:String>
+  <sys:String x:Key="Clones_SessionKept">При закрытии сеанс сохраняется</sys:String>
+  <sys:String x:Key="Clones_SessionReset">Сброс при закрытии</sys:String>
+  <sys:String x:Key="Clones_SessionUnavailable">Пока недоступно</sys:String>
+  <sys:String x:Key="Clones_ActionOpen">Открыть</sys:String>
+  <sys:String x:Key="Clones_ActionOpening">Открытие…</sys:String>
+  <sys:String x:Key="Clones_ActionEdit">Изменить</sys:String>
+  <sys:String x:Key="Clones_ActionShortcut">Создать ярлык на рабочем столе</sys:String>
+  <sys:String x:Key="Clones_ShortcutDisabledDataRoot">Ярлыки на рабочем столе недоступны при использовании собственной папки данных (--data-root).</sys:String>
+  <sys:String x:Key="Clones_ActionRemove">Убрать</sys:String>
+  <sys:String x:Key="Clones_ShortcutCreated">Ярлык на рабочем столе создан: {0}</sys:String>
+  <sys:String x:Key="Clones_LaunchFailedTitle">Не удалось запустить профиль</sys:String>
+  <sys:String x:Key="Clones_ProfileNotFound">Указанный профиль не найден ({0}).</sys:String>
+  <sys:String x:Key="Clones_InvalidGuid">Недопустимый идентификатор профиля: {0}</sys:String>
+
+  <!-- Remove Profile Dialog -->
+  <sys:String x:Key="RemoveDialog_Title">Убрать профиль</sys:String>
+  <sys:String x:Key="RemoveDialog_Message">Профиль «{0}» будет убран из списка Katvera. Если не ставить флажок, папка профиля останется на диске.</sys:String>
+  <sys:String x:Key="RemoveDialog_DeleteDataCheck">Также переместить папку данных профиля в Корзину</sys:String>
+  <sys:String x:Key="RemoveDialog_DataPathLabel">Папка данных: {0}</sys:String>
+  <sys:String x:Key="RemoveDialog_Confirm">Убрать</sys:String>
+
+  <!-- Edit Profile Dialog -->
+  <sys:String x:Key="EditDialog_Title">Изменить профиль</sys:String>
+  <sys:String x:Key="EditDialog_NameLabel">Имя профиля</sys:String>
+  <sys:String x:Key="EditDialog_BadgeLabel">Текст значка (до 2 символов)</sys:String>
+  <sys:String x:Key="EditDialog_ColorLabel">Цвет</sys:String>
+  <sys:String x:Key="EditDialog_HexLabel">Код цвета (#RRGGBB)</sys:String>
+  <sys:String x:Key="EditDialog_MethodLabel">Метод изоляции</sys:String>
+  <sys:String x:Key="EditDialog_TemplateLabel">Шаблон песочницы</sys:String>
+  <sys:String x:Key="EditDialog_NameRequired">Имя профиля не может быть пустым.</sys:String>
+  <sys:String x:Key="EditDialog_InvalidColor">Введите корректный код цвета (например, #FFDD00).</sys:String>
+  <sys:String x:Key="EditDialog_CurrentTag">Текущий</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeWarning">Для этого профиля сейчас выбран метод «Полная песочница». При переходе на более слабый метод граница безопасности исчезнет.</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeConfirm">Я подтверждаю выход из изоляции «Полная песочница»</sys:String>
+  <sys:String x:Key="EditDialog_DowngradeRequired">Поставьте флажок подтверждения, прежде чем отказаться от полной песочницы.</sys:String>
+
+  <!-- Unsaved Changes Dialog -->
+  <sys:String x:Key="UnsavedDialog_Title">Несохранённые изменения</sys:String>
+  <sys:String x:Key="UnsavedDialog_Message">В шаблоне «{0}» есть несохранённые изменения. Сохранить перед продолжением?</sys:String>
+  <sys:String x:Key="UnsavedDialog_Save">Сохранить</sys:String>
+  <sys:String x:Key="UnsavedDialog_DontSave">Не сохранять</sys:String>
+
+  <!-- New Clone Flow -->
+  <sys:String x:Key="NewClone_Title">Новый клон</sys:String>
+  <sys:String x:Key="NewClone_Step1">1. Выбор приложения</sys:String>
+  <sys:String x:Key="NewClone_Step2">2. Просмотр рекомендации</sys:String>
+  <sys:String x:Key="NewClone_Step3">3. Создание</sys:String>
+  <sys:String x:Key="NewClone_Step1Heading">Какое приложение вы хотите открыть?</sys:String>
+  <sys:String x:Key="NewClone_Step1Hint">Ниже перечислены приложения, найденные на этом ПК. Вы также можете выбрать любой файл .exe вручную.</sys:String>
+  <sys:String x:Key="NewClone_BrowseExe">Выбрать .exe…</sys:String>
+  <sys:String x:Key="NewClone_DetectingApps">Поиск установленных приложений…</sys:String>
+  <sys:String x:Key="NewClone_NoDetectedApps">На этом ПК не найдено приложений из каталога. Вместо этого можно выбрать файл .exe.</sys:String>
+  <sys:String x:Key="NewClone_ChangeApp">Сменить приложение</sys:String>
+  <sys:String x:Key="NewClone_Evaluating">Подготовка рекомендации…</sys:String>
+  <sys:String x:Key="NewClone_CompatLabel">Статус совместимости:</sys:String>
+  <sys:String x:Key="NewClone_TestedVersionsLabel">Проверенные версии:</sys:String>
+  <sys:String x:Key="NewClone_ReasonLabel">Причина рекомендации</sys:String>
+  <sys:String x:Key="NewClone_UncertaintyLabel">Примечание о неопределённости</sys:String>
+  <sys:String x:Key="NewClone_MethodOptionsTitle">Метод изоляции</sys:String>
+  <sys:String x:Key="NewClone_RecommendedTag">Рекомендуется</sys:String>
+  <sys:String x:Key="NewClone_UnavailableTag">Недоступно</sys:String>
+  <sys:String x:Key="NewClone_TemplatePickerLabel">Шаблон Windows Sandbox</sys:String>
+  <sys:String x:Key="NewClone_Step3Heading">Назовите профиль и выберите значок</sys:String>
+  <sys:String x:Key="NewClone_BeforeCreateTitle">Перед созданием</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionKept">При закрытии сеанс сохраняется. Данные профиля приложения хранятся в отдельной папке.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSessionReset">При закрытии сеанс не сохраняется. При закрытии Windows Sandbox все сеансы завершаются, а изменения сбрасываются.</sys:String>
+  <sys:String x:Key="NewClone_NoticeLightBoundary">Лёгкий клон не является границей безопасности. Он лишь запускает приложение с отдельной папкой профиля.</sys:String>
+  <sys:String x:Key="NewClone_NoticeSharesSignIn">Предупреждение: это приложение может хранить данные для входа вне папки профиля. Учётные записи могут оказаться не полностью изолированы друг от друга.</sys:String>
+  <sys:String x:Key="NewClone_PickExeTitle">Выберите приложение (.exe)</sys:String>
+
+  <!-- Environment Designer Screen -->
+  <sys:String x:Key="Designer_Title">Конструктор сред</sys:String>
+  <sys:String x:Key="Designer_Subtitle">Настраивайте и проверяйте многоразовые шаблоны песочницы</sys:String>
+  <sys:String x:Key="Designer_TemplatesHeading">Шаблоны</sys:String>
+  <sys:String x:Key="Designer_NewTemplate">Создать</sys:String>
+  <sys:String x:Key="Designer_Import">Импорт</sys:String>
+  <sys:String x:Key="Designer_Export">Экспорт</sys:String>
+  <sys:String x:Key="Designer_MoreActions">Другие действия</sys:String>
+  <sys:String x:Key="Designer_BuiltInBadge">Встроенный</sys:String>
+  <sys:String x:Key="Designer_DefaultBadge">По умолчанию</sys:String>
+  <sys:String x:Key="Designer_UnsavedChanges">Не сохранено</sys:String>
+  <sys:String x:Key="Designer_BuiltInNotice">Встроенные шаблоны доступны только для чтения. Чтобы изменить шаблон, создайте его копию.</sys:String>
+  <sys:String x:Key="Designer_DuplicateToEdit">Создать копию для правки</sys:String>
+  <sys:String x:Key="Designer_SetAsDefault">Сделать по умолчанию</sys:String>
+  <sys:String x:Key="Designer_IsDefault">Шаблон по умолчанию</sys:String>
+  <sys:String x:Key="Designer_TestInSandbox">Проверить в песочнице</sys:String>
+  <sys:String x:Key="Designer_TestingSandbox">Подготовка…</sys:String>
+  <sys:String x:Key="Designer_TestDisabledIssues">Исправьте критические ошибки проверки перед запуском в песочнице.</sys:String>
+  <sys:String x:Key="Designer_InvalidPositiveNumber">Оставьте пустым или введите целое число больше нуля.</sys:String>
+  <sys:String x:Key="Designer_EmptySelection">Выберите шаблон в списке слева или создайте новый.</sys:String>
+  <sys:String x:Key="Designer_SavedNotice">Шаблон сохранён.</sys:String>
+  <sys:String x:Key="Designer_ExportedNotice">Шаблон экспортирован: {0}</sys:String>
+  <sys:String x:Key="Designer_ImportedNotice">Шаблон импортирован.</sys:String>
+  <sys:String x:Key="Designer_SandboxLaunched">Windows Sandbox запущена.</sys:String>
+  <sys:String x:Key="Designer_DeleteTitle">Удалить шаблон</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirm">Удалить шаблон «{0}»?</sys:String>
+  <sys:String x:Key="Designer_DeleteConfirmWithProfiles">Удалить шаблон «{0}»? Количество профилей, использующих этот шаблон: {1}.</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameTr">Yeni şablon</sys:String>
+  <sys:String x:Key="Designer_NewTemplateNameEn">New template</sys:String>
+
+  <!-- Designer Editor Fields -->
+  <sys:String x:Key="Designer_SectionGeneral">Общие</sys:String>
+  <sys:String x:Key="Designer_NameTr">Название (турецкий)</sys:String>
+  <sys:String x:Key="Designer_NameEn">Название (английский)</sys:String>
+  <sys:String x:Key="Designer_DescTr">Описание (турецкий)</sys:String>
+  <sys:String x:Key="Designer_DescEn">Описание (английский)</sys:String>
+  <sys:String x:Key="Designer_Version">Версия</sys:String>
+  <sys:String x:Key="Designer_Method">Метод</sys:String>
+
+  <sys:String x:Key="Designer_SectionSystem">Ресурсы и система</sys:String>
+  <sys:String x:Key="Designer_MemoryMB">Лимит памяти (МБ, необязательно)</sys:String>
+  <sys:String x:Key="Designer_CpuCount">Количество ядер ЦП (необязательно)</sys:String>
+  <sys:String x:Key="Designer_Theme">Тема</sys:String>
+  <sys:String x:Key="Designer_Language">Код языка (например, ru-RU; пусто — без изменений)</sys:String>
+
+  <sys:String x:Key="Designer_SectionPermissions">Разрешения и оборудование</sys:String>
+  <sys:String x:Key="Designer_Networking">Доступ к сети</sys:String>
+  <sys:String x:Key="Designer_Clipboard">Общий буфер обмена</sys:String>
+  <sys:String x:Key="Designer_Camera">Доступ к камере</sys:String>
+  <sys:String x:Key="Designer_Microphone">Доступ к микрофону</sys:String>
+  <sys:String x:Key="Designer_VirtualGpu">Виртуальный GPU (vGPU)</sys:String>
+  <sys:String x:Key="Designer_Persistent">Предпочитать постоянную среду</sys:String>
+
+  <sys:String x:Key="Designer_SectionDependencies">Зависимости</sys:String>
+  <sys:String x:Key="Designer_CustomDependencyHint">Идентификатор пользовательской зависимости</sys:String>
+
+  <sys:String x:Key="Designer_SectionFeatures">Компоненты Windows</sys:String>
+  <sys:String x:Key="Designer_FeaturePlaceholder">Имя компонента (например, Containers)</sys:String>
+
+  <sys:String x:Key="Designer_SectionApps">Устанавливаемые приложения</sys:String>
+  <sys:String x:Key="Designer_AppName">Название приложения</sys:String>
+  <sys:String x:Key="Designer_InstallerPath">Путь к установщику</sys:String>
+  <sys:String x:Key="Designer_InstallerArgs">Аргументы тихой установки</sys:String>
+  <sys:String x:Key="Designer_InstallerArgsHint">Введите по одному аргументу на строку (пути с пробелами сохраняются).</sys:String>
+  <sys:String x:Key="Designer_AddApp">Добавить приложение</sys:String>
+  <sys:String x:Key="Designer_NoApps">Устанавливаемые приложения не добавлены.</sys:String>
+
+  <sys:String x:Key="Designer_SectionFolders">Общие папки</sys:String>
+  <sys:String x:Key="Designer_HostFolder">Папка на основном компьютере</sys:String>
+  <sys:String x:Key="Designer_ReadOnly">Только для чтения</sys:String>
+  <sys:String x:Key="Designer_AddFolder">Добавить папку</sys:String>
+  <sys:String x:Key="Designer_NoFolders">Общие папки не добавлены.</sys:String>
+  <sys:String x:Key="Designer_GeneralIssuesTitle">Замечания по результатам проверки</sys:String>
+  <sys:String x:Key="Designer_PickImportTitle">Выберите файл шаблона (.json)</sys:String>
+  <sys:String x:Key="Designer_PickExportTitle">Экспорт шаблона</sys:String>
+  <sys:String x:Key="Designer_PickFolderTitle">Выберите общую папку</sys:String>
+  <sys:String x:Key="Designer_PickInstallerTitle">Выберите установщик</sys:String>
+
+  <!-- Import Preview Dialog -->
+  <sys:String x:Key="ImportDialog_Title">Предпросмотр импорта шаблона</sys:String>
+  <sys:String x:Key="ImportDialog_ReplacesWarning">Шаблон с таким идентификатором уже существует. Импорт заменит его.</sys:String>
+  <sys:String x:Key="ImportDialog_NewTemplateInfo">Будет добавлен как новый пользовательский шаблон.</sys:String>
+  <sys:String x:Key="ImportDialog_ChangesHeading">Изменения</sys:String>
+  <sys:String x:Key="ImportDialog_NoChanges">Изменения настроек не указаны.</sys:String>
+  <sys:String x:Key="ImportDialog_IssuesHeading">Результаты проверки</sys:String>
+  <sys:String x:Key="ImportDialog_NoIssues">Проблем при проверке не найдено.</sys:String>
+  <sys:String x:Key="ImportDialog_BlockedNotice">Этот шаблон нельзя импортировать из-за ошибок проверки.</sys:String>
+  <sys:String x:Key="ImportDialog_Confirm">Импорт</sys:String>
+  <sys:String x:Key="ImportDialog_ColSetting">Настройка</sys:String>
+  <sys:String x:Key="ImportDialog_ColBefore">Было</sys:String>
+  <sys:String x:Key="ImportDialog_ColAfter">Стало</sys:String>
+
+  <!-- Settings Screen -->
+  <sys:String x:Key="Settings_Title">Настройки</sys:String>
+  <sys:String x:Key="Settings_Subtitle">Язык, шаблон по умолчанию и папка данных</sys:String>
+  <sys:String x:Key="Settings_LanguageLabel">Язык приложения</sys:String>
+  <sys:String x:Key="Settings_LanguageHint">Применяется сразу без перезапуска.</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateLabel">Шаблон песочницы по умолчанию</sys:String>
+  <sys:String x:Key="Settings_DefaultTemplateHint">Выбирается заранее при создании новых клонов в полной песочнице.</sys:String>
+  <sys:String x:Key="Settings_DataFolderLabel">Расположение папки данных</sys:String>
+  <sys:String x:Key="Settings_DataFolderHint">Здесь хранятся профили, настройки и пользовательские шаблоны.</sys:String>
+  <sys:String x:Key="Settings_OpenFolder">Открыть папку</sys:String>
+  <sys:String x:Key="Settings_Saved">Настройки сохранены.</sys:String>
+
+  <!-- About Screen -->
+  <sys:String x:Key="About_Title">О программе</sys:String>
+  <sys:String x:Key="About_Description">Katvera упрощает одновременный запуск приложений Windows с отдельными профилями и создание многоразовых сред песочницы.</sys:String>
+  <sys:String x:Key="About_VersionLabel">Версия</sys:String>
+  <sys:String x:Key="About_LinksTitle">Поддержка и обратная связь</sys:String>
+  <sys:String x:Key="About_CoffeeTitle">Buy Me a Coffee</sys:String>
+  <sys:String x:Key="About_CoffeeDesc">Поддержите разработку, угостив автора чашкой кофе.</sys:String>
+  <sys:String x:Key="About_OpenLink">Открыть в браузере</sys:String>
+  <sys:String x:Key="About_IssuesTitle">Сообщения об ошибках и предложения</sys:String>
+  <sys:String x:Key="About_IssuesDesc">Репозиторий проекта для сообщений об ошибках и предложений.</sys:String>
+  <sys:String x:Key="About_NotPublishedYet">Ещё не опубликовано</sys:String>
+
+  <!-- Error Dialog -->
+  <sys:String x:Key="ErrorDialog_DefaultTitle">Произошла ошибка</sys:String>
+  <sys:String x:Key="ErrorDialog_ShowDetails">Технические подробности</sys:String>
+  <sys:String x:Key="ErrorDialog_Unexpected">Произошла непредвиденная ошибка.</sys:String>
+  <sys:String x:Key="Designer_Duplicate">Дублировать</sys:String>
+  <sys:String x:Key="Filter_Programs">Программы</sys:String>
+  <sys:String x:Key="Filter_AllFiles">Все файлы</sys:String>
+
+  <sys:String x:Key="Method_PersistentVm">Постоянная виртуальная машина</sys:String>
+  <sys:String x:Key="Common_More">Другие действия</sys:String>
+  <sys:String x:Key="Clones_Restore">Восстановить из резервной копии</sys:String>
+  <sys:String x:Key="Clones_Copy">Копировать с настройками</sys:String>
+  <sys:String x:Key="Clones_CopyName">{0} (копия)</sys:String>
+  <sys:String x:Key="Clones_Backup">Резервная копия…</sys:String>
+  <sys:String x:Key="Clones_BackupDone">Резервная копия сохранена: {0}</sys:String>
+  <sys:String x:Key="Clones_RestoreDone">Профиль «{0}» восстановлен.</sys:String>
+  <sys:String x:Key="Clones_OpenOutputs">Открыть папку вывода</sys:String>
+  <sys:String x:Key="Clones_OutputsKept">Папка вывода сохраняется</sys:String>
+  <sys:String x:Key="Clones_OpenGroup">Открыть группу</sys:String>
+  <sys:String x:Key="Clones_NoGroup">Без группы</sys:String>
+  <sys:String x:Key="Clones_GroupSandboxSkipped">{0}: пропущено, так как Windows может открывать только одну песочницу одновременно.</sys:String>
+  <sys:String x:Key="Clones_VmCheckpoint">Создать контрольную точку</sys:String>
+  <sys:String x:Key="Clones_VmCheckpointDone">Контрольная точка создана.</sys:String>
+  <sys:String x:Key="Clones_VmRevert">Вернуться к последней контрольной точке…</sys:String>
+  <sys:String x:Key="Clones_VmRevertDone">Виртуальная машина возвращена к последней контрольной точке.</sys:String>
+  <sys:String x:Key="Clones_VmRevertMessage">«{0}» вернётся к последней контрольной точке. Все изменения, сделанные после этого момента, будут безвозвратно удалены.</sys:String>
+  <sys:String x:Key="Clones_VmRevertConfirm">Вернуться</sys:String>
+  <sys:String x:Key="Filter_Backup">Резервная копия Katvera</sys:String>
+  <sys:String x:Key="Filter_Iso">Образ установки Windows</sys:String>
+  <sys:String x:Key="Password_Label">Пароль (не менее 8 символов)</sys:String>
+  <sys:String x:Key="Password_Repeat">Повторите пароль</sys:String>
+  <sys:String x:Key="Password_Mismatch">Пароли не совпадают.</sys:String>
+  <sys:String x:Key="Password_TooShort">Пароль должен содержать не менее 8 символов.</sys:String>
+  <sys:String x:Key="Backup_Title">Резервная копия профиля</sys:String>
+  <sys:String x:Key="Backup_Message">Резервная копия может содержать активные сеансы, поэтому она шифруется паролем. Без пароля её невозможно открыть. Браузеры привязывают сеансы к вашей учётной записи Windows, поэтому на другом ПК может потребоваться войти заново.</sys:String>
+  <sys:String x:Key="Backup_Confirm">Создать копию</sys:String>
+  <sys:String x:Key="Restore_Title">Восстановить резервную копию</sys:String>
+  <sys:String x:Key="Restore_Message">Введите пароль от этой резервной копии.</sys:String>
+  <sys:String x:Key="Restore_Confirm">Восстановить</sys:String>
+  <sys:String x:Key="Restore_Review" xml:space="preserve">«{0}» будет добавлен как новый профиль.
+
+Программа: {1}
+Дополнительные аргументы: {2}
+
+Восстанавливайте только резервные копии, которым доверяете.</sys:String>
+  <sys:String x:Key="Restore_ExeMissing">Эта программа не найдена на данном ПК. Профиль не откроется, пока вы её не установите.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmMessage">Профиль «{0}» будет убран из списка Katvera. Виртуальная машина останется в Диспетчере Hyper-V, если не ставить флажок.</sys:String>
+  <sys:String x:Key="RemoveDialog_VmCheck">Навсегда удалить виртуальную машину и её диск</sys:String>
+  <sys:String x:Key="RemoveDialog_VmDetail">Всё содержимое будет удалено. Файлы не попадут в Корзину, и это действие нельзя отменить.</sys:String>
+  <sys:String x:Key="Field_Group">Группа (необязательно)</sys:String>
+  <sys:String x:Key="Field_GroupHint">Профили из одной группы отображаются вместе и открываются одним нажатием.</sys:String>
+  <sys:String x:Key="Field_KeepOutput">Сохранять папку вывода</sys:String>
+  <sys:String x:Key="Field_KeepOutputHint">Папка «Katvera Çıktılar» на рабочем столе песочницы сохраняется после закрытия. Программы в песочнице могут записывать в неё файлы. Она хранится в папке Документы\Katvera.</sys:String>
+  <sys:String x:Key="Vm_Iso">Образ установки Windows (.iso)</sys:String>
+  <sys:String x:Key="Vm_Memory">Память (МБ)</sys:String>
+  <sys:String x:Key="Vm_Disk">Макс. размер диска (ГБ)</sys:String>
+  <sys:String x:Key="Vm_Network">Подключать к интернету</sys:String>
+  <sys:String x:Key="Vm_Notice">При закрытии всё сохраняется. Виртуальная машина работает отдельно от вашей системы Windows. Windows и приложение вы устанавливаете в ней самостоятельно. При каждом создании или запуске виртуальной машины, а также при создании каждой контрольной точки запрашивается подтверждение администратора.</sys:String>
+  <sys:String x:Key="Vm_InvalidNumbers">Укажите объём памяти и размер диска числами.</sys:String>
+  <sys:String x:Key="Settings_DesktopLabel">Рабочий стол</sys:String>
+  <sys:String x:Key="Settings_Tray">Продолжать работу в области уведомлений при закрытии окна</sys:String>
+  <sys:String x:Key="Settings_Hotkey">Ctrl+Alt+K открывает меню быстрого запуска</sys:String>
+  <sys:String x:Key="Settings_HotkeyHint">Работает, только пока запущена Katvera.</sys:String>
+  <sys:String x:Key="Settings_HotkeyTaken">Сочетание Ctrl+Alt+K уже используется другой программой.</sys:String>
+  <sys:String x:Key="Settings_FileMenu">Добавить «Открыть в Katvera» и «Клонировать с Katvera» в контекстное меню</sys:String>
+  <sys:String x:Key="Settings_FileMenuHint">Копия файла или папки открывается в песочнице, а программа запускается автоматически. В Windows 11 пункт находится в разделе «Показать дополнительные параметры».</sys:String>
+  <sys:String x:Key="Shell_OpenInSandbox">Открыть в Katvera</sys:String>
+  <sys:String x:Key="Settings_Updates">Проверять наличие новой версии раз в день</sys:String>
+  <sys:String x:Key="Settings_UpdatesHint">Подключается к GitHub. Установка не начнётся без вашего подтверждения.</sys:String>
+  <sys:String x:Key="Update_Check">Проверить обновления</sys:String>
+  <sys:String x:Key="Update_Desc">Новые версии загружаются из репозитория проекта.</sys:String>
+  <sys:String x:Key="Update_None">Новых выпусков не найдено.</sys:String>
+  <sys:String x:Key="Update_Available">Доступна версия {0}.</sys:String>
+  <sys:String x:Key="Update_AvailableStatus">Доступна Katvera {0}. Установить можно на странице «О программе».</sys:String>
+  <sys:String x:Key="Update_Install">Скачать и установить</sys:String>
+  <sys:String x:Key="Update_Working">Выполняется…</sys:String>
+  <sys:String x:Key="Quick_Title">Быстрый запуск</sys:String>
+  <sys:String x:Key="Quick_Empty">Профилей пока нет.</sys:String>
+  <sys:String x:Key="Quick_OpenApp">Открыть Katvera</sys:String>
+  <sys:String x:Key="Quick_Exit">Выход</sys:String>
+  <sys:String x:Key="Settings_ReadyLabel">Готовы в каждой песочнице</sys:String>
+  <sys:String x:Key="Settings_ReadyHint">Выбранные приложения один раз подготавливаются в фоновом режиме. После этого они сразу доступны на рабочем столе каждой песочницы без установки, даже без сети. На ваш ПК они не устанавливаются и занимают только место на диске. Сеансы не сохраняются.</sys:String>
+  <sys:String x:Key="Settings_ReadyDownloading">Подготовка выбранных приложений в фоновом режиме. Это может занять несколько минут…</sys:String>
+  <sys:String x:Key="Settings_ReadyDone">Выбранные приложения готовы в каждой песочнице.</sys:String>
+  <sys:String x:Key="Settings_ReadyMissing">Некоторые приложения не удалось подготовить. Закройте открытые песочницы и проверьте подключение к сети. Katvera повторит попытку при следующем запуске.</sys:String>
+  <sys:String x:Key="Sandbox_AskTitle">Как открыть песочницу?</sys:String>
+  <sys:String x:Key="Sandbox_AskMessage">Какие приложения должны быть внутри?</sys:String>
+  <sys:String x:Key="Sandbox_WithApps">С приложениями Katvera</sys:String>
+  <sys:String x:Key="Sandbox_WithAppsHint">Chrome, LibreOffice, VLC, 7-Zip и другие выбранные в настройках приложения сразу готовы на рабочем столе.</sys:String>
+  <sys:String x:Key="Sandbox_Empty">Полностью пустая</sys:String>
+  <sys:String x:Key="Sandbox_EmptyHint">Только Windows и то, что добавляет шаблон.</sys:String>
+  <sys:String x:Key="Sandbox_ModeLabel">Режим</sys:String>
+  <sys:String x:Key="Sandbox_ModeCustom">Свой шаблон</sys:String>
+  <sys:String x:Key="Sandbox_Memory">Память (ОЗУ)</sys:String>
+  <sys:String x:Key="Sandbox_DontAsk">Больше не спрашивать</sys:String>
+  <sys:String x:Key="Sandbox_DontAskHint">Ваш выбор запомнится. Его можно изменить в настройках.</sys:String>
+  <sys:String x:Key="Sandbox_Open">Открыть</sys:String>
+  <sys:String x:Key="Folders_Label">Общие папки</sys:String>
+  <sys:String x:Key="Folders_Hint">В режиме с общими папками песочница показывает эти папки на рабочем столе.</sys:String>
+  <sys:String x:Key="Folders_Pick">Выберите папку для общего доступа</sys:String>
+  <sys:String x:Key="Folders_Add">Добавить папку</sys:String>
+  <sys:String x:Key="Folders_Writable">Разрешить изменения</sys:String>
+  <sys:String x:Key="Folders_WritableHint">Если включено, программы в песочнице могут изменять и удалять файлы в этой папке.</sys:String>
+  <sys:String x:Key="Settings_StartLabel">При открытии песочницы</sys:String>
+  <sys:String x:Key="Settings_StartHint">Каждая песочница может открываться с приложениями Katvera или пустой.</sys:String>
+  <sys:String x:Key="Settings_StartAsk">Спрашивать каждый раз</sys:String>
+  <sys:String x:Key="Settings_SandboxMode">Режим пустой песочницы</sys:String>
+  <sys:String x:Key="Settings_FileMode">Режим для файлов из контекстного меню</sys:String>
+  <sys:String x:Key="Settings_MemoryHint">Применяется ко всем шаблонам, в которых не задан собственный объём памяти.</sys:String>
+  <sys:String x:Key="Shell_OpenArchive">Открыть архив в Katvera</sys:String>
+  <sys:String x:Key="Shell_Clone">Клонировать с Katvera</sys:String>
+  <sys:String x:Key="Shell_CloneFolder">Клонировать приложение из папки с помощью Katvera</sys:String>
+  <sys:String x:Key="Clone_Name">Имя клона</sys:String>
+  <sys:String x:Key="Clone_Shortcut">Создать ярлык на рабочем столе</sys:String>
+  <sys:String x:Key="Clone_OpenNow">Открыть после создания</sys:String>
+  <sys:String x:Key="Clone_Create">Клонировать</sys:String>
+  <sys:String x:Key="Clones_OpenSandbox">Открыть песочницу</sys:String>
+
+</ResourceDictionary>

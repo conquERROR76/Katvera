@@ -65,7 +65,7 @@ public sealed class DialogService(LocalizationService localization, Func<Window?
         var dlg = new OpenFileDialog
         {
             Title = title,
-            Filter = "Executables (*.exe)|*.exe|All files (*.*)|*.*",
+            Filter = $"{localization.GetString("Filter_Programs")} (*.exe)|*.exe|{localization.GetString("Filter_AllFiles")} (*.*)|*.*",
             CheckFileExists = true
         };
         var owner = ownerProvider();
@@ -77,7 +77,7 @@ public sealed class DialogService(LocalizationService localization, Func<Window?
         var dlg = new OpenFileDialog
         {
             Title = title,
-            Filter = "JSON (*.json)|*.json|All files (*.*)|*.*",
+            Filter = $"JSON (*.json)|*.json|{localization.GetString("Filter_AllFiles")} (*.*)|*.*",
             CheckFileExists = true
         };
         var owner = ownerProvider();
@@ -91,10 +91,36 @@ public sealed class DialogService(LocalizationService localization, Func<Window?
             Title = title,
             FileName = defaultFileName,
             DefaultExt = ".json",
-            Filter = "JSON (*.json)|*.json|All files (*.*)|*.*"
+            Filter = $"JSON (*.json)|*.json|{localization.GetString("Filter_AllFiles")} (*.*)|*.*"
         };
         var owner = ownerProvider();
         return (owner is not null ? dlg.ShowDialog(owner) : dlg.ShowDialog()) == true ? dlg.FileName : null;
+    }
+
+    public string? PickFile(string title, string typeName, string extension) =>
+        Pick(new OpenFileDialog { Title = title, Filter = $"{typeName} (*{extension})|*{extension}", CheckFileExists = true });
+
+    public string? PickFileToSave(string title, string typeName, string extension, string defaultFileName) =>
+        Pick(new SaveFileDialog { Title = title, Filter = $"{typeName} (*{extension})|*{extension}", DefaultExt = extension, FileName = defaultFileName });
+
+    private string? Pick(FileDialog dialog)
+    {
+        var owner = ownerProvider();
+        return (owner is not null ? dialog.ShowDialog(owner) : dialog.ShowDialog()) == true ? dialog.FileName : null;
+    }
+
+    public string? ShowPasswordDialog(string title, string message, string confirmLabel, bool isNew)
+    {
+        var dialog = new PasswordDialog(title, message, confirmLabel, isNew, localization);
+        SetOwner(dialog);
+        return dialog.ShowDialog() == true ? dialog.Password : null;
+    }
+
+    public bool ShowSandboxDialog(SandboxDialogViewModel viewModel)
+    {
+        var dialog = new SandboxDialog(viewModel);
+        SetOwner(dialog);
+        return dialog.ShowDialog() == true;
     }
 
     public string? PickFolder(string title, string? initialDirectory = null)
@@ -115,6 +141,8 @@ public sealed class DialogService(LocalizationService localization, Func<Window?
     private void SetOwner(Window dialog)
     {
         var owner = ownerProvider();
+        // A dialog opened from another dialog belongs on top of that one.
+        owner = Application.Current.Windows.OfType<Window>().LastOrDefault(w => w != dialog && w.IsActive && w.IsVisible) ?? owner;
         if (owner is not null && owner.IsLoaded && owner.IsVisible)
         {
             dialog.Owner = owner;

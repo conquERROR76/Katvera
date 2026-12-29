@@ -6,8 +6,8 @@
     "en": "Developer Environment"
   },
   "description": {
-    "tr": "Ağ, pano ve sanal GPU açık Windows Sandbox geliştirici ortamı. Sandbox kapandığında sıfırlandığı için bağımlılıklar her başlangıçta yeniden indirilir.",
-    "en": "Windows Sandbox developer environment with networking, clipboard, and virtual GPU enabled. Because the sandbox resets on close, dependencies are downloaded again on every start."
+    "tr": "Ağ, pano ve sanal GPU açık Windows Sandbox geliştirici ortamı. Sandbox kapandığında sıfırlandığı için bağımlılıklar her başlangıçta önbellekten yeniden kurulur.",
+    "en": "Windows Sandbox developer environment with networking, clipboard, and virtual GPU enabled. Because the sandbox resets on close, dependencies are installed again from the cache on every start."
   },
   "version": "1.0.0",
   "method": "windowsSandbox",

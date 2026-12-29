@@ -1,0 +1,22 @@
+{
+  "id": "opera",
+  "name": "Opera",
+  "executables": [
+    "opera.exe"
+  ],
+  "knownPaths": [
+    "%LOCALAPPDATA%\\Programs\\Opera\\opera.exe",
+    "%ProgramFiles%\\Opera\\opera.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "--user-data-dir={profileDir}"
+  ],
+  "testedVersions": [],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "Chromium tabanlıdır ve ayrı veri klasörüyle başlatılır. Çoklu profil davranışı henüz ölçülmedi.",
+    "en": "Chromium-based and launched with a separate data folder. Multi-profile behaviour has not been measured yet."
+  },
+  "sourceUrl": null
+}

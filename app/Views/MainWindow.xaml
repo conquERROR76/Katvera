@@ -1,4 +1,4 @@
-<Window x:Class="Katvera.App.Views.MainWindow"
+<Window FlowDirection="{DynamicResource AppFlowDirection}" x:Class="Katvera.App.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:Katvera.App.ViewModels"
@@ -113,7 +113,7 @@
                          Command="{Binding NavigateCommand}"
                          CommandParameter="Clones"
                          Checked="OnNavRadioChecked"
-                         AutomationProperties.AutomationId="NavClones">
+                         AutomationProperties.AutomationId="NavClones" AutomationProperties.Name="{DynamicResource Nav_Clones}">
               <StackPanel Orientation="Horizontal">
                 <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="{StaticResource Glyph_Clones}" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <TextBlock Text="{DynamicResource Nav_Clones}" VerticalAlignment="Center" />
@@ -126,7 +126,7 @@
                          Command="{Binding NavigateCommand}"
                          CommandParameter="Designer"
                          Checked="OnNavRadioChecked"
-                         AutomationProperties.AutomationId="NavDesigner">
+                         AutomationProperties.AutomationId="NavDesigner" AutomationProperties.Name="{DynamicResource Nav_Designer}">
               <StackPanel Orientation="Horizontal">
                 <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="{StaticResource Glyph_Designer}" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <TextBlock Text="{DynamicResource Nav_Designer}" VerticalAlignment="Center" />
@@ -139,7 +139,7 @@
                          Command="{Binding NavigateCommand}"
                          CommandParameter="Settings"
                          Checked="OnNavRadioChecked"
-                         AutomationProperties.AutomationId="NavSettings">
+                         AutomationProperties.AutomationId="NavSettings" AutomationProperties.Name="{DynamicResource Nav_Settings}">
               <StackPanel Orientation="Horizontal">
                 <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="{StaticResource Glyph_Settings}" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <TextBlock Text="{DynamicResource Nav_Settings}" VerticalAlignment="Center" />
@@ -152,7 +152,7 @@
                          Command="{Binding NavigateCommand}"
                          CommandParameter="About"
                          Checked="OnNavRadioChecked"
-                         AutomationProperties.AutomationId="NavAbout">
+                         AutomationProperties.AutomationId="NavAbout" AutomationProperties.Name="{DynamicResource Nav_About}">
               <StackPanel Orientation="Horizontal">
                 <TextBlock FontFamily="{StaticResource IconFontFamily}" Text="{StaticResource Glyph_About}" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <TextBlock Text="{DynamicResource Nav_About}" VerticalAlignment="Center" />

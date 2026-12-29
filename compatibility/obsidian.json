@@ -1,0 +1,22 @@
+{
+  "id": "obsidian",
+  "name": "Obsidian",
+  "executables": [
+    "Obsidian.exe"
+  ],
+  "knownPaths": [
+    "%LOCALAPPDATA%\\Programs\\Obsidian\\Obsidian.exe",
+    "%LOCALAPPDATA%\\Obsidian\\Obsidian.exe"
+  ],
+  "lightProfileStatus": "unverified",
+  "lightProfileArguments": [
+    "--user-data-dir={profileDir}"
+  ],
+  "testedVersions": [],
+  "sharesSignIn": false,
+  "notes": {
+    "tr": "Electron tabanlıdır ve ayrı veri klasörüyle başlatılır. Kasalar açıkça seçilen klasörlerde kalır. Çoklu profil davranışı henüz ölçülmedi.",
+    "en": "Electron-based and launched with a separate data folder. Vaults stay in the folders you choose. Multi-profile behaviour has not been measured yet."
+  },
+  "sourceUrl": null
+}

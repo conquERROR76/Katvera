@@ -38,7 +38,7 @@
 
   <!-- Vector App Mark: two offset rounded squares, front one #FFDD00 on #0D0D0F -->
   <ControlTemplate x:Key="KatveraLogoTemplate" TargetType="Control">
-    <Viewbox Stretch="Uniform">
+    <Viewbox FlowDirection="LeftToRight" Stretch="Uniform">
       <Canvas Width="512" Height="512">
         <Rectangle Width="512" Height="512" RadiusX="112" RadiusY="112" Fill="{StaticResource WindowBgBrush}" />
         <Path Data="M80,124 A20,20 0 0 1 113,109 C152,145 184,172 242,172 V420 H196 A116,116 0 0 1 80,304 Z" Fill="{StaticResource TextPrimaryBrush}" />

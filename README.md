@@ -10,7 +10,7 @@
 
 [![Release](https://img.shields.io/badge/Release-v0.1.0-FFDD00?style=for-the-badge&labelColor=0D0D0F)](https://github.com/conquERROR76/Katvera)
 [![bykyo](https://img.shields.io/badge/bykyo-Brand%20Theme-18181D?style=for-the-badge&labelColor=0D0D0F)](UI_DESIGN_GUIDE.md)
-[![Language](https://img.shields.io/badge/Language-TR%20%7C%20EN-FFDD00?style=for-the-badge&labelColor=0D0D0F)](#özellikler)
+[![Language](https://img.shields.io/badge/Language-TR%20%7C%20EN%20%7C%20AR%20%7C%20RU%20%7C%20DE-FFDD00?style=for-the-badge&labelColor=0D0D0F)](#özellikler)
 [![License](https://img.shields.io/badge/License-Private-18181D?style=for-the-badge&labelColor=0D0D0F)](PROJECT_SPEC.md)
 
 [![Windows](https://img.shields.io/badge/Windows-11%20WPF-18181D?style=for-the-badge&logo=windows&logoColor=FFDD00&labelColor=0D0D0F)](#kurulum-ve-derleme)
@@ -32,15 +32,23 @@
 |---|---|
 | **Hafif Klon Profilleri** | Destekleyen uygulamaları ayrı veri klasörüyle yan yana açar; renkli rozet ve özel profil adıyla ayırır. Güvenlik sınırı sağlamaz. Silinen profil verileri kalıcı silinmez, **Geri Dönüşüm Kutusu**'na taşınır. |
 | **Tam Sandbox (Windows Sandbox)** | Seçilen şablondan `.wsb` yapılandırması ve başlangıç kurulum betiği üretir. Ağ, pano, kamera, mikrofon, sanal GPU, bellek sınırı ve ortak klasör kurallarını denetler. Kapatıldığında ortam sıfırlanır. |
-| **Ortam Tasarımcısı** | Yerleşik (**Minimal Windows**, **Geliştirici Ortamı**) ve kullanıcı şablonlarını düzenleme, doğrulama, önizlemeli içe/dışa aktarma ve varsayılan şablon belirleme. |
+| **Hazır Uygulamalar** | Chrome, Firefox, WhatsApp Web, Telegram, VLC, K-Lite, LibreOffice, PDF-XChange Editor, Notepad++, IrfanView, 7-Zip, .NET Desktop 10, Visual C++ ve Sysinternals araçları her sandbox'ta kurulum beklemeden gelir. Kurulum sırasında gizli bir sandbox'ta bir kez hazırlanır, ana sisteme kurulmaz. Yaklaşık 1,3 GB indirme ve 4 GB disk ister. |
+| **Sandbox Modları** | **Tam izole** (ağ, pano ve paylaşım kapalı), **Normal** ve **Klasör paylaşımlı**. Mod, bellek ve "Katvera uygulamalarıyla mı, bomboş mu" seçimi her açılışta sorulur veya ayarlardan sabitlenir. Dosya uzantıları görünür, klavye ana sistemdekiyle aynıdır, çift tıklanan dosya doğru uygulamada açılır. |
+| **Kalıcı Sandbox Klonu** | Uygulama sandbox'ta çalışır, ayarları ve dosyaları kapanınca silinmez. |
+| **Çıktılar Klasörü** | İsteğe bağlıdır. Sandbox masaüstündeki bu klasöre kaydedilenler kapanınca `Belgeler\Katvera` altında kalır. |
+| **Sağ Tık Menüsü** | *Katvera ortamında aç* dosyanın, arşivin veya klasörün kopyasını sandbox'ta açar, `.exe` ise kendiliğinden başlatır. *Katvera ile klonla* bir uygulama, kısayol veya klasörden klon oluşturur. Windows 11'de *Daha fazla seçenek göster* altındadır. |
+| **Kalıcı Sanal Makine (Hyper-V)** | Kapatınca her şeyi koruyan ayrı Windows. Anlık görüntü alır ve geri döner. Windows kurulum dosyası, lisans ve her işlemde yönetici onayı gerekir. |
+| **Gruplar ve Hızlı Açma** | Gruptaki profilleri tek tıkla açar. Bildirim alanı simgesi ve `Ctrl+Alt+K` hızlı açma menüsünü gösterir. |
+| **Yedek ve Klon Kısayolu** | Profili AES-256 ile şifreli tek dosyaya yedekler. Masaüstü kısayolu uygulamanın kendi simgesini, sol alt köşesinde küçük Katvera logosuyla gösterir. |
+| **Ortam Tasarımcısı** | Yerleşik modları ve kullanıcı şablonlarını düzenleme, doğrulama, önizlemeli içe/dışa aktarma ve varsayılan şablon belirleme. |
 | **Yerel Uyumluluk Kaydı** | Yeni klon sihirbazında uygulama için uygun yöntemi, gerekçeyi ve bilinen kısıtları yerel uyumluluk kayıtlarından gösterir. Kullanıcı tam sandbox seçtiğinde daha düşük izolasyona sessizce geçilmez. |
-| **Çift Dil (TR \| EN) & bykyo Teması** | Varsayılan Türkçe ve eksiksiz İngilizce dil desteği (yeniden başlatmadan anında geçiş). `#0D0D0F` zemin ve `#FFDD00` vurguyla tutarlı koyu arayüz. |
+| **Beş Dil & bykyo Teması** | Türkçe (varsayılan), İngilizce, Arapça (sağdan sola), Rusça ve Almanca. Yeniden başlatmadan değişir. `#0D0D0F` zemin ve `#FFDD00` vurguyla tutarlı koyu arayüz. |
 
-### v0.1.0 Geliştirme Sürümü Notları
+### v0.1.0 Sürüm Notları
 
-- **Doğrulananlar:** 104 birim testi geçiyor; iki ayrı Microsoft Edge profili farklı veri klasörleriyle yan yana çalıştırıldı; profil silmede Geri Dönüşüm Kutusu'na taşıma doğrulandı.
-- **Henüz doğrulanmayanlar:** Gerçek Windows Sandbox açılışı henüz canlı ortamda test edilmedi; uyumluluk kaydındaki uygulamalarda iki hesapla oturum ayrımı henüz ölçülmedi.
-- **Bilinen kısıtlar:** Antigravity oturumları profil klasörünün dışında tutulduğu için hafif klon hesapları ayırmaz. **İzole klon** yöntemi (altyapısı henüz seçilmediği için) ve **isteğe bağlı yapay zekâ önerisi** bu sürümde kapalıdır.
+- **Doğrulananlar:** 161 birim testi geçiyor. Gerçek Windows Sandbox'ta denendi: hazır uygulamalar ve dosya türü eşleşmeleri, imzasız bir `.exe`'nin sağ tık komutuyla kendiliğinden açılması, klasör açma, iki oturum arasında kayıt defteri, belge ve Firefox profilini koruyan kalıcı klon, Store'dan kurulan Electron tabanlı bir uygulamanın hafif klonu. Kurulum paketi sandbox'ta kuruldu, sağ tık menüsünü yazdı, kısayoldan klon oluşturdu ve kaldırılınca kendi kayıtlarını sildi.
+- **Henüz doğrulanmayanlar:** Kalıcı sanal makine gerçek bir Windows kurulum dosyasıyla denenmedi. Güncelleme denetimi henüz GitHub yayını olmadığı için gerçek yayınla denenmedi. Uyumluluk kaydındaki uygulamalarda iki hesapla oturum ayrımı ölçülmedi. Brave, Opera ve Obsidian hiç denenmedi. Arapça, Rusça ve Almanca metinler ana dili konuşan biri tarafından okunmadı.
+- **Bilinen kısıtlar:** Windows aynı anda tek sandbox açılmasına izin verir. Oturumunu Windows'un şifreleme anahtarıyla (DPAPI) saklayan uygulamalar kalıcı sandbox klonunda her açılışta yeniden giriş ister, çünkü sandbox kullanıcısının anahtarı her seferinde değişir. Bu yüzden Electron ve Chromium uygulamalarında hafif klon önerilir. Tarayıcıdan geri dönerek giriş yapan uygulamalar klon yerine asıl uygulamaya dönebilir. Program açılan veya kurulum yapılan sandbox'larda içerideki Akıllı Uygulama Denetimi kapatılır, ana sistemdeki ayar değişmez. Antigravity oturumları profil klasörünün dışında tutulduğu için hafif klon hesapları ayırmaz. Tarayıcı yedekleri başka bilgisayarda yeniden giriş isteyebilir. Kurulum dosyası imzasızdır. İsteğe bağlı yapay zekâ önerisi bu sürümde yoktur.
 
 ---
 
@@ -69,6 +77,22 @@
       <sub><b>Hakkında</b> — Sürüm bilgisi, Buy Me a Coffee ve GitHub Issues bağlantıları</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/screen-sandbox.png" alt="Katvera Sandbox Penceresi" width="100%" /><br />
+      <sub><b>Sandbox aç</b> — Mod, bellek ve uygulama seçimi</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/screen-clone.png" alt="Katvera Klonlama Penceresi" width="100%" /><br />
+      <sub><b>Sağ tıkla klonla</b> — Yöntem, ad ve masaüstü kısayolu</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/screen-clones-ar.png" alt="Katvera Arapça Arayüz" width="100%" /><br />
+      <sub><b>Arapça</b> — Sağdan sola düzen</sub>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -78,7 +102,7 @@
 ```mermaid
 flowchart LR
     subgraph UI["Masaüstü Arayüzü (app/)"]
-        WPF["WPF + MVVM (TR | EN)<br/>Klonlar · Yeni Klon · Tasarımcı · Ayarlar"]
+        WPF["WPF + MVVM (TR | EN | AR | RU | DE)<br/>Klonlar · Yeni Klon · Tasarımcı · Ayarlar"]
     end
 
     subgraph CORE["Çekirdek Servisler (core/)"]
@@ -88,7 +112,7 @@ flowchart LR
     end
 
     subgraph DATA["Yerel Veri & Şablonlar"]
-        TPL["templates/<br/>minimal-windows.json · gelistirici.json"]
+        TPL["templates/<br/>minimal-windows · normal · paylasimli · gelistirici"]
         CMP["compatibility/<br/>Uyumluluk Kayıtları (JSON)"]
         USR[("%LOCALAPPDATA%\\Katvera<br/>Profiller · Ayarlar · Kullanıcı Şablonları")]
     end
@@ -111,11 +135,11 @@ flowchart LR
 
 ### Katman Özeti
 
-- **Masaüstü Arayüzü (`app/`):** .NET 10 WPF + MVVM mimarisi, `Strings.tr.xaml` / `Strings.en.xaml` dinamik dil sözlükleri ve bykyo koyu tema kaynakları (`Resources/Theme.xaml`).
+- **Masaüstü Arayüzü (`app/`):** .NET 10 WPF + MVVM mimarisi, beş dil için `Strings.<dil>.xaml` sözlükleri, çekirdek iletileri için `translations/` ve bykyo koyu tema kaynakları (`Resources/Theme.xaml`).
 - **Profil Yönetimi (`core/profiles/`):** Profil kayıt deposu, çalışan profil algılama, ayrı veri diziniyle başlatma ve silinen profil verilerini Geri Dönüşüm Kutusu'na güvenli taşıma.
 - **Uyumluluk ve Öneri (`core/compatibility/`, `core/isolation/`, `compatibility/`):** Uygulama çalıştırılabilir dosyalarını yerel uyumluluk kayıtlarıyla eşleştirme, paylaşılan oturum uyarıları ve yöntem önerisi.
 - **Sandbox ve Şablon Motoru (`core/sandbox/`, `core/templates/`, `templates/`):** Şablon doğrulama, sistem klasörü paylaşım koruması, `.wsb` üretimi ve sandbox içi başlangıç kurulum betiği oluşturma.
-- **Doğrulama (`tests/`):** Profil başlatma, uyumluluk/öneri, şablon saklama, sandbox doğrulama ve Geri Dönüşüm Kutusu davranışlarını kapsayan 104 birim testi.
+- **Doğrulama (`tests/`):** Profil başlatma, uyumluluk/öneri, şablon saklama, sandbox doğrulama ve Geri Dönüşüm Kutusu davranışlarını kapsayan 161 birim testi.
 
 ---
 
@@ -127,7 +151,10 @@ flowchart LR
 # Uygulamayı kaynaktan çalıştır
 dotnet run --project app
 
-# Tüm birim testlerini çalıştır (104 test)
+# Kurulum dosyasını üret (Inno Setup 6 gerekir)
+powershell -ExecutionPolicy Bypass -File installer\build.ps1
+
+# Tüm birim testlerini çalıştır (161 test)
 dotnet test tests
 
 # Geri Dönüşüm Kutusu testini atlayarak çalıştır

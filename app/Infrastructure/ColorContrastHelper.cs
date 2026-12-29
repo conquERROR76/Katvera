@@ -122,6 +122,11 @@ public static class ColorContrastHelper
         }
 
         var parts = name.Trim().Split([' ', '-', '_', '.'], StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 0)
+        {
+            return "K";
+        }
+
         if (parts.Length >= 2)
         {
             return string.Concat(char.ToUpper(parts[0][0], CultureInfo.CurrentCulture),

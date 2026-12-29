@@ -4,18 +4,21 @@ public enum IsolationMethod
 {
     /// <summary>Separate data directory passed to an app that supports it. Not a security boundary.</summary>
     LightProfile,
-    /// <summary>Reserved. No backend has been chosen yet, so it is never launchable in this version.</summary>
+    /// <summary>Windows Sandbox whose app data lives in the profile folder, so the app keeps it after closing.</summary>
     IsolatedClone,
     /// <summary>Windows Sandbox. Everything inside is discarded when the window closes.</summary>
-    WindowsSandbox
+    WindowsSandbox,
+    /// <summary>Hyper-V virtual machine. Keeps everything until the user deletes it.</summary>
+    PersistentVm
 }
 
 public enum CompatibilityStatus { Unknown, Unverified, Partial, Verified, Unsupported }
 
-/// <summary>Text shown to the user, in both UI languages.</summary>
+/// <summary>Text shown to the user, written in Turkish and English. Other languages come from the translation files.</summary>
 public sealed record LocalizedText(string Tr, string En)
 {
-    public string For(string language) => language == "en" ? En : Tr;
+    public string For(string language) => language == "tr" ? Tr.Length > 0 ? Tr : En
+        : En.Length == 0 ? Tr : language == "en" ? En : Translations.Find(language, En) ?? En;
 }
 
 public sealed record CompatibilityEntry
@@ -52,6 +55,10 @@ public sealed record CloneProfile
     public IReadOnlyList<string> ExtraArguments { get; init; } = [];
     public string? CompatibilityId { get; init; }
     public string? TemplateId { get; init; }
+    /// <summary>Profiles with the same group are listed and opened together. Null or empty means none.</summary>
+    public string? Group { get; init; }
+    /// <summary>Sandbox only. Shares one writable host folder that outlives the session.</summary>
+    public bool KeepOutput { get; init; }
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.Now;
     public DateTimeOffset? LastLaunchedAt { get; init; }
 }
@@ -115,8 +122,46 @@ public sealed record SandboxAvailability(SandboxState State, LocalizedText Messa
 
 public sealed record LaunchResult(bool Success, LocalizedText? Error = null);
 
+/// <summary>IDs of the built-in templates that the user sees as modes.</summary>
+public static class SandboxModes
+{
+    public const string Isolated = "minimal-windows", Normal = "normal", Shared = "paylasimli";
+    public static readonly IReadOnlyList<string> All = [Isolated, Normal, Shared];
+}
+
+/// <summary>What a new sandbox contains besides Windows.</summary>
+public enum SandboxStart { Ask, WithApps, Empty }
+
+/// <summary>Installing is false while files are still being downloaded.</summary>
+public sealed record PrepareProgress(int Percent, bool Installing);
+
 public sealed record AppSettings
 {
     public string Language { get; init; } = "tr";
     public string? DefaultTemplateId { get; init; }
+    /// <summary>Closing the window keeps Katvera in the notification area.</summary>
+    public bool Tray { get; init; }
+    /// <summary>Ctrl+Alt+K opens the quick launch menu while Katvera runs.</summary>
+    public bool Hotkey { get; init; }
+    public bool CheckUpdates { get; init; } = true;
+    /// <summary>IDs of the ready apps that every sandbox installs by itself. The value here is what a new user gets.</summary>
+    public IReadOnlyList<string> ReadyApps { get; init; } =
+    [
+        "app-chrome", "app-firefox", "app-whatsapp", "app-telegram", "app-vlc", "app-klite", "app-notepadpp", "app-irfanview",
+        "app-libreoffice", "app-pdfxchange", "app-7zip", "dotnet-desktop-10", "vcredist-x64", "vcredist-x86",
+        "app-procexp", "app-autoruns", "app-tcpview", "app-procmon"
+    ];
+    public SandboxStart SandboxStart { get; init; }
+    /// <summary>Template of a sandbox that is opened without an app.</summary>
+    public string SandboxTemplateId { get; init; } = SandboxModes.Normal;
+    /// <summary>Template for files from the right-click menu. Isolated, because such files are often suspicious.</summary>
+    public string FileTemplateId { get; init; } = SandboxModes.Isolated;
+    /// <summary>For every template that sets no memory of its own.</summary>
+    public int MemoryInMB { get; init; } = 4096;
+    /// <summary>What the built-in mode with shared folders shows.</summary>
+    public IReadOnlyList<SharedFolder> SharedFolders { get; init; } = [];
+    public DateTimeOffset? LastUpdateCheck { get; init; }
 }
+
+/// <summary>Sizes for a new virtual machine. IsoPath is the user's own Windows setup image.</summary>
+public sealed record VmOptions(string IsoPath, int MemoryInMB = 4096, int DiskInGB = 80, int CpuCount = 4, bool Networking = true);

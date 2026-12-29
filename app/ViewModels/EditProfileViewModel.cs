@@ -67,12 +67,16 @@ public sealed class EditProfileViewModel : ObservableObject
         _name = profile.Name;
         _badge = profile.Badge;
         _colorHex = ColorContrastHelper.NormalizeHex(profile.Color);
+        Group = profile.Group ?? string.Empty;
+        KeepOutput = profile.KeepOutput;
 
         Swatches = new ObservableCollection<ColorSwatchItem>(
             ColorContrastHelper.Presets.Select(p =>
                 new ColorSwatchItem(p, localization, string.Equals(p.Hex, _colorHex, StringComparison.OrdinalIgnoreCase))));
 
         MethodOptions = recommendation.Options
+            // A virtual machine is created with its own setup image, so a profile cannot switch to or from one.
+            .Where(o => (o.Method == IsolationMethod.PersistentVm) == (profile.Method == IsolationMethod.PersistentVm))
             .Select(o => new EditMethodOptionItem(o, o.Method == profile.Method, localization))
             .ToList();
 
@@ -116,6 +120,9 @@ public sealed class EditProfileViewModel : ObservableObject
     public ObservableCollection<ColorSwatchItem> Swatches { get; }
     public IReadOnlyList<EditMethodOptionItem> MethodOptions { get; }
     public IReadOnlyList<TemplatePickerItem> Templates { get; }
+
+    public string Group { get; set; }
+    public bool KeepOutput { get; set; }
 
     public string Name
     {
@@ -167,6 +174,8 @@ public sealed class EditProfileViewModel : ObservableObject
             {
                 ConfirmDowngrade = false;
                 OnPropertyChanged(nameof(IsSandboxSelected));
+                OnPropertyChanged(nameof(IsLightSelected));
+                OnPropertyChanged(nameof(ShowSharesSignInWarning));
                 OnPropertyChanged(nameof(IsDowngradingFromSandbox));
                 OnPropertyChanged(nameof(SelectedMethodLabel));
                 OnPropertyChanged(nameof(SessionNoticeText));
@@ -195,19 +204,25 @@ public sealed class EditProfileViewModel : ObservableObject
         }
     }
 
-    public bool IsSandboxSelected => SelectedMethodOption.Method == IsolationMethod.WindowsSandbox;
+    public bool IsLightSelected => SelectedMethodOption.Method == IsolationMethod.LightProfile;
+
+    public bool IsSandboxSelected => SelectedMethodOption.Method is IsolationMethod.WindowsSandbox or IsolationMethod.IsolatedClone;
 
     public bool IsDowngradingFromSandbox =>
         _original.Method == IsolationMethod.WindowsSandbox &&
         SelectedMethodOption.Method != IsolationMethod.WindowsSandbox;
 
-    public bool ShowSharesSignInWarning => _recommendation.Compatibility?.SharesSignIn == true;
+    public bool ShowSharesSignInWarning => IsLightSelected && _recommendation.Compatibility?.SharesSignIn == true;
 
     public string SelectedMethodLabel => SelectedMethodOption.MethodName;
 
-    public string SessionNoticeText => SelectedMethodOption.Method == IsolationMethod.LightProfile
-        ? _localization.GetString("NewClone_NoticeSessionKept")
-        : _localization.GetString("NewClone_NoticeSessionReset");
+    public string SessionNoticeText => _localization.GetString(SelectedMethodOption.Method switch
+    {
+        IsolationMethod.LightProfile => "NewClone_NoticeSessionKept",
+        IsolationMethod.WindowsSandbox => "NewClone_NoticeSessionReset",
+        IsolationMethod.PersistentVm => "Vm_Notice",
+        _ => "Clones_SessionUnavailable"
+    });
 
     public bool CanSave =>
         !string.IsNullOrWhiteSpace(Name) &&
@@ -300,6 +315,8 @@ public sealed class EditProfileViewModel : ObservableObject
             Badge = badge,
             Color = ColorContrastHelper.NormalizeHex(ColorHex),
             Method = SelectedMethodOption.Method,
+            Group = string.IsNullOrWhiteSpace(Group) ? null : Group.Trim(),
+            KeepOutput = IsSandboxSelected && KeepOutput,
             TemplateId = IsSandboxSelected ? SelectedTemplate?.Id : null
         };
     }

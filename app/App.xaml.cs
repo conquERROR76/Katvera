@@ -1,4 +1,7 @@
 using System.IO;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -15,6 +18,7 @@ public partial class App : Application
 {
     private readonly LocalizationService _localization = new();
     private MainWindow? _mainWindow;
+    private EventWaitHandle? _activationSignal;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -39,6 +43,38 @@ public partial class App : Application
             }
 
             _localization.SetLanguage(settings.Language);
+
+            if (args.Uninstall)
+            {
+                FileContextMenu.Set(false, _localization);
+                CloneShortcut.Unregister();
+                Shutdown(0);
+                return;
+            }
+
+            if (args.SetupLanguage is not null)
+            {
+                Shutdown(await Task.Run(() => FinishSetup(services, args.SetupLanguage, args.SetupFileMenu)));
+                return;
+            }
+
+            if (args.OpenFile is not null)
+            {
+                Shutdown(await RunHeadlessFileAsync(services, args.OpenFile));
+                return;
+            }
+
+            if (args.PrepareStatus is not null)
+            {
+                Shutdown(await RunHeadlessPrepareAsync(services, args.PrepareStatus));
+                return;
+            }
+
+            if (args.ClonePath is not null)
+            {
+                Shutdown(await RunHeadlessCloneAsync(services, args.ClonePath));
+                return;
+            }
 
             if (args.LaunchId is not null)
             {
@@ -68,7 +104,18 @@ public partial class App : Application
             }
 #endif
 
-            await ShowMainWindowAsync(services, isCustomDataRoot);
+            // Two windows on the same data would overwrite each other's edits.
+            _activationSignal = new EventWaitHandle(false, EventResetMode.AutoReset, ActivationName(services.Paths.Root), out var isFirst);
+            if (!isFirst)
+            {
+                AllowSetForegroundWindow(-1);
+                _activationSignal.Set();
+                Shutdown(0);
+                return;
+            }
+
+            await ShowMainWindowAsync(services, settings, isCustomDataRoot);
+            ThreadPool.RegisterWaitForSingleObject(_activationSignal, (_, _) => Dispatcher.BeginInvoke(ActivateMainWindow), null, Timeout.Infinite, false);
         }
         catch (Exception ex)
         {
@@ -77,19 +124,226 @@ public partial class App : Application
         }
     }
 
-    private async Task ShowMainWindowAsync(KatveraServices services, bool isCustomDataRoot)
+    [DllImport("user32.dll")]
+    private static extern bool AllowSetForegroundWindow(int processId);
+
+    private static string ActivationName(string dataRoot) =>
+        @"Local\Katvera-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(dataRoot.ToUpperInvariant())))[..32];
+
+    private void ActivateMainWindow()
+    {
+        if (_mainWindow is null)
+        {
+            return;
+        }
+
+        _mainWindow.Show();
+        if (_mainWindow.WindowState == WindowState.Minimized)
+        {
+            SystemCommands.RestoreWindow(_mainWindow);
+        }
+
+        _mainWindow.Activate();
+    }
+
+    private async Task ShowMainWindowAsync(KatveraServices services, AppSettings settings, bool isCustomDataRoot)
     {
         var dialogs = new DialogService(_localization, () => _mainWindow);
         var viewModel = new MainViewModel(services, _localization, dialogs, isCustomDataRoot);
         _mainWindow = new MainWindow(viewModel);
         MainWindow = _mainWindow;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
+
+        var exiting = false;
+        void Exit()
+        {
+            exiting = true;
+            _mainWindow.Close();
+            exiting = false; // Still here only when the user kept unsaved changes.
+        }
+
+        var desktop = new DesktopIntegration(_mainWindow, nearTray => ShowQuickLaunch(services, viewModel, nearTray, Exit), ActivateMainWindow);
+        _mainWindow.HideOnClose = () => desktop.HasTray && !exiting;
+        _mainWindow.Closed += (_, _) => desktop.Dispose();
+        SessionEnding += (_, _) => exiting = true;
+        viewModel.About.ExitRequested += Exit;
+        viewModel.Settings.Saved += saved =>
+        {
+            if (!desktop.Apply(saved)) viewModel.Settings.ShowError(_localization.GetString("Settings_HotkeyTaken"));
+        };
+
         _mainWindow.Show();
         await viewModel.NavigateAsync(AppPage.Clones);
+        if (!desktop.Apply(settings)) viewModel.Clones.ShowStatus(_localization.GetString("Settings_HotkeyTaken"));
+        _ = PrepareReadyAppsAsync(services, viewModel);
+        if (settings.CheckUpdates && !isCustomDataRoot) _ = CheckForUpdateAsync(services, viewModel);
+    }
+
+    /// <summary>Prepares what is missing and renews old copies. Costs nothing when all is ready.</summary>
+    private async Task PrepareReadyAppsAsync(KatveraServices services, MainViewModel viewModel)
+    {
+        var first = !await Task.Run(() => services.Sandbox.ReadyAppsPrepared);
+        if (first) viewModel.Clones.ShowStatus(_localization.GetString("Settings_ReadyDownloading"));
+        var complete = await PrepareUntilDoneAsync(services, null);
+        if (first) viewModel.Clones.ShowStatus(_localization.GetString(complete ? "Settings_ReadyDone" : "Settings_ReadyMissing"));
+    }
+
+    private static async Task<bool> PrepareUntilDoneAsync(KatveraServices services, IProgress<PrepareProgress>? progress)
+    {
+        var complete = await Task.Run(() => services.Sandbox.PrepareReadyApps(progress));
+        // An opened sandbox stops the preparation, so go on once it is closed. It needs a few seconds to show up as running.
+        // Other failures, such as a lost connection, get three more tries.
+        for (var tries = 3; !complete && tries > 0;)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(10));
+            if (await Task.Run(services.Sandbox.IsRunning))
+            {
+                tries = 3;
+                continue;
+            }
+
+            tries--;
+            complete = await Task.Run(() => services.Sandbox.PrepareReadyApps(progress));
+        }
+
+        return complete;
+    }
+
+    /// <summary>At most once a day. Being offline is normal, so failures stay silent here.</summary>
+    private async Task CheckForUpdateAsync(KatveraServices services, MainViewModel viewModel)
+    {
+        try
+        {
+            if (services.Settings.Load().LastUpdateCheck > DateTimeOffset.Now.AddDays(-1)) return;
+            var update = await services.Updates.CheckAsync(AboutViewModel.CurrentVersion);
+            await Task.Run(() => services.Settings.Save(services.Settings.Load() with { LastUpdateCheck = DateTimeOffset.Now }));
+            if (update is null) return;
+            viewModel.About.SetUpdate(update);
+            viewModel.Clones.ShowStatus(_localization.Format("Update_AvailableStatus", update.Version));
+        }
+        catch
+        {
+            // The About page shows the reason when the user checks by hand.
+        }
+    }
+
+    private QuickLaunchWindow? _quickLaunch;
+
+    private async void ShowQuickLaunch(KatveraServices services, MainViewModel viewModel, bool nearTray, Action exit)
+    {
+        if (_quickLaunch is not null)
+        {
+            _quickLaunch.Close();
+            return;
+        }
+
+        List<ProfileItemViewModel> items;
+        try
+        {
+            var profiles = await Task.Run(() => services.Profiles.GetAll());
+            items = profiles.OrderByDescending(p => p.LastLaunchedAt ?? p.CreatedAt).Select(p => new ProfileItemViewModel(p, _localization, false)).ToList();
+        }
+        catch (Exception ex)
+        {
+            ShowStyledError(_localization.GetString("ErrorDialog_DefaultTitle"), _localization.FormatError(ex));
+            return;
+        }
+
+        if (_quickLaunch is not null) return;
+        _quickLaunch = new QuickLaunchWindow(items, nearTray);
+        _quickLaunch.Closed += (_, _) => _quickLaunch = null;
+        _quickLaunch.OpenAppRequested += ActivateMainWindow;
+        _quickLaunch.ExitRequested += exit;
+        _quickLaunch.OpenSandboxRequested += async () =>
+        {
+            try
+            {
+                if (await SandboxQuestion.OpenEmptyAsync(services, _localization, new DialogService(_localization, () => _mainWindow)) is { Success: false } failed)
+                    ShowStyledError(_localization.GetString("Clones_OpenSandbox"), _localization.For(failed.Error));
+            }
+            catch (Exception ex)
+            {
+                ShowStyledError(_localization.GetString("Clones_OpenSandbox"), _localization.FormatError(ex));
+            }
+        };
+        _quickLaunch.ProfileChosen += async item =>
+        {
+            await RunHeadlessLaunchAsync(services, item.Id.ToString());
+            if (viewModel.CurrentPage == AppPage.Clones) await viewModel.Clones.LoadAsync();
+        };
+        _quickLaunch.Show();
+    }
+
+    /// <summary>The setup passes its language and the right-click menu choice. An update keeps the language that the user picked in the app.</summary>
+    private int FinishSetup(KatveraServices services, string language, bool fileMenu)
+    {
+        if (!File.Exists(services.Paths.SettingsFile)) services.Settings.Save(new AppSettings { Language = language });
+        _localization.SetLanguage(services.Settings.Load().Language);
+        FileContextMenu.Set(fileMenu, _localization);
+        return 0;
+    }
+
+    /// <summary>The setup runs this and reads "percent|installing" from the status file, and "done" at the end.</summary>
+    private static async Task<int> RunHeadlessPrepareAsync(KatveraServices services, string statusFile)
+    {
+        var progress = new StatusFile(statusFile);
+        try { return await PrepareUntilDoneAsync(services, progress) ? 0 : 1; }
+        finally { progress.Write("done"); }
+    }
+
+    private sealed class StatusFile(string path) : IProgress<PrepareProgress>
+    {
+        public void Report(PrepareProgress value) => Write($"{value.Percent}|{(value.Installing ? 1 : 0)}");
+
+        public void Write(string text)
+        {
+            // The setup may be reading right now. The next report comes soon.
+            try { File.WriteAllText(path, text); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    private async Task<int> RunHeadlessFileAsync(KatveraServices services, string file)
+    {
+        file = Path.GetFullPath(file);
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        var dialogs = new DialogService(_localization, () => _mainWindow);
+        var name = Path.GetFileName(Path.TrimEndingDirectorySeparator(file));
+        if (await SandboxQuestion.AskAsync(services, _localization, dialogs, SandboxPurpose.File, name) is not { Template: { } template } answer) return 0;
+        var result = await Task.Run(() => services.Sandbox.OpenFile(file, template, answer.WithApps));
+        if (result.Success) return 0;
+        ShowStyledError(_localization.GetString("Shell_OpenInSandbox"),
+            result.Error is not null ? _localization.For(result.Error) : _localization.GetString("Clones_LaunchFailedTitle"));
+        return 1;
+    }
+
+    /// <summary>"Clone this app" from the right-click menu.</summary>
+    private async Task<int> RunHeadlessCloneAsync(KatveraServices services, string path)
+    {
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        try
+        {
+            var dialogs = new DialogService(_localization, () => null);
+            var program = await Task.Run(() => AppFinder.Find(path)) ?? dialogs.PickExecutableFile(_localization.GetString("NewClone_PickExeTitle"));
+            if (program is null) return 0;
+            var (recommendation, profiles) = await Task.Run(() => (services.Advisor.Recommend(program), services.Profiles.GetAll()));
+            var question = new CloneDialogViewModel(program, recommendation, profiles, _localization);
+            if (new CloneDialog(question) { WindowStartupLocation = WindowStartupLocation.CenterScreen }.ShowDialog() != true) return 0;
+            var profile = question.Build();
+            await Task.Run(() => services.Profiles.Save(profile));
+            if (question.Shortcut) CloneShortcut.Create(profile);
+            return question.OpenNow ? await RunHeadlessLaunchAsync(services, profile.Id.ToString()) : 0;
+        }
+        catch (Exception ex)
+        {
+            ShowStyledError(_localization.GetString("Shell_Clone"), _localization.FormatError(ex), ex.ToString());
+            return 1;
+        }
     }
 
     private async Task<int> RunHeadlessLaunchAsync(KatveraServices services, string rawGuid)
     {
+        if (rawGuid.EndsWith(CloneShortcut.Extension, StringComparison.OrdinalIgnoreCase)) rawGuid = CloneShortcut.Read(rawGuid)?.ToString() ?? rawGuid;
         if (!Guid.TryParse(rawGuid, out var profileId))
         {
             ShowStyledError(
@@ -110,7 +364,15 @@ public partial class App : Application
                 return 1;
             }
 
-            var result = await Task.Run(() => services.Launcher.Launch(profile));
+            bool? withApps = null;
+            if (profile.Method is IsolationMethod.WindowsSandbox or IsolationMethod.IsolatedClone)
+            {
+                if (_mainWindow is null) ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                if (await SandboxQuestion.AskAsync(services, _localization, new DialogService(_localization, () => _mainWindow), SandboxPurpose.Profile) is not { } answer) return 0;
+                withApps = answer.WithApps;
+            }
+
+            var result = await Task.Run(() => services.Launcher.Launch(profile, withApps));
             if (!result.Success)
             {
                 var message = result.Error is not null
@@ -248,6 +510,31 @@ public partial class App : Application
                 dialog = new ImportTemplateDialog(vm);
                 break;
             }
+            case "dialog-password":
+            {
+                dialog = new PasswordDialog(_localization.GetString("Backup_Title"), _localization.GetString("Backup_Message"),
+                    _localization.GetString("Backup_Confirm"), true, _localization);
+                break;
+            }
+            case "dialog-sandbox":
+            case "dialog-sandbox-file":
+            {
+                var isFile = dialogKey.EndsWith("file", StringComparison.Ordinal);
+                dialog = new SandboxDialog(new SandboxDialogViewModel(isFile ? SandboxPurpose.File : SandboxPurpose.Empty, isFile ? "fatura.pdf.exe" : null,
+                    settings, templates, _localization, new DialogService(_localization, () => null)));
+                break;
+            }
+            case "dialog-clone":
+            {
+                var rec = await Task.Run(() => services.Advisor.Recommend(sampleProfile.ExecutablePath));
+                dialog = new CloneDialog(new CloneDialogViewModel(sampleProfile.ExecutablePath, rec, profiles, _localization));
+                break;
+            }
+            case "dialog-quick":
+            {
+                dialog = new QuickLaunchWindow(profiles.Select(p => new ProfileItemViewModel(p, _localization, false)).ToList(), false);
+                break;
+            }
             case "dialog-unsaved":
             {
                 var name = templates.FirstOrDefault() is { } t ? _localization.For(t.Name) : "Template";
@@ -297,7 +584,9 @@ public partial class App : Application
         bitmap.Render(target);
 
         var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        // Windows itself mirrors a right-to-left window, so the rendered content is still unmirrored.
+        BitmapSource image = window.FlowDirection == FlowDirection.RightToLeft ? new TransformedBitmap(bitmap, new ScaleTransform(-1, 1)) : bitmap;
+        encoder.Frames.Add(BitmapFrame.Create(image));
 
         var directory = Path.GetDirectoryName(Path.GetFullPath(outputPath));
         if (!string.IsNullOrWhiteSpace(directory))
@@ -373,6 +662,12 @@ public partial class App : Application
     {
         string? dataRoot = null;
         string? launchId = null;
+        string? openFile = null;
+        string? prepareStatus = null;
+        string? clonePath = null;
+        string? setupLanguage = null;
+        var setupFileMenu = false;
+        var uninstall = false;
         string? screenshotPage = null;
         string? screenshotOut = null;
         string? debugLang = null;
@@ -390,6 +685,27 @@ public partial class App : Application
             else if (string.Equals(arg, "--launch", StringComparison.OrdinalIgnoreCase) && i + 1 < rawArgs.Length)
             {
                 launchId = rawArgs[++i];
+            }
+            else if (string.Equals(arg, "--open-file", StringComparison.OrdinalIgnoreCase) && i + 1 < rawArgs.Length)
+            {
+                openFile = rawArgs[++i];
+            }
+            else if (string.Equals(arg, "--uninstall", StringComparison.OrdinalIgnoreCase))
+            {
+                uninstall = true;
+            }
+            else if (string.Equals(arg, "--setup", StringComparison.OrdinalIgnoreCase) && i + 2 < rawArgs.Length)
+            {
+                setupLanguage = rawArgs[++i];
+                setupFileMenu = rawArgs[++i] == "1";
+            }
+            else if (string.Equals(arg, "--clone", StringComparison.OrdinalIgnoreCase) && i + 1 < rawArgs.Length)
+            {
+                clonePath = rawArgs[++i];
+            }
+            else if (string.Equals(arg, "--prepare", StringComparison.OrdinalIgnoreCase) && i + 1 < rawArgs.Length)
+            {
+                prepareStatus = rawArgs[++i];
             }
 #if DEBUG
             else if (string.Equals(arg, "--screenshot", StringComparison.OrdinalIgnoreCase) && i + 2 < rawArgs.Length)
@@ -417,12 +733,18 @@ public partial class App : Application
 #endif
         }
 
-        return new ParsedArgs(dataRoot, launchId, screenshotPage, screenshotOut, debugLang, debugWidth, debugHeight, debugStep);
+        return new ParsedArgs(dataRoot, launchId, openFile, prepareStatus, clonePath, setupLanguage, setupFileMenu, uninstall, screenshotPage, screenshotOut, debugLang, debugWidth, debugHeight, debugStep);
     }
 
     private sealed record ParsedArgs(
         string? DataRoot,
         string? LaunchId,
+        string? OpenFile,
+        string? PrepareStatus,
+        string? ClonePath,
+        string? SetupLanguage,
+        bool SetupFileMenu,
+        bool Uninstall,
         string? ScreenshotPage,
         string? ScreenshotOutputPath,
         string? DebugLanguage,

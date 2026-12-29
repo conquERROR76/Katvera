@@ -54,6 +54,23 @@
         <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" TextWrapping="Wrap" />
       </Border>
 
+      <!-- Updates -->
+      <Border Background="{StaticResource SurfaceBgBrush}"
+              BorderBrush="{StaticResource BorderSubtleBrush}"
+              BorderThickness="1"
+              CornerRadius="7"
+              Padding="18,16"
+              Margin="0,0,0,18">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="{Binding UpdateButtonText}" Command="{Binding UpdateCommand}" VerticalAlignment="Center" Padding="14,7" Margin="16,0,0,0" />
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{DynamicResource Update_Desc}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding UpdateText}" Margin="0,4,0,0" TextWrapping="Wrap"
+                       Visibility="{Binding UpdateText, Converter={StaticResource StringNotEmptyToVis}}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
       <!-- Links Section -->
       <TextBlock Text="{DynamicResource About_LinksTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,10" />
 
@@ -76,6 +93,7 @@
           </StackPanel>
           <Button Grid.Column="1"
                   Command="{Binding OpenBuyMeACoffeeCommand}"
+                  AutomationProperties.Name="{DynamicResource About_CoffeeTitle}"
                   VerticalAlignment="Center"
                   Padding="14,7">
             <StackPanel Orientation="Horizontal">
@@ -107,6 +125,7 @@
 
           <Button Grid.Column="1"
                   Command="{Binding OpenIssuesCommand}"
+                  AutomationProperties.Name="{DynamicResource About_IssuesTitle}"
                   VerticalAlignment="Center"
                   Padding="14,7"
                   Visibility="{Binding HasIssuesUrl, Converter={StaticResource BoolToVis}}">

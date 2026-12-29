@@ -24,6 +24,10 @@ public partial class MainWindow : Window
         };
         _runningPollTimer.Tick += OnRunningPollTick;
 
+        Activated += (_, _) =>
+        {
+            if (_viewModel.CurrentPage == AppPage.Clones) _ = _viewModel.Clones.ReloadIfChangedAsync();
+        };
         StateChanged += OnWindowStateChanged;
         IsVisibleChanged += OnWindowVisibilityChanged;
         Closing += OnWindowClosing;
@@ -82,11 +86,18 @@ public partial class MainWindow : Window
 
     private void OnNavRadioChecked(object sender, RoutedEventArgs e)
     {
-        if (sender is System.Windows.Controls.RadioButton { CommandParameter: string pageName } &&
+        if (sender is System.Windows.Controls.RadioButton { CommandParameter: string pageName } radio &&
             Enum.TryParse<AppPage>(pageName, true, out var page) &&
             _viewModel.CurrentPage != page)
         {
-            Dispatcher.BeginInvoke(() => _viewModel.NavigateCommand.Execute(pageName));
+            // A click also runs the command. Only arrow keys and UI automation still need this one.
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (radio.IsChecked == true && _viewModel.CurrentPage != page)
+                {
+                    _viewModel.NavigateCommand.Execute(pageName);
+                }
+            });
         }
     }
 
@@ -97,8 +108,18 @@ public partial class MainWindow : Window
 
     private void OnCloseClick(object sender, RoutedEventArgs e) => Close();
 
+    /// <summary>True while closing should only hide the window.</summary>
+    public Func<bool> HideOnClose { get; set; } = () => false;
+
     private void OnWindowClosing(object? sender, CancelEventArgs e)
     {
+        if (HideOnClose())
+        {
+            e.Cancel = true;
+            Hide();
+            return;
+        }
+
         if (!_viewModel.ConfirmCanClose())
         {
             e.Cancel = true;

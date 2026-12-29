@@ -167,7 +167,7 @@
                  SelectedItem="{Binding SelectedDetectedApp}"
                  AutomationProperties.AutomationId="DetectedAppsList"
                  MouseDoubleClick="OnDetectedAppDoubleClick"
-                 Visibility="{Binding IsDetecting, Converter={StaticResource InverseBoolToVis}}">
+                 Visibility="{Binding ShowDetectedApps, Converter={StaticResource BoolToVis}}">
           <ListBox.ItemTemplate>
             <DataTemplate>
               <Grid Margin="2,2">
@@ -435,7 +435,7 @@
                   Visibility="{Binding IsSandboxSelected, Converter={StaticResource BoolToVis}}">
             <StackPanel>
               <TextBlock Text="{DynamicResource NewClone_TemplatePickerLabel}" Style="{StaticResource FieldLabelStyle}" />
-              <ComboBox ItemsSource="{Binding Templates}"
+              <ComboBox AutomationProperties.Name="{DynamicResource NewClone_TemplatePickerLabel}" ItemsSource="{Binding Templates}"
                         SelectedItem="{Binding SelectedTemplate}"
                         DisplayMemberPath="DisplayName"
                         MaxWidth="420"
@@ -500,7 +500,7 @@
 
           <!-- Name -->
           <TextBlock Text="{DynamicResource EditDialog_NameLabel}" Style="{StaticResource FieldLabelStyle}" />
-          <TextBox Text="{Binding ProfileName, UpdateSourceTrigger=PropertyChanged}"
+          <TextBox AutomationProperties.Name="{DynamicResource EditDialog_NameLabel}" Text="{Binding ProfileName, UpdateSourceTrigger=PropertyChanged}"
                    AutomationProperties.AutomationId="NewCloneNameTextBox"
                    Margin="0,0,0,14" />
 
@@ -513,11 +513,11 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0">
               <TextBlock Text="{DynamicResource EditDialog_BadgeLabel}" Style="{StaticResource FieldLabelStyle}" />
-              <TextBox Text="{Binding Badge, UpdateSourceTrigger=PropertyChanged}" MaxLength="2" />
+              <TextBox AutomationProperties.Name="{DynamicResource EditDialog_BadgeLabel}" Text="{Binding Badge, UpdateSourceTrigger=PropertyChanged}" MaxLength="2" />
             </StackPanel>
             <StackPanel Grid.Column="2">
               <TextBlock Text="{DynamicResource EditDialog_HexLabel}" Style="{StaticResource FieldLabelStyle}" />
-              <TextBox Text="{Binding ColorHex, UpdateSourceTrigger=PropertyChanged}" MaxLength="7" />
+              <TextBox AutomationProperties.Name="{DynamicResource EditDialog_HexLabel}" Text="{Binding ColorHex, UpdateSourceTrigger=PropertyChanged}" MaxLength="7" />
             </StackPanel>
           </Grid>
 
@@ -574,6 +574,46 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
 
+          <!-- Group -->
+          <TextBlock Text="{DynamicResource Field_Group}" Style="{StaticResource FieldLabelStyle}" />
+          <TextBox AutomationProperties.Name="{DynamicResource Field_Group}" Text="{Binding Group, UpdateSourceTrigger=PropertyChanged}" MaxLength="40" />
+          <TextBlock Text="{DynamicResource Field_GroupHint}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="0,6,0,14" />
+
+          <!-- Output folder -->
+          <StackPanel Visibility="{Binding IsSandboxSelected, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+            <CheckBox Content="{DynamicResource Field_KeepOutput}" IsChecked="{Binding KeepOutput}" />
+            <TextBlock Text="{DynamicResource Field_KeepOutputHint}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="28,4,0,0" />
+          </StackPanel>
+
+          <!-- Virtual machine -->
+          <StackPanel Visibility="{Binding IsVmSelected, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+            <TextBlock Text="{DynamicResource Vm_Iso}" Style="{StaticResource FieldLabelStyle}" />
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBox AutomationProperties.Name="{DynamicResource Vm_Iso}" Text="{Binding VmIsoPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,10,0" />
+              <Button Grid.Column="1" Content="{DynamicResource Common_Browse}" Command="{Binding BrowseIsoCommand}" />
+            </Grid>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Vm_Memory}" Style="{StaticResource FieldLabelStyle}" />
+                <TextBox AutomationProperties.Name="{DynamicResource Vm_Memory}" Text="{Binding VmMemory, UpdateSourceTrigger=PropertyChanged}" MaxLength="6" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="{DynamicResource Vm_Disk}" Style="{StaticResource FieldLabelStyle}" />
+                <TextBox AutomationProperties.Name="{DynamicResource Vm_Disk}" Text="{Binding VmDisk, UpdateSourceTrigger=PropertyChanged}" MaxLength="4" />
+              </StackPanel>
+            </Grid>
+            <CheckBox Content="{DynamicResource Vm_Network}" IsChecked="{Binding VmNetworking}" />
+          </StackPanel>
+
           <!-- Validation error -->
           <Border Background="{StaticResource ErrorBgBrush}"
                   BorderBrush="{StaticResource ErrorBorderBrush}"
@@ -606,7 +646,7 @@
               </Grid>
 
               <!-- Light clone not a security boundary -->
-              <Grid Margin="0,0,0,8">
+              <Grid Margin="0,0,0,8" Visibility="{Binding IsLightSelected, Converter={StaticResource BoolToVis}}">
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="Auto" />
                   <ColumnDefinition Width="*" />

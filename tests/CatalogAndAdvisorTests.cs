@@ -149,15 +149,18 @@ public sealed class CatalogAndAdvisorTests
     [InlineData(@"C:\Fake\Code.exe")]
     [InlineData(@"C:\Fake\Discord.exe")]
     [InlineData(@"C:\Fake\UnknownApp.exe")]
-    public void IsolatedClone_IsNeverAvailable(string executablePath)
+    public void IsolatedClone_NeedsTheSandbox(string executablePath)
     {
         using var ws = new TestWorkspace();
 
         var recommendation = ws.Services.Advisor.Recommend(executablePath);
 
-        Assert.NotEqual(IsolationMethod.IsolatedClone, recommendation.Recommended);
+        var ready = ws.Services.Sandbox.CheckAvailability().State == SandboxState.Ready;
         var isolatedOption = Assert.Single(recommendation.Options, o => o.Method == IsolationMethod.IsolatedClone);
-        Assert.False(isolatedOption.Available);
+        Assert.Equal(ready, isolatedOption.Available);
+        Assert.True(isolatedOption.KeepsSession);
+        // Only apps without a catalog entry have no better way to keep their data.
+        Assert.Equal(ready && recommendation.Compatibility is null, recommendation.Recommended == IsolationMethod.IsolatedClone);
     }
 
     [Fact]

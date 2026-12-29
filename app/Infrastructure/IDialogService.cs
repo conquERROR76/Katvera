@@ -1,3 +1,4 @@
+using Katvera.App.ViewModels;
 using Katvera.Core;
 
 namespace Katvera.App.Infrastructure;
@@ -26,5 +27,10 @@ public interface IDialogService
     string? PickExecutableFile(string title);
     string? PickJsonFileToOpen(string title);
     string? PickJsonFileToSave(string title, string defaultFileName);
+    string? PickFile(string title, string typeName, string extension);
+    string? PickFileToSave(string title, string typeName, string extension, string defaultFileName);
+    /// <summary>Null when cancelled. A new password is typed twice.</summary>
+    string? ShowPasswordDialog(string title, string message, string confirmLabel, bool isNew);
+    bool ShowSandboxDialog(SandboxDialogViewModel viewModel);
     string? PickFolder(string title, string? initialDirectory = null);
 }

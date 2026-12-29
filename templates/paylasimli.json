@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "paylasimli",
+  "name": { "tr": "Klasör paylaşımlı sandbox", "en": "Sandbox with shared folders" },
+  "description": {
+    "tr": "Normal sandbox gibidir. Ayarlarda seçtiğiniz ortak klasörler de sandbox'ta görünür.",
+    "en": "Like the normal sandbox. It also shows the shared folders that you pick in Settings."
+  },
+  "version": "1.0.0",
+  "method": "windowsSandbox",
+  "theme": "dark",
+  "networking": true,
+  "clipboard": true
+}
