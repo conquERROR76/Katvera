@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/badge/Release-v0.0.2-FFDD00?style=for-the-badge&labelColor=0D0D0F)](https://github.com/conquERROR76/Katvera/releases/tag/v0.0.2)
 [![bykyo](https://img.shields.io/badge/bykyo-Brand%20Theme-18181D?style=for-the-badge&labelColor=0D0D0F)](UI_DESIGN_GUIDE.md)
 [![Language](https://img.shields.io/badge/Language-12%20Dil%20(TR%20%7C%20EN%20%7C%20ES%20%7C%20FR%20%7C%20ZH%20%7C%20HI...)-FFDD00?style=for-the-badge&labelColor=0D0D0F)](#özellikler)
-[![License](https://img.shields.io/badge/License-Private-18181D?style=for-the-badge&labelColor=0D0D0F)](PROJECT_SPEC.md)
+[![License](https://img.shields.io/badge/License-GPL--3.0-18181D?style=for-the-badge&labelColor=0D0D0F)](LICENSE)
 
 [![Windows](https://img.shields.io/badge/Windows-11%20WPF-18181D?style=for-the-badge&logo=windows&logoColor=FFDD00&labelColor=0D0D0F)](#kurulum-ve-derleme)
 [![.NET 10](https://img.shields.io/badge/.NET-10%20Desktop-18181D?style=for-the-badge&logo=dotnet&logoColor=FFDD00&labelColor=0D0D0F)](#mimari)
